@@ -30,7 +30,14 @@ jobs:
       - name: Regenerate data and assert no diff
         run: |
           ./gradlew runDatagen --console=plain
-          git diff --exit-code -- src/main/generated/assets src/main/generated/data
+          # git diff does not see untracked files, and the datagen cache under
+          # src/main/generated/.cache is tracked too. status --porcelain covers
+          # modified, deleted and untracked output in one check.
+          if [ -n "$(git status --porcelain -- src/main/generated)" ]; then
+            echo "::error::Datagen output is stale. Run ./gradlew runDatagen and commit the result."
+            git status --porcelain -- src/main/generated
+            exit 1
+          fi
 
   build:
     name: Build & upload jar

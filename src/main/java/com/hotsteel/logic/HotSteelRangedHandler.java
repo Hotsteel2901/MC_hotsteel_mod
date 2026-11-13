@@ -1,5 +1,9 @@
 package com.hotsteel.logic;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
 import com.hotsteel.registry.ModItems;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -42,6 +46,13 @@ public final class HotSteelRangedHandler {
     private static final double BOLT_BONUS_DAMAGE = 2.0;
     private static final double BURST_RADIUS = 2.5;
     private static final float BURST_DAMAGE = 4.0f;
+    /**
+     * Re-entrancy guard: burst damage used to be dealt with the bolt as the
+     * direct entity, which made ALLOW_DAMAGE fire again for every bystander and
+     * recursively call burst() until the server stack overflowed. The damage
+     * source is now attacker-only, and this guard makes the invariant explicit.
+     */
+    private static final Set<UUID> BURSTING = new HashSet<>();
 
     public static void register() {
         // ALLOW_DAMAGE fires while the projectile is applying its hit, which is exactly
@@ -85,32 +96,42 @@ public final class HotSteelRangedHandler {
         if (!(level instanceof ServerLevel server)) {
             return;
         }
-        Vec3 at = arrow.position();
-        AABB area = new AABB(at.x - BURST_RADIUS, at.y - BURST_RADIUS, at.z - BURST_RADIUS,
-            at.x + BURST_RADIUS, at.y + BURST_RADIUS, at.z + BURST_RADIUS);
-        for (LivingEntity bystander : server.getEntitiesOfClass(LivingEntity.class, area)) {
-            if (bystander == shooter || bystander == hit) {
-                continue;
-            }
-            if (shooter != null && bystander.isAlliedTo(shooter)) {
-                continue;
-            }
-            bystander.hurt(server.damageSources().explosion(arrow, shooter), BURST_DAMAGE);
-            if (!bystander.fireImmune()) {
-                bystander.setRemainingFireTicks(Math.max(bystander.getRemainingFireTicks(),
-                    BOLT_IGNITE_TICKS));
-            }
-            Vec3 push = bystander.position().subtract(at);
-            Vec3 flat = new Vec3(push.x, 0.0, push.z);
-            if (flat.lengthSqr() > 1.0E-4) {
-                flat = flat.normalize().scale(0.45);
-                bystander.push(flat.x, 0.25, flat.z);
-                bystander.hurtMarked = true;
-            }
+        UUID arrowId = arrow.getUUID();
+        if (!BURSTING.add(arrowId)) {
+            return;
         }
-        server.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 26, 0.45, 0.45, 0.45, 0.06);
-        server.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 6, 0.3, 0.3, 0.3, 0.0);
-        server.playSound(null, arrow.blockPosition(), SoundEvents.FIRECHARGE_USE,
-            SoundSource.PLAYERS, 1.0f, 0.7f);
+        try {
+            Vec3 at = arrow.position();
+            AABB area = new AABB(at.x - BURST_RADIUS, at.y - BURST_RADIUS, at.z - BURST_RADIUS,
+                at.x + BURST_RADIUS, at.y + BURST_RADIUS, at.z + BURST_RADIUS);
+            for (LivingEntity bystander : server.getEntitiesOfClass(LivingEntity.class, area)) {
+                if (bystander == shooter || bystander == hit) {
+                    continue;
+                }
+                if (shooter != null && bystander.isAlliedTo(shooter)) {
+                    continue;
+                }
+                // No direct entity: the bolt must not be the source of this hit,
+                // or the ALLOW_DAMAGE handler would treat it as another bolt impact.
+                bystander.hurt(server.damageSources().explosion(null, shooter), BURST_DAMAGE);
+                if (!bystander.fireImmune()) {
+                    bystander.setRemainingFireTicks(Math.max(bystander.getRemainingFireTicks(),
+                        BOLT_IGNITE_TICKS));
+                }
+                Vec3 push = bystander.position().subtract(at);
+                Vec3 flat = new Vec3(push.x, 0.0, push.z);
+                if (flat.lengthSqr() > 1.0E-4) {
+                    flat = flat.normalize().scale(0.45);
+                    bystander.push(flat.x, 0.25, flat.z);
+                    bystander.hurtMarked = true;
+                }
+            }
+            server.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 26, 0.45, 0.45, 0.45, 0.06);
+            server.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 6, 0.3, 0.3, 0.3, 0.0);
+            server.playSound(null, arrow.blockPosition(), SoundEvents.FIRECHARGE_USE,
+                SoundSource.PLAYERS, 1.0f, 0.7f);
+        } finally {
+            BURSTING.remove(arrowId);
+        }
     }
 }

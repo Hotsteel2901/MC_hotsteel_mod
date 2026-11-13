@@ -69,13 +69,11 @@ public class LavaBottleEntity extends ThrowableItemProjectile {
         this.discard();
     }
 
-    /** Flood a 3x3 horizontal area (and one block down) with lava where possible, then ignite the rim. */
+    /** Flood a 3x3 horizontal area with lava where possible, then ignite the rim. */
     private static void splashLava(ServerLevel level, BlockPos center) {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
-                BlockPos pos = center.offset(dx, 0, dz);
-                tryPlaceLava(level, pos);
-                tryPlaceLava(level, pos.below());
+                tryPlaceLava(level, center.offset(dx, 0, dz));
             }
         }
         // Ignite a wider ring around the impact

@@ -1,0 +1,48 @@
+{
+  "type": "hotsteel:molten_realm",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "hotsteel:molten_realm",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "hotsteel:slag_wastes",
+          "parameters": {
+            "temperature": 2.0,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "hotsteel:emberwood",
+          "parameters": {
+            "temperature": 0.6,
+            "humidity": 0.8,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "hotsteel:obsidian_sea",
+          "parameters": {
+            "temperature": -1.0,
+            "humidity": -1.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

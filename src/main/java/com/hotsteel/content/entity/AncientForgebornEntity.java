@@ -234,6 +234,20 @@ public class AncientForgebornEntity extends Monster {
         int phase = tag.contains("HotSteelPhase") ? tag.getInt("HotSteelPhase") : 1;
         setPhase(phase);
         applyPhaseAttributes(phase);
+        // The bar is created fresh in the constructor; re-apply the saved form's
+        // name/colour or a reloaded phase-2/3 boss reverts to the phase-1 bar.
+        if (this.bossEvent != null) {
+            if (phase >= 2) {
+                this.bossEvent.setColor(phase >= 3 ? BossEvent.BossBarColor.RED
+                    : BossEvent.BossBarColor.YELLOW);
+                this.bossEvent.setName(Component.translatable(phase >= 3
+                    ? "entity.hotsteel.ancient_forgeborn.phase3"
+                    : "entity.hotsteel.ancient_forgeborn.phase2"));
+            } else {
+                this.bossEvent.setColor(BossEvent.BossBarColor.RED);
+                this.bossEvent.setName(this.getDisplayName());
+            }
+        }
     }
 
     // ---- Phase logic ------------------------------------------------------
@@ -413,7 +427,7 @@ public class AncientForgebornEntity extends Monster {
                 SoundSource.HOSTILE, 1.6f, 0.6f);
             AABB area = this.getBoundingBox().inflate(9.0);
             for (LivingEntity victim : server.getEntitiesOfClass(LivingEntity.class, area)) {
-                if (victim == this || victim.isAlliedTo(this)) {
+                if (victim == this || victim.isAlliedTo(this) || isMinion(victim)) {
                     continue;
                 }
                 Vec3 push = victim.position().subtract(this.position());
@@ -454,6 +468,22 @@ public class AncientForgebornEntity extends Monster {
         this.entityData.set(DATA_PHASE, Math.max(1, Math.min(3, phase)));
         // The hitbox genuinely changes: re-fit the entity into the world.
         this.refreshDimensions();
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
+        super.onSyncedDataUpdated(accessor);
+        // setPhase() refreshes dimensions on the server; the client only sees
+        // the DATA_PHASE update, so refresh there too or the renderer/hitbox
+        // keep the old form's size.
+        if (DATA_PHASE.equals(accessor)) {
+            this.refreshDimensions();
+        }
+    }
+
+    /** Summoned minions are not team-allied, but the boss must not hit them. */
+    private static boolean isMinion(Entity entity) {
+        return entity instanceof SlagCrawlerEntity || entity instanceof EmberWispEntity;
     }
 
     private void applyPhaseAttributes(int phase) {
@@ -498,7 +528,7 @@ public class AncientForgebornEntity extends Monster {
         // Impact: anything it ploughs into is launched.
         AABB area = this.getBoundingBox().inflate(1.3);
         for (LivingEntity victim : this.level().getEntitiesOfClass(LivingEntity.class, area)) {
-            if (victim == this || victim.isAlliedTo(this)) {
+            if (victim == this || victim.isAlliedTo(this) || isMinion(victim)) {
                 continue;
             }
             victim.hurt(this.damageSources().mobAttack(this), 9.0f);
@@ -532,7 +562,7 @@ public class AncientForgebornEntity extends Monster {
             SoundSource.HOSTILE, 1.2f, 0.8f);
         AABB area = this.getBoundingBox().inflate(4.0);
         for (LivingEntity victim : server.getEntitiesOfClass(LivingEntity.class, area)) {
-            if (victim == this || victim.isAlliedTo(this)) {
+            if (victim == this || victim.isAlliedTo(this) || isMinion(victim)) {
                 continue;
             }
             victim.hurt(this.damageSources().mobAttack(this), 7.0f);
@@ -590,7 +620,7 @@ public class AncientForgebornEntity extends Monster {
             SoundSource.HOSTILE, 1.5f, 0.6f);
         AABB area = this.getBoundingBox().inflate(6.0);
         for (LivingEntity victim : server.getEntitiesOfClass(LivingEntity.class, area)) {
-            if (victim == this || victim.isAlliedTo(this)) {
+            if (victim == this || victim.isAlliedTo(this) || isMinion(victim)) {
                 continue;
             }
             victim.hurt(this.damageSources().mobAttack(this), 6.0f);
@@ -630,7 +660,7 @@ public class AncientForgebornEntity extends Monster {
         }
         AABB area = this.getBoundingBox().inflate(3.6);
         for (LivingEntity victim : server.getEntitiesOfClass(LivingEntity.class, area)) {
-            if (victim == this || victim.isAlliedTo(this)) {
+            if (victim == this || victim.isAlliedTo(this) || isMinion(victim)) {
                 continue;
             }
             victim.hurt(this.damageSources().mobAttack(this), 10.0f);
@@ -685,7 +715,8 @@ public class AncientForgebornEntity extends Monster {
                 BlockPos candidate = pos.above(dy);
                 if (server.getBlockState(candidate).isAir()
                     && !server.getBlockState(candidate.below()).isAir()
-                    && server.getBlockState(candidate).getFluidState().isEmpty()) {
+                    && server.getBlockState(candidate).getFluidState().isEmpty()
+                    && isNaturalRealmGround(server.getBlockState(candidate.below()))) {
                     server.setBlockAndUpdate(candidate, Blocks.LAVA.defaultBlockState());
                     server.sendParticles(ParticleTypes.LAVA,
                         candidate.getX() + 0.5, candidate.getY() + 0.5, candidate.getZ() + 0.5,
@@ -699,6 +730,19 @@ public class AncientForgebornEntity extends Monster {
             server.playSound(null, this.blockPosition(), SoundEvents.LAVA_POP,
                 SoundSource.HOSTILE, 1.2f, 0.7f);
         }
+    }
+
+    /**
+     * Phase 3 may flood natural Molten Realm ground, but must not turn a
+     * player's base into a lava pool. Only the realm's own stone family is
+     * eligible; built blocks (planks, bricks, glass, etc.) are left alone.
+     */
+    private static boolean isNaturalRealmGround(net.minecraft.world.level.block.state.BlockState state) {
+        return state.is(com.hotsteel.registry.ModBlocks.MOLTEN_SLAG)
+            || state.is(Blocks.BASALT)
+            || state.is(Blocks.BLACKSTONE)
+            || state.is(Blocks.MAGMA_BLOCK)
+            || state.is(Blocks.NETHERRACK);
     }
 
     // ---- Minions ----------------------------------------------------------

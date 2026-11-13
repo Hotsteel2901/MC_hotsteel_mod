@@ -20,6 +20,8 @@
     "hotsteel:molten_glass",
     "hotsteel:charred_bricks",
     "hotsteel:molten_steel_chain",
-    "hotsteel:molten_lantern"
+    "hotsteel:molten_lantern",
+    "hotsteel:molten_slag",
+    "hotsteel:molten_shard_ore"
   ]
 }

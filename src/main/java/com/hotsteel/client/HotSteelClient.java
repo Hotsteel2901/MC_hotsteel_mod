@@ -10,12 +10,15 @@ import com.hotsteel.client.render.HotSteelArrowRenderer;
 import com.hotsteel.client.render.HotSteelTridentRenderer;
 import com.hotsteel.client.render.LavaGolemRenderer;
 import com.hotsteel.client.render.SlagCrawlerRenderer;
+import com.hotsteel.client.screen.ChronicleScreen;
+import com.hotsteel.lore.Chronicle;
 import com.hotsteel.registry.ModBlocks;
 import com.hotsteel.registry.ModEntities;
 import com.hotsteel.registry.ModItems;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.minecraft.client.Minecraft;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.RenderType;
@@ -31,6 +34,9 @@ public class HotSteelClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        // The common lore package must not reference client classes directly.
+        Chronicle.setScreenOpener(player -> Minecraft.getInstance().setScreen(new ChronicleScreen()));
+
         EntityRendererRegistry.register(ModEntities.HOT_STEEL_TRIDENT, HotSteelTridentRenderer::new);
         EntityRendererRegistry.register(ModEntities.HOT_STEEL_ARROW, HotSteelArrowRenderer::new);
         EntityRendererRegistry.register(ModEntities.LAVA_BOTTLE, ThrownItemRenderer::new);
@@ -47,9 +53,20 @@ public class HotSteelClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(AncientForgebornModel.LAYER_LOCATION,
             AncientForgebornModel::createBodyLayer);
 
-        // Molten glass is translucent; 1.21.1 has no "render_type" in block models yet,
-        // so the layer has to be assigned here.
+        // 1.21.1 has no "render_type" in block models yet, so transparent and
+        // cutout layers have to be assigned here or the blocks render black.
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MOLTEN_GLASS, RenderType.translucent());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MOLTEN_PORTAL, RenderType.translucent());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MOLTEN_ALTAR, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HOT_STEEL_LANTERN, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MOLTEN_LANTERN, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HOT_STEEL_CHAIN, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MOLTEN_STEEL_CHAIN, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HOT_STEEL_LADDER, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HOT_STEEL_DOOR, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HOT_STEEL_TRAPDOOR, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HOT_STEEL_FENCE, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HOT_STEEL_PRESSURE_PLATE, RenderType.cutout());
 
         ResourceLocation pull = ResourceLocation.withDefaultNamespace("pull");
         ResourceLocation pulling = ResourceLocation.withDefaultNamespace("pulling");

@@ -75,6 +75,20 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         tb.add(ModEffects.SUPER_FIRE_RESISTANCE.value(), "Super Fire Resistance");
         tb.add(ModCreativeTab.HOT_STEEL_TAB_KEY, "Hot Steel");
 
+        // Potion names. Vanilla builds these from the potion registry path.
+        tb.add("item.minecraft.potion.effect.super_fire_resistance", "Potion of Super Fire Resistance");
+        tb.add("item.minecraft.potion.effect.super_fire_resistance_long", "Potion of Super Fire Resistance");
+        tb.add("item.minecraft.potion.effect.super_fire_resistance_strong", "Potion of Super Fire Resistance");
+        tb.add("item.minecraft.splash_potion.effect.super_fire_resistance", "Splash Potion of Super Fire Resistance");
+        tb.add("item.minecraft.splash_potion.effect.super_fire_resistance_long", "Splash Potion of Super Fire Resistance");
+        tb.add("item.minecraft.splash_potion.effect.super_fire_resistance_strong", "Splash Potion of Super Fire Resistance");
+        tb.add("item.minecraft.lingering_potion.effect.super_fire_resistance", "Lingering Potion of Super Fire Resistance");
+        tb.add("item.minecraft.lingering_potion.effect.super_fire_resistance_long", "Lingering Potion of Super Fire Resistance");
+        tb.add("item.minecraft.lingering_potion.effect.super_fire_resistance_strong", "Lingering Potion of Super Fire Resistance");
+        tb.add("item.minecraft.tipped_arrow.effect.super_fire_resistance", "Arrow of Super Fire Resistance");
+        tb.add("item.minecraft.tipped_arrow.effect.super_fire_resistance_long", "Arrow of Super Fire Resistance");
+        tb.add("item.minecraft.tipped_arrow.effect.super_fire_resistance_strong", "Arrow of Super Fire Resistance");
+
         // Lore
         tb.add("item.hotsteel.hot_steel_pickaxe.lore", "Auto-smelts mined ores into ingots");
         tb.add("item.hotsteel.melee.lore", "Scorching blade: ignites targets on hit");
@@ -104,11 +118,11 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         tb.add("item.hotsteel.hot_steel_knife.lore", "Swift edge: every landed hit grants a burst of speed");
         tb.add("item.hotsteel.hot_steel_mace.lore", "Ground breaker: hits bruise and shove everything beside the target");
         tb.add("item.hotsteel.molten_steel_sword.lore", "Molten wave: right-click to scorch every enemy in a 12-block corridor");
-        tb.add("item.hotsteel.molten_steel_scythe.lore", "Sweeps the 3x3 around your target with fire; kills return health");
+        tb.add("item.hotsteel.molten_steel_scythe.lore", "Sweeps the area around your target (about 5x5) with fire; kills return health");
         tb.add("item.hotsteel.molten_steel_pickaxe.lore", "Auto-smelts ores and reclaims Molten Shards from them");
         tb.add("item.hotsteel.molten_steel_axe.lore", "Fells whole trees; part of the felled logs drop as charcoal");
         tb.add("item.hotsteel.molten_steel_shovel.lore", "Sneak + use: 3x3 dig that turns sand straight into glass");
-        tb.add("item.hotsteel.molten_steel_hoe.lore", "Tills a 3x3 patch and ripens every crop within 5x5");
+        tb.add("item.hotsteel.molten_steel_hoe.lore", "Tills a 3x3 patch and has a 50% chance to ripen each crop within 5x5");
         tb.add("item.hotsteel.molten_armor.lore", "Molten set: 2 pieces ignite attackers, 4 pieces heal you inside lava");
         tb.add("item.hotsteel.molten_shard.lore", "Slag of the Molten Age — four of them make a Molten Core");
         tb.add("item.hotsteel.forge_heart.lore", "Right-click: 60 seconds of Forge Blessing (fire + lava immunity)");
@@ -185,6 +199,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         tb.add("advancements.hotsteel.hot_steel_apple.description", "Eat a Hot Steel Apple. Yes, it's hot. No, that's the point.");
         tb.add("advancements.hotsteel.hot_steel_chain.title", "Link the Forge");
         tb.add("advancements.hotsteel.hot_steel_chain.description", "Craft a Hot Steel Chain — glowing and fireproof.");
+        tb.add("advancements.hotsteel.enter_molten_realm.title", "Beyond the Forge Gate");
+        tb.add("advancements.hotsteel.enter_molten_realm.description", "Step through a Molten Portal into the Molten Realm.");
 
         // Chat messages
         tb.add("message.hotsteel.flame_ward_on", "Flame Ward ONLINE — fire damage ignored!");
@@ -210,6 +226,18 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         tb.add(ModBlocks.CHARRED_BRICKS, "Charred Bricks");
         tb.add(ModBlocks.MOLTEN_STEEL_CHAIN, "Molten Steel Chain");
         tb.add(ModBlocks.MOLTEN_LANTERN, "Molten Lantern");
+
+        // ---- Molten Realm ----
+        tb.add(ModItems.MOLTEN_PORTAL_IGNITER, "Forge Key");
+        tb.add(ModBlocks.MOLTEN_SLAG, "Molten Slag");
+        tb.add(ModBlocks.ASH_BLOCK, "Ash Block");
+        tb.add(ModBlocks.MOLTEN_SHARD_ORE, "Molten Shard Ore");
+        tb.add(ModBlocks.EMBER_LOG, "Emberwood Log");
+        tb.add(ModBlocks.EMBER_LEAVES, "Emberwood Leaves");
+        tb.add("biome.hotsteel.slag_wastes", "Slag Wastes");
+        tb.add("biome.hotsteel.emberwood", "Emberwood");
+        tb.add("biome.hotsteel.obsidian_sea", "Obsidian Sea");
+        tb.add("dimension.hotsteel.molten_realm", "The Molten Realm");
 
         tb.add(ModItems.MOLTEN_STEEL_HELMET, "Molten Steel Helmet");
         tb.add(ModItems.MOLTEN_STEEL_CHESTPLATE, "Molten Steel Chestplate");
@@ -278,12 +306,25 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         // Molten Age chat messages
         tb.add("message.hotsteel.altar_hint", "Right-click the altar with a Molten Core to awaken the Ancient Forgeborn.");
         tb.add("message.hotsteel.altar_needs_platform", "The altar needs a full 3x3 platform of Blocks of Hot Steel beneath it.");
+        tb.add("message.hotsteel.altar_boss_present",
+            "The Ancient Forgeborn is already awake nearby — finish this fight first.");
         tb.add("message.hotsteel.altar_awakened", "The forge trembles \u2014 the Ancient Forgeborn awakens!");
         tb.add("message.hotsteel.forgeborn_defeated", "The Ancient Forgeborn falls. The Forge Heart is yours.");
         tb.add("message.hotsteel.codex_progress", "Codex chapters recovered: %s / %s");
         tb.add("message.hotsteel.page_recovered", "The scorched page restores a chapter: %s");
         tb.add("message.hotsteel.page_already_complete", "Every chapter is already recovered \u2014 the page holds nothing more.");
+        tb.add("message.hotsteel.page_final_locked",
+            "The final chapter can only be claimed from the Ancient Forgeborn.");
         tb.add("message.hotsteel.molten_body_on", "Molten Body ONLINE \u2014 fire and lava cannot harm you!");
         tb.add("message.hotsteel.molten_body_off", "Molten Body OFFLINE.");
+        tb.add("message.hotsteel.portal_ignited", "The forge gate roars to life!");
+        tb.add("message.hotsteel.portal_needs_frame",
+            "The Forge Key needs a 5x5 frame of Blocks of Hot Steel with a 3x3 opening.");
+        tb.add("item.hotsteel.molten_portal_igniter.lore",
+            "Right-click a 5x5 Block of Hot Steel frame to open a portal to the Molten Realm");
+        tb.add("block.hotsteel.molten_slag.lore", "Black, glassy slag from the Molten Realm \u2014 embers still glow inside");
+        tb.add("block.hotsteel.molten_shard_ore.lore", "The realm's ore: mine it for Molten Shards");
+        tb.add("block.hotsteel.ember_log.lore", "Petrified emberwood \u2014 warm to the touch, and it never burns away");
+        tb.add("block.hotsteel.ember_leaves.lore", "Glowing emberwood canopy \u2014 a little light in the ash");
     }
 }

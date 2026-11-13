@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "hotsteel:molten_slag",
+    "hotsteel:ash_block",
+    "#minecraft:base_stone_nether"
+  ]
+}

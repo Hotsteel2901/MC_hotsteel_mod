@@ -2,6 +2,7 @@ package com.hotsteel.data;
 
 import java.util.concurrent.CompletableFuture;
 
+import com.hotsteel.registry.ModBlocks;
 import com.hotsteel.registry.ModItems;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -60,6 +61,10 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
         // Arrows usable by bows / dispensers
         this.tag(ItemTags.ARROWS).add(k(ModItems.HOT_STEEL_ARROW));
 
+        // ---- Molten Realm ----
+        this.tag(ItemTags.LOGS).add(k(ModBlocks.EMBER_LOG.asItem()));
+        this.tag(ItemTags.LEAVES).add(k(ModBlocks.EMBER_LEAVES.asItem()));
+
         // Armor
         this.tag(ItemTags.ARMOR_ENCHANTABLE)
             .add(k(ModItems.HOT_STEEL_HELMET)).add(k(ModItems.HOT_STEEL_CHESTPLATE))
@@ -71,6 +76,9 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
         this.tag(ItemTags.CHEST_ARMOR_ENCHANTABLE).add(k(ModItems.HOT_STEEL_CHESTPLATE));
         this.tag(ItemTags.LEG_ARMOR_ENCHANTABLE).add(k(ModItems.HOT_STEEL_LEGGINGS));
         this.tag(ItemTags.FOOT_ARMOR_ENCHANTABLE).add(k(ModItems.HOT_STEEL_BOOTS));
+        this.tag(ItemTags.TRIMMABLE_ARMOR)
+            .add(k(ModItems.HOT_STEEL_HELMET)).add(k(ModItems.HOT_STEEL_CHESTPLATE))
+            .add(k(ModItems.HOT_STEEL_LEGGINGS)).add(k(ModItems.HOT_STEEL_BOOTS));
 
         // Durability + vanishing for everything
         this.tag(ItemTags.DURABILITY_ENCHANTABLE)

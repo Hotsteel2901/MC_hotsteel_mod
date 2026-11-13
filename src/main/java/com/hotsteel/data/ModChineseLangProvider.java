@@ -73,6 +73,20 @@ public class ModChineseLangProvider extends FabricLanguageProvider {
         tb.add(ModEntities.LAVA_GOLEM, "熔岩傀儡");
         tb.add(ModEntities.FIRE_WRAITH, "烈火怨灵");
         tb.add(ModEffects.SUPER_FIRE_RESISTANCE.value(), "超级抗火");
+
+        // 药水名称（原版按药水注册名拼接）
+        tb.add("item.minecraft.potion.effect.super_fire_resistance", "超级抗火药水");
+        tb.add("item.minecraft.potion.effect.super_fire_resistance_long", "超级抗火药水");
+        tb.add("item.minecraft.potion.effect.super_fire_resistance_strong", "超级抗火药水");
+        tb.add("item.minecraft.splash_potion.effect.super_fire_resistance", "喷溅型超级抗火药水");
+        tb.add("item.minecraft.splash_potion.effect.super_fire_resistance_long", "喷溅型超级抗火药水");
+        tb.add("item.minecraft.splash_potion.effect.super_fire_resistance_strong", "喷溅型超级抗火药水");
+        tb.add("item.minecraft.lingering_potion.effect.super_fire_resistance", "滞留型超级抗火药水");
+        tb.add("item.minecraft.lingering_potion.effect.super_fire_resistance_long", "滞留型超级抗火药水");
+        tb.add("item.minecraft.lingering_potion.effect.super_fire_resistance_strong", "滞留型超级抗火药水");
+        tb.add("item.minecraft.tipped_arrow.effect.super_fire_resistance", "超级抗火之箭");
+        tb.add("item.minecraft.tipped_arrow.effect.super_fire_resistance_long", "超级抗火之箭");
+        tb.add("item.minecraft.tipped_arrow.effect.super_fire_resistance_strong", "超级抗火之箭");
         tb.add(ModCreativeTab.HOT_STEEL_TAB_KEY, "热钢");
 
         // 说明文字
@@ -104,11 +118,11 @@ public class ModChineseLangProvider extends FabricLanguageProvider {
         tb.add("item.hotsteel.hot_steel_knife.lore", "迅捷之刃：命中后短暂加速");
         tb.add("item.hotsteel.hot_steel_mace.lore", "碎地重锤：命中会波及并击退周围敌人");
         tb.add("item.hotsteel.molten_steel_sword.lore", "熔火波：右键横扫前方12格内所有敌人并点燃");
-        tb.add("item.hotsteel.molten_steel_scythe.lore", "横扫目标周围3x3并点燃；击杀回复生命");
+        tb.add("item.hotsteel.molten_steel_scythe.lore", "横扫目标周围约5x5并点燃；击杀回复生命");
         tb.add("item.hotsteel.molten_steel_pickaxe.lore", "自动熔炼矿石，并额外回收熔核碎片");
         tb.add("item.hotsteel.molten_steel_axe.lore", "整树砍伐；伐倒的原木有几率直接焦化成木炭");
         tb.add("item.hotsteel.molten_steel_shovel.lore", "潜行+使用：3x3挖掘，沙子直接变玻璃");
-        tb.add("item.hotsteel.molten_steel_hoe.lore", "一次耕出3x3耕地，并催熟周围5x5的作物");
+        tb.add("item.hotsteel.molten_steel_hoe.lore", "一次耕出3x3耕地，并有50%几率催熟周围5x5的作物");
         tb.add("item.hotsteel.molten_armor.lore", "熔铸套装：2件点燃攻击者，4件在岩浆中持续回血");
         tb.add("item.hotsteel.molten_shard.lore", "熔炉纪元的炉渣——4个可合成熔核");
         tb.add("item.hotsteel.forge_heart.lore", "右键：获得60秒熔炉祝福（免疫火焰与岩浆）");
@@ -185,6 +199,8 @@ public class ModChineseLangProvider extends FabricLanguageProvider {
         tb.add("advancements.hotsteel.hot_steel_apple.description", "吃掉一个热钢苹果。没错它很烫，但这正是重点。");
         tb.add("advancements.hotsteel.hot_steel_chain.title", "连锁锻炉");
         tb.add("advancements.hotsteel.hot_steel_chain.description", "打造一条热钢锁链——发光且防火。");
+        tb.add("advancements.hotsteel.enter_molten_realm.title", "熔炉之门彼端");
+        tb.add("advancements.hotsteel.enter_molten_realm.description", "穿过熔炉传送门，踏入熔炉界。");
 
         // 聊天提示
         tb.add("message.hotsteel.flame_ward_on", "火焰结界启动——火焰伤害免疫！");
@@ -210,6 +226,18 @@ public class ModChineseLangProvider extends FabricLanguageProvider {
         tb.add(ModBlocks.CHARRED_BRICKS, "焦黑砖");
         tb.add(ModBlocks.MOLTEN_STEEL_CHAIN, "熔铸锁链");
         tb.add(ModBlocks.MOLTEN_LANTERN, "熔铸灯");
+
+        // ---- 熔炉界 ----
+        tb.add(ModItems.MOLTEN_PORTAL_IGNITER, "熔炉钥匙");
+        tb.add(ModBlocks.MOLTEN_SLAG, "熔渣岩");
+        tb.add(ModBlocks.ASH_BLOCK, "灰烬块");
+        tb.add(ModBlocks.MOLTEN_SHARD_ORE, "熔核矿石");
+        tb.add(ModBlocks.EMBER_LOG, "余烬木原木");
+        tb.add(ModBlocks.EMBER_LEAVES, "余烬木叶");
+        tb.add("biome.hotsteel.slag_wastes", "熔渣荒原");
+        tb.add("biome.hotsteel.emberwood", "余烬森林");
+        tb.add("biome.hotsteel.obsidian_sea", "黑曜石海");
+        tb.add("dimension.hotsteel.molten_realm", "熔炉界");
 
         tb.add(ModItems.MOLTEN_STEEL_HELMET, "熔铸头盔");
         tb.add(ModItems.MOLTEN_STEEL_CHESTPLATE, "熔铸胸甲");
@@ -278,12 +306,21 @@ public class ModChineseLangProvider extends FabricLanguageProvider {
         // 熔炉纪元聊天提示
         tb.add("message.hotsteel.altar_hint", "手持熔核右键祭坛，即可唤醒远古熔铸者。");
         tb.add("message.hotsteel.altar_needs_platform", "祭坛下方需要一整块 3×3 的热钢块平台。");
+        tb.add("message.hotsteel.altar_boss_present", "远古熔铸者已在附近苏醒——先结束这场战斗。");
         tb.add("message.hotsteel.altar_awakened", "熔炉震颤——远古熔铸者已被唤醒！");
         tb.add("message.hotsteel.forgeborn_defeated", "远古熔铸者倒下了。熔炉之心归你所有。");
         tb.add("message.hotsteel.codex_progress", "手册已复原 %s / %s 章。");
         tb.add("message.hotsteel.page_recovered", "焦痕残页复原了章节：%s");
         tb.add("message.hotsteel.page_already_complete", "所有章节都已复原，残页再无文字。");
+        tb.add("message.hotsteel.page_final_locked", "最后一章只能从远古熔铸者手中夺回。");
         tb.add("message.hotsteel.molten_body_on", "熔铸之躯启动——火焰与岩浆皆无法伤你！");
         tb.add("message.hotsteel.molten_body_off", "熔铸之躯失效。");
+        tb.add("message.hotsteel.portal_ignited", "熔炉之门轰然开启！");
+        tb.add("message.hotsteel.portal_needs_frame", "熔炉钥匙需要 5×5 的热钢块框架（内部 3×3 空心）。");
+        tb.add("item.hotsteel.molten_portal_igniter.lore", "右键 5×5 热钢块框架（内部 3×3），开启通往熔炉界的传送门");
+        tb.add("block.hotsteel.molten_slag.lore", "熔炉界的黑色熔渣岩——缝隙里仍有余烬在发光");
+        tb.add("block.hotsteel.molten_shard_ore.lore", "熔炉界的矿石：开采可获得熔核碎片");
+        tb.add("block.hotsteel.ember_log.lore", "石化的余烬木——摸上去温热，却永远不会烧尽");
+        tb.add("block.hotsteel.ember_leaves.lore", "发光的余烬树冠——灰烬中的一点暖光");
     }
 }

@@ -1,6 +1,7 @@
 package com.hotsteel.lore;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import net.minecraft.world.entity.player.Player;
 
@@ -37,15 +38,22 @@ public final class Chronicle {
     }
 
     /**
-     * Opens the codex viewer. Only ever called from the client (guarded by
-     * {@code level.isClientSide} at the call site), so the client-only screen
-     * class is never resolved on a dedicated server.
+     * Client-side screen opener, installed by {@code HotSteelClient}. Keeping the
+     * client class out of this common class means a dedicated-server jar never
+     * has to resolve {@code net.minecraft.client.Minecraft} or {@code Screen}.
      */
+    private static Consumer<Player> screenOpener = player -> {};
+
+    /** Called once from the client entrypoint. */
+    public static void setScreenOpener(Consumer<Player> opener) {
+        screenOpener = opener;
+    }
+
+    /** Opens the codex viewer. No-op on a dedicated server. */
     public static void openScreen(Player player) {
         if (!player.level().isClientSide) {
             return;
         }
-        net.minecraft.client.Minecraft.getInstance().setScreen(
-            new com.hotsteel.client.screen.ChronicleScreen());
+        screenOpener.accept(player);
     }
 }

@@ -31,23 +31,29 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class HotSteelForgeBlock extends Block {
 
-    /** Hot Steel equipment repairable with Hot Steel Ingots. */
-    private static final Set<Item> HOT_STEEL_REPAIRABLE = Set.of(
-        ModItems.HOT_STEEL_HELMET, ModItems.HOT_STEEL_CHESTPLATE,
-        ModItems.HOT_STEEL_LEGGINGS, ModItems.HOT_STEEL_BOOTS,
-        ModItems.HOT_STEEL_SWORD, ModItems.HOT_STEEL_MACE, ModItems.HOT_STEEL_KNIFE,
-        ModItems.HOT_STEEL_SICKLE, ModItems.HOT_STEEL_PICKAXE, ModItems.HOT_STEEL_AXE,
-        ModItems.HOT_STEEL_SHOVEL, ModItems.HOT_STEEL_HOE, ModItems.HOT_STEEL_PAXEL,
-        ModItems.HOT_STEEL_BOW, ModItems.HOT_STEEL_CROSSBOW, ModItems.HOT_STEEL_TRIDENT,
-        ModItems.HOT_STEEL_SHIELD, ModItems.HOT_STEEL_FISHING_ROD);
+    /**
+     * Repair sets live in a nested holder so constructing the forge block during
+     * ModBlocks' static initialization does not force ModItems to initialize
+     * mid-way through the block registry. The holder is first touched from
+     * {@link #ingotFor(ItemStack)}, long after both registries are ready.
+     */
+    private static final class RepairSets {
+        static final Set<Item> HOT_STEEL = Set.of(
+            ModItems.HOT_STEEL_HELMET, ModItems.HOT_STEEL_CHESTPLATE,
+            ModItems.HOT_STEEL_LEGGINGS, ModItems.HOT_STEEL_BOOTS,
+            ModItems.HOT_STEEL_SWORD, ModItems.HOT_STEEL_MACE, ModItems.HOT_STEEL_KNIFE,
+            ModItems.HOT_STEEL_SICKLE, ModItems.HOT_STEEL_PICKAXE, ModItems.HOT_STEEL_AXE,
+            ModItems.HOT_STEEL_SHOVEL, ModItems.HOT_STEEL_HOE, ModItems.HOT_STEEL_PAXEL,
+            ModItems.HOT_STEEL_BOW, ModItems.HOT_STEEL_CROSSBOW, ModItems.HOT_STEEL_TRIDENT,
+            ModItems.HOT_STEEL_SHIELD, ModItems.HOT_STEEL_FISHING_ROD);
 
-    /** Molten-forged equipment repairable with Molten Ingots. */
-    private static final Set<Item> MOLTEN_REPAIRABLE = Set.of(
-        ModItems.MOLTEN_STEEL_HELMET, ModItems.MOLTEN_STEEL_CHESTPLATE,
-        ModItems.MOLTEN_STEEL_LEGGINGS, ModItems.MOLTEN_STEEL_BOOTS,
-        ModItems.MOLTEN_STEEL_SWORD, ModItems.MOLTEN_STEEL_SCYTHE,
-        ModItems.MOLTEN_STEEL_PICKAXE, ModItems.MOLTEN_STEEL_AXE,
-        ModItems.MOLTEN_STEEL_SHOVEL, ModItems.MOLTEN_STEEL_HOE);
+        static final Set<Item> MOLTEN = Set.of(
+            ModItems.MOLTEN_STEEL_HELMET, ModItems.MOLTEN_STEEL_CHESTPLATE,
+            ModItems.MOLTEN_STEEL_LEGGINGS, ModItems.MOLTEN_STEEL_BOOTS,
+            ModItems.MOLTEN_STEEL_SWORD, ModItems.MOLTEN_STEEL_SCYTHE,
+            ModItems.MOLTEN_STEEL_PICKAXE, ModItems.MOLTEN_STEEL_AXE,
+            ModItems.MOLTEN_STEEL_SHOVEL, ModItems.MOLTEN_STEEL_HOE);
+    }
 
     /** Durability restored per ingot. */
     private static final int DURABILITY_PER_INGOT = 200;
@@ -59,10 +65,10 @@ public class HotSteelForgeBlock extends Block {
     /** The ingot family that repairs this stack, or null if the forge cannot touch it. */
     private static Item ingotFor(ItemStack stack) {
         Item item = stack.getItem();
-        if (HOT_STEEL_REPAIRABLE.contains(item)) {
+        if (RepairSets.HOT_STEEL.contains(item)) {
             return ModItems.HOT_STEEL_INGOT;
         }
-        if (MOLTEN_REPAIRABLE.contains(item)) {
+        if (RepairSets.MOLTEN.contains(item)) {
             return ModItems.MOLTEN_STEEL_INGOT;
         }
         return null;
@@ -121,6 +127,9 @@ public class HotSteelForgeBlock extends Block {
                 count += stack.getCount();
             }
         }
+        if (player.getOffhandItem().is(ingot)) {
+            count += player.getOffhandItem().getCount();
+        }
         return count;
     }
 
@@ -134,6 +143,10 @@ public class HotSteelForgeBlock extends Block {
                 stack.shrink(removed);
                 amount -= removed;
             }
+        }
+        ItemStack offhand = player.getOffhandItem();
+        if (amount > 0 && offhand.is(ingot)) {
+            offhand.shrink(Math.min(offhand.getCount(), amount));
         }
     }
 }

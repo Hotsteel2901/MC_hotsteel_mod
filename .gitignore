@@ -10,3 +10,4 @@ __pycache__/
 *.pyc
 .hs_*
 tools/vanilla_refs/
+src/main/generated/.cache/

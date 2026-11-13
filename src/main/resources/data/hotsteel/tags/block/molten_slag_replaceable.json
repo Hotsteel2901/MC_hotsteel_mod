@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hotsteel:molten_slag",
+    "minecraft:blackstone",
+    "minecraft:basalt",
+    "minecraft:magma_block"
+  ]
+}

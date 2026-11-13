@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
 import net.minecraft.data.models.model.ModelTemplates;
+import net.minecraft.data.models.model.TexturedModel;
 
 public class ModModelProvider extends FabricModelProvider {
 
@@ -28,6 +29,14 @@ public class ModModelProvider extends FabricModelProvider {
         gen.createTrivialCube(ModBlocks.CHARRED_BRICKS);
         // molten glass / altar / chain / lantern models are hand-written
         // (glass needs a translucent model, the altar a custom multi-part model).
+
+        // ---- Molten Realm blocks ----
+        gen.createTrivialCube(ModBlocks.MOLTEN_SLAG);
+        gen.createTrivialCube(ModBlocks.ASH_BLOCK);
+        gen.createTrivialCube(ModBlocks.MOLTEN_SHARD_ORE);
+        gen.createTrivialCube(ModBlocks.EMBER_LEAVES);
+        gen.createAxisAlignedPillarBlock(ModBlocks.EMBER_LOG, TexturedModel.COLUMN);
+        // The portal blockstate and its two translucent plane models are hand-written.
     }
 
     @Override
@@ -63,6 +72,7 @@ public class ModModelProvider extends FabricModelProvider {
         gen.generateFlatItem(ModItems.FORGE_HEART, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(ModItems.HOT_STEEL_CODEX, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(ModItems.SCORCHED_PAGE, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(ModItems.MOLTEN_PORTAL_IGNITER, ModelTemplates.FLAT_ITEM);
 
         gen.generateFlatItem(ModItems.MOLTEN_STEEL_HELMET, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(ModItems.MOLTEN_STEEL_CHESTPLATE, ModelTemplates.FLAT_ITEM);

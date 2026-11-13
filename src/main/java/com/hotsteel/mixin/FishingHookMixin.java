@@ -56,6 +56,13 @@ public abstract class FishingHookMixin {
             target = "Lnet/minecraft/world/entity/item/ItemEntity;<init>(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V"),
         index = 4)
     private ItemStack hotsteel$cookCaughtFish(ItemStack stack) {
+        Player owner = ((FishingHook) (Object) this).getPlayerOwner();
+        boolean hotRod = owner != null
+            && (owner.getMainHandItem().is(ModItems.HOT_STEEL_FISHING_ROD)
+                || owner.getOffhandItem().is(ModItems.HOT_STEEL_FISHING_ROD));
+        if (!hotRod) {
+            return stack;
+        }
         Item cooked = COOKED.get(stack.getItem());
         if (cooked != null && !stack.isEmpty()) {
             return new ItemStack(cooked, stack.getCount());

@@ -21,6 +21,7 @@ import com.hotsteel.content.item.HotSteelTridentItem;
 import com.hotsteel.content.item.KnifeItem;
 import com.hotsteel.content.item.LavaBottleItem;
 import com.hotsteel.content.item.MoltenCoreItem;
+import com.hotsteel.content.item.MoltenPortalIgniterItem;
 import com.hotsteel.content.item.MoltenSteelAxeItem;
 import com.hotsteel.content.item.MoltenSteelHoeItem;
 import com.hotsteel.content.item.MoltenSteelPickaxeItem;
@@ -137,6 +138,9 @@ public final class ModItems {
     // ---- New weapon: mace (heavy smash) ----
     public static final Item HOT_STEEL_MACE = register("hot_steel_mace",
         new HotSteelMaceItem(new Item.Properties().fireResistant()
+            .durability(ModMaterials.HotSteelTier.INSTANCE.getUses())
+            .component(net.minecraft.core.component.DataComponents.TOOL,
+                net.minecraft.world.item.MaceItem.createToolProperties())
             .attributes(HotSteelMaceItem.createAttributes())));
 
     // ---- Ranged / special ----
@@ -199,6 +203,10 @@ public final class ModItems {
     /** Scorched page — recovers the next unread chronicle chapter. */
     public static final Item SCORCHED_PAGE = register("scorched_page",
         new ScorchedPageItem(new Item.Properties().fireResistant()));
+
+    /** Forge Key — lights a 5x5 Hot Steel frame and opens the Molten Realm. */
+    public static final Item MOLTEN_PORTAL_IGNITER = register("molten_portal_igniter",
+        new MoltenPortalIgniterItem(new Item.Properties().fireResistant().stacksTo(1)));
 
     // ---- Molten-forged armor ----
     public static final Item MOLTEN_STEEL_HELMET = register("molten_steel_helmet",

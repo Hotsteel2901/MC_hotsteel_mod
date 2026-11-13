@@ -40,6 +40,10 @@ public class HotSteelSmelterBlockEntity extends BlockEntity {
         if (level.isClientSide) {
             return;
         }
+        // A smelter floor should not cost one entity query per block per tick.
+        if (level.getGameTime() % 5L != 0L) {
+            return;
+        }
         ServerLevel server = (ServerLevel) level;
         AABB box = new AABB(pos).expandTowards(0.0, 1.0, 0.0).inflate(0.3, 0.1, 0.3);
         List<ItemEntity> items = server.getEntitiesOfClass(ItemEntity.class, box);

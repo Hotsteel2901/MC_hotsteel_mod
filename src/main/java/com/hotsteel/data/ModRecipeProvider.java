@@ -161,9 +161,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             .unlockedBy("has_hot_steel_ingot", has(ModItems.HOT_STEEL_INGOT)).save(exporter);
 
         // ---- Lava bottle ----
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.LAVA_BOTTLE, 3)
+        // One bottle per craft, with a blaze-powder cost: the bucket is returned,
+        // so a 3-for-1 recipe turned a single lava source into a griefing supply.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.LAVA_BOTTLE)
             .requires(Items.GLASS_BOTTLE)
             .requires(Items.LAVA_BUCKET)
+            .requires(Items.BLAZE_POWDER)
             .unlockedBy("has_lava_bucket", has(Items.LAVA_BUCKET)).save(exporter);
 
         // ---- Hot steel nuggets <-> ingot ----
@@ -249,6 +252,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             .pattern("I I").pattern("III").pattern("I I")
             .define('I', ModItems.HOT_STEEL_INGOT)
             .unlockedBy("has_hot_steel_ingot", has(ModItems.HOT_STEEL_INGOT)).save(exporter);
+
+        // ---- Hot Steel lantern ----
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.HOT_STEEL_LANTERN)
+            .pattern("NNN").pattern("NTN").pattern("NNN")
+            .define('N', ModItems.HOT_STEEL_NUGGET).define('T', Items.TORCH)
+            .unlockedBy("has_hot_steel_nugget", has(ModItems.HOT_STEEL_NUGGET)).save(exporter);
 
         // =====================================================================
         //  Molten Age recipes
@@ -359,11 +368,41 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             .define('N', ModItems.MOLTEN_STEEL_NUGGET).define('T', Items.TORCH)
             .unlockedBy("has_molten_steel_nugget", has(ModItems.MOLTEN_STEEL_NUGGET)).save(exporter);
 
+        // ---- Molten Altar (survival route to the final boss) ----
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.MOLTEN_ALTAR)
+            .pattern("CCC").pattern("CMC").pattern("CCC")
+            .define('C', ModBlocks.CHARRED_BRICKS)
+            .define('M', ModItems.MOLTEN_CORE)
+            .unlockedBy("has_molten_core", has(ModItems.MOLTEN_CORE)).save(exporter);
+
+        // ---- Hot Steel Fireball (throwable, previously creative-only) ----
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.HOT_STEEL_FIREBALL, 4)
+            .requires(ModItems.HOT_STEEL_INGOT)
+            .requires(Items.BLAZE_POWDER)
+            .requires(Items.GUNPOWDER, 2)
+            .unlockedBy("has_hot_steel_ingot", has(ModItems.HOT_STEEL_INGOT)).save(exporter);
+
         // ---- Hot steel codex ----
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.HOT_STEEL_CODEX)
             .requires(Items.BOOK)
             .requires(ModItems.HOT_STEEL_INGOT)
             .requires(ModItems.MOLTEN_SHARD)
             .unlockedBy("has_hot_steel_ingot", has(ModItems.HOT_STEEL_INGOT)).save(exporter);
+
+        // =====================================================================
+        //  Molten Realm
+        // =====================================================================
+
+        // Forge Key — reusable portal igniter.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.MOLTEN_PORTAL_IGNITER)
+            .requires(ModItems.MOLTEN_CORE)
+            .requires(ModItems.HOT_STEEL_INGOT)
+            .unlockedBy("has_molten_core", has(ModItems.MOLTEN_CORE)).save(exporter);
+
+        // Emberwood burns down to charcoal like any other log.
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModBlocks.EMBER_LOG),
+                RecipeCategory.MISC, Items.CHARCOAL, 0.15f, 200)
+            .unlockedBy("has_ember_log", has(ModBlocks.EMBER_LOG))
+            .save(exporter, "charcoal_from_ember_log");
     }
 }

@@ -7,6 +7,7 @@ import com.hotsteel.content.block.HotSteelPressurePlateBlock;
 import com.hotsteel.content.block.HotSteelSmelterBlock;
 import com.hotsteel.content.block.MoltenAltarBlock;
 import com.hotsteel.content.block.MoltenGlassBlock;
+import com.hotsteel.content.block.MoltenPortalBlock;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.block.ChainBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
@@ -27,6 +29,7 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
 
@@ -221,10 +224,72 @@ public final class ModBlocks {
             .sound(SoundType.METAL)
             .requiresCorrectToolForDrops()));
 
+    // =====================================================================
+    //  Molten Realm
+    // =====================================================================
+
+    /** The realm's base stone: black, glassy slag with embers still trapped inside. */
+    public static final Block MOLTEN_SLAG = registerBlock("molten_slag",
+        new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BLACKSTONE)
+            .mapColor(MapColor.COLOR_BLACK)
+            .strength(3.0f, 6.0f)
+            .lightLevel(state -> 3)
+            .requiresCorrectToolForDrops()));
+
+    /** Soft grey ash that carpets the Emberwood floor. */
+    public static final Block ASH_BLOCK = registerBlock("ash_block",
+        new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_SAND)
+            .mapColor(MapColor.COLOR_GRAY)
+            .strength(1.5f, 3.0f)
+            .sound(SoundType.SOUL_SAND)));
+
+    /** Ore of the Molten Realm: the primary source of Molten Shards. */
+    public static final Block MOLTEN_SHARD_ORE = registerBlock("molten_shard_ore",
+        new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_QUARTZ_ORE)
+            .mapColor(MapColor.FIRE)
+            .strength(4.5f, 3.0f)
+            .lightLevel(state -> 5)
+            .requiresCorrectToolForDrops()));
+
+    /** Petrified ember tree trunk — a pillar of charred wood lit from within. */
+    public static final Block EMBER_LOG = registerBlock("ember_log",
+        new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_STEM)
+            .mapColor(MapColor.COLOR_ORANGE)
+            .strength(3.0f, 6.0f)
+            .lightLevel(state -> 8)
+            .sound(SoundType.STEM)));
+
+    /** Ember tree canopy — warm, glowing leaves that never decay. */
+    public static final Block EMBER_LEAVES = registerBlock("ember_leaves",
+        new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_WART_BLOCK)
+            .mapColor(MapColor.COLOR_RED)
+            .strength(0.4f, 3.0f)
+            .lightLevel(state -> 10)
+            .sound(SoundType.GRASS)
+            .noOcclusion()));
+
+    /** The gate itself. Not obtainable as an item; created by the Forge Key. */
+    public static final Block MOLTEN_PORTAL = registerBlockNoItem("molten_portal",
+        new MoltenPortalBlock(BlockBehaviour.Properties.of()
+            .noCollission()
+            .noOcclusion()
+            .lightLevel(state -> 11)
+            // Breakable so a mis-lit frame can be removed in survival; it drops
+            // nothing because there is no loot table.
+            .strength(0.3f, 0.3f)
+            .sound(SoundType.GLASS)
+            .pushReaction(PushReaction.BLOCK)));
+
     private static Block registerBlock(String name, Block block) {
         ResourceLocation id = HotSteel.id(name);
-        Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(block, new Item.Properties()));
+        // Every Hot Steel block item is fireproof, matching the ingots and gear.
+        Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(block, new Item.Properties().fireResistant()));
         return Registry.register(BuiltInRegistries.BLOCK, id, block);
+    }
+
+    /** Registers a block that deliberately has no BlockItem (portal, technical blocks). */
+    private static Block registerBlockNoItem(String name, Block block) {
+        return Registry.register(BuiltInRegistries.BLOCK, HotSteel.id(name), block);
     }
 
     public static void register() {

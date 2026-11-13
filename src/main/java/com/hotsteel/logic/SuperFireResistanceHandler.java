@@ -11,7 +11,9 @@ import com.hotsteel.registry.ModEffects;
 import com.hotsteel.registry.ModItems;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -118,6 +120,19 @@ public final class SuperFireResistanceHandler {
             }
         });
 
+        // Player UUIDs are used as keys in several transient maps. Without this
+        // cleanup a long-running server would retain an entry for every player
+        // who ever logged in.
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
+            forget(handler.getPlayer().getUUID()));
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            TIMER.clear();
+            HAD_FULL_SET.clear();
+            HAD_TWO_SET.clear();
+            HAD_MOLTEN_SET.clear();
+            MANAGED.clear();
+        });
+
         // Cancel fire/lava damage:
         //  - 2+ pieces: immune to all fire-tag damage EXCEPT direct lava (keeps the 4-piece meaningful).
         //  - full set (timer active) OR having the Super Fire Resistance effect (armor or potion):
@@ -144,7 +159,10 @@ public final class SuperFireResistanceHandler {
                     return false;
                 }
                 int pieces = countPieces(player);
-                boolean hasSuperEffect = player.hasEffect(ModEffects.SUPER_FIRE_RESISTANCE);
+                // Forge Blessing (Forge Heart) promises the same immunity as the
+                // armor set; it must be consulted here or lava still hurts.
+                boolean hasSuperEffect = player.hasEffect(ModEffects.SUPER_FIRE_RESISTANCE)
+                    || player.hasEffect(ModEffects.FORGE_BLESSING);
                 boolean fullSuper = hasSuperEffect
                     || (pieces >= 4 && TIMER.getOrDefault(player.getUUID(), 0) < MAX_TICKS);
                 boolean flameWard = pieces >= 2 && !"lava".equals(source.type().msgId());
@@ -154,6 +172,15 @@ public final class SuperFireResistanceHandler {
             }
             return true;
         });
+    }
+
+    /** Drops all transient per-player state when a player disconnects. */
+    private static void forget(UUID id) {
+        TIMER.remove(id);
+        HAD_FULL_SET.remove(id);
+        HAD_TWO_SET.remove(id);
+        HAD_MOLTEN_SET.remove(id);
+        MANAGED.remove(id);
     }
 
     private static void tick(ServerPlayer player) {
@@ -198,17 +225,21 @@ public final class SuperFireResistanceHandler {
             TIMER.put(id, elapsed);
             if (elapsed <= MAX_TICKS) {
                 player.clearFire();
-                MANAGED.add(id);
                 int remaining = MAX_TICKS - elapsed + 1;
                 MobEffectInstance existing = player.getEffect(ModEffects.SUPER_FIRE_RESISTANCE);
                 // Don't overwrite a strong potion with the weaker armor-level effect.
                 boolean keepStrong = existing != null && existing.getAmplifier() >= 1;
                 if (!keepStrong) {
+                    boolean hadEffect = existing != null;
                     player.addEffect(new MobEffectInstance(ModEffects.SUPER_FIRE_RESISTANCE,
                         remaining, 0, true, false, true));
+                    // Only mark effects we created; otherwise leaving the fire
+                    // would strip a potion the player drank themselves.
+                    if (!hadEffect) {
+                        MANAGED.add(id);
+                    }
                 }
-            } else {
-                MANAGED.remove(id);
+            } else if (MANAGED.remove(id)) {
                 player.removeEffect(ModEffects.SUPER_FIRE_RESISTANCE);
             }
         } else {
@@ -225,10 +256,11 @@ public final class SuperFireResistanceHandler {
         MobEffectInstance superEffect = player.getEffect(ModEffects.SUPER_FIRE_RESISTANCE);
         if (superEffect != null && inLava) {
             int amp = superEffect.getAmplifier();
+            // Short refresh instead of a long one: if the player leaves the
+            // lava the boost fades on its own, and we never strip a Dolphin's
+            // Grace the player got from a real dolphin or potion.
             player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE,
-                superEffect.getDuration(), 1 + amp, false, false, false));
-        } else if (superEffect == null) {
-            player.removeEffect(MobEffects.DOLPHINS_GRACE);
+                20, 1 + amp, false, false, false));
         }
 
         // Lava Walker: full set + boots lets the player walk ON the lava surface.
@@ -280,25 +312,13 @@ public final class SuperFireResistanceHandler {
                 false);
         }
 
-        // Auto-Repair: with the full set in lava, worn Hot Steel gear repairs itself
-        // (1 durability per 4 ticks).
-        if (fullSet && inLava) {
-            for (EquipmentSlot slot : EquipmentSlot.values()) {
-                ItemStack stack = player.getItemBySlot(slot);
-                if (isHotSteelGear(stack) && stack.isDamaged()
-                    && player.tickCount % 4 == 0) {
-                    stack.setDamageValue(stack.getDamageValue() - 1);
-                }
-            }
-        }
-
         // Warm Hearth: standing near a Block of Hot Steel grants passive Fire
-        // Resistance (refreshed every tick while close, fades 3s after leaving).
-        if (nearHotSteelBlock(player)) {
-            if (!player.hasEffect(MobEffects.FIRE_RESISTANCE)) {
-                player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,
-                    60, 0, false, false, false));
-            }
+        // Resistance. The 5x5x3 scan is throttled to once a second; the effect
+        // lasts long enough to bridge the gap and fades shortly after leaving.
+        if (player.tickCount % 20 == 0 && nearHotSteelBlock(player)
+            && !player.hasEffect(MobEffects.FIRE_RESISTANCE)) {
+            player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,
+                100, 0, false, false, false));
         }
     }
 
@@ -320,26 +340,6 @@ public final class SuperFireResistanceHandler {
             }
         }
         return false;
-    }
-
-    /** Hot Steel and Molten-forged gear that self-repairs while the full set is worn in lava. */
-    private static final java.util.Set<Item> HOT_STEEL_GEAR =
-        java.util.Set.of(
-            ModItems.HOT_STEEL_HELMET, ModItems.HOT_STEEL_CHESTPLATE,
-            ModItems.HOT_STEEL_LEGGINGS, ModItems.HOT_STEEL_BOOTS,
-            ModItems.HOT_STEEL_SWORD, ModItems.HOT_STEEL_MACE, ModItems.HOT_STEEL_KNIFE,
-            ModItems.HOT_STEEL_SICKLE, ModItems.HOT_STEEL_PICKAXE, ModItems.HOT_STEEL_AXE,
-            ModItems.HOT_STEEL_SHOVEL, ModItems.HOT_STEEL_HOE, ModItems.HOT_STEEL_BOW,
-            ModItems.HOT_STEEL_CROSSBOW, ModItems.HOT_STEEL_TRIDENT, ModItems.HOT_STEEL_SHIELD,
-            ModItems.MOLTEN_STEEL_HELMET, ModItems.MOLTEN_STEEL_CHESTPLATE,
-            ModItems.MOLTEN_STEEL_LEGGINGS, ModItems.MOLTEN_STEEL_BOOTS,
-            ModItems.MOLTEN_STEEL_SWORD, ModItems.MOLTEN_STEEL_SCYTHE,
-            ModItems.MOLTEN_STEEL_PICKAXE, ModItems.MOLTEN_STEEL_AXE,
-            ModItems.MOLTEN_STEEL_SHOVEL, ModItems.MOLTEN_STEEL_HOE);
-
-    /** True if the stack is one of the mod's repairable gear items. */
-    private static boolean isHotSteelGear(ItemStack stack) {
-        return HOT_STEEL_GEAR.contains(stack.getItem());
     }
 
     /** True if the armor piece in this slot belongs to either set. */

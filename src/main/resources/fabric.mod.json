@@ -4,9 +4,15 @@
   "version": "${version}",
 
   "name": "Hot Steel",
-  "description": "Adds a full Hot Steel equipment set, a steel processing chain, and super fire resistance.",
-  "authors": ["hotsteel"],
+  "description": "A molten forging expansion: the steel -> Hot Steel -> Molten Steel progression, set bonuses, the Molten Realm dimension, three biomes, the Molten Age story, and a three-phase boss.",
+  "authors": ["Hotsteel2901"],
   "license": "MIT",
+  "icon": "assets/hotsteel/icon.png",
+  "contact": {
+    "homepage": "https://github.com/Hotsteel2901/MC_hotsteel_mod",
+    "sources": "https://github.com/Hotsteel2901/MC_hotsteel_mod",
+    "issues": "https://github.com/Hotsteel2901/MC_hotsteel_mod/issues"
+  },
 
   "environment": "*",
 
@@ -26,6 +32,6 @@
     "fabricloader": ">=0.19.3",
     "minecraft": "~1.21.1",
     "java": ">=21",
-    "fabric-api": "*"
+    "fabric-api": ">=0.116.13"
   }
 }

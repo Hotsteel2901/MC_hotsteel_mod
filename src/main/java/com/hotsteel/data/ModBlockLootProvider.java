@@ -3,6 +3,7 @@ package com.hotsteel.data;
 import java.util.concurrent.CompletableFuture;
 
 import com.hotsteel.registry.ModBlocks;
+import com.hotsteel.registry.ModItems;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
@@ -20,7 +21,7 @@ public class ModBlockLootProvider extends FabricBlockLootTableProvider {
         this.dropSelf(ModBlocks.STEEL_BLOCK);
         this.dropSelf(ModBlocks.HOT_STEEL_BLOCK);
         this.dropSelf(ModBlocks.HOT_STEEL_STAIRS);
-        this.dropSelf(ModBlocks.HOT_STEEL_SLAB);
+        this.add(ModBlocks.HOT_STEEL_SLAB, this.createSlabItemTable(ModBlocks.HOT_STEEL_SLAB));
         this.dropSelf(ModBlocks.HOT_STEEL_WALL);
         this.dropSelf(ModBlocks.HOT_STEEL_FORGE);
         this.dropSelf(ModBlocks.HOT_STEEL_SMELTER);
@@ -41,5 +42,13 @@ public class ModBlockLootProvider extends FabricBlockLootTableProvider {
         this.dropSelf(ModBlocks.MOLTEN_ALTAR);
         // Molten glass drops only when mined with Silk Touch (like vanilla glass).
         this.dropWhenSilkTouch(ModBlocks.MOLTEN_GLASS);
+
+        // ---- Molten Realm ----
+        this.dropSelf(ModBlocks.MOLTEN_SLAG);
+        this.dropSelf(ModBlocks.ASH_BLOCK);
+        this.dropSelf(ModBlocks.EMBER_LOG);
+        this.dropSelf(ModBlocks.EMBER_LEAVES);
+        this.add(ModBlocks.MOLTEN_SHARD_ORE,
+            this.createOreDrop(ModBlocks.MOLTEN_SHARD_ORE, ModItems.MOLTEN_SHARD));
     }
 }

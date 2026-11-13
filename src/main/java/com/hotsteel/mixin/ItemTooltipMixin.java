@@ -112,12 +112,11 @@ public abstract class ItemTooltipMixin {
             hotsteel$line(tooltip, "item.hotsteel.ancient_forgeborn_spawn_egg.lore");
 
         // ---- armor: the two sets have different bonuses ------------------
-        } else if (item instanceof ArmorItem armor) {
-            if (hotsteel$isMoltenArmor(armor)) {
-                hotsteel$line(tooltip, "item.hotsteel.molten_armor.lore");
-            } else {
-                hotsteel$line(tooltip, "item.hotsteel.armor.lore");
-            }
+        } else if (item == ModItems.HOT_STEEL_HELMET || item == ModItems.HOT_STEEL_CHESTPLATE
+            || item == ModItems.HOT_STEEL_LEGGINGS || item == ModItems.HOT_STEEL_BOOTS) {
+            hotsteel$line(tooltip, "item.hotsteel.armor.lore");
+        } else if (item instanceof ArmorItem armor && hotsteel$isMoltenArmor(armor)) {
+            hotsteel$line(tooltip, "item.hotsteel.molten_armor.lore");
 
         // ---- blocks ------------------------------------------------------
         } else if (item instanceof BlockItem blockItem) {

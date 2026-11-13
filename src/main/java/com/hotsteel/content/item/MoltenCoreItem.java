@@ -1,6 +1,7 @@
 package com.hotsteel.content.item;
 
 import com.hotsteel.logic.AdvancementHelper;
+import com.hotsteel.logic.AutoSmeltHelper;
 import com.hotsteel.registry.ModEffects;
 
 import net.minecraft.core.particles.ParticleTypes;
@@ -14,8 +15,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 
 /**
@@ -57,28 +56,25 @@ public class MoltenCoreItem extends Item {
         return InteractionResultHolder.success(stack);
     }
 
-    /** Smelt every furnace-smeltable stack in the player's main inventory in place. */
+    /**
+     * Smelts only the curated ore/raw-material map in the player's main inventory.
+     * Using every smelting recipe also converted enchanted iron/gold gear, food,
+     * logs and sand — destroying items the player never meant to feed the core.
+     */
     private int smeltInventory(Level level, Player player) {
         int smelted = 0;
-        var recipes = level.getRecipeManager();
-        // Main inventory only: the old version walked getContainerSize(), which also covers
-        // the worn armour and the offhand — smelting the item you are holding is never what
-        // the player wants.
         var slots = player.getInventory().items;
         for (int i = 0; i < slots.size(); i++) {
             ItemStack slot = slots.get(i);
             if (slot.isEmpty()) {
                 continue;
             }
-            SingleRecipeInput input = new SingleRecipeInput(slot);
-            var found = recipes.getRecipeFor(RecipeType.SMELTING, input, level);
-            if (found.isPresent()) {
-                ItemStack result = found.get().value().assemble(input, level.registryAccess());
-                if (!result.isEmpty()) {
-                    slots.set(i, new ItemStack(result.getItem(), slot.getCount()));
-                    smelted += slot.getCount();
-                }
+            Item result = AutoSmeltHelper.SMELT_MAP.get(slot.getItem());
+            if (result == null) {
+                continue;
             }
+            slots.set(i, new ItemStack(result, slot.getCount()));
+            smelted += slot.getCount();
         }
         return smelted;
     }

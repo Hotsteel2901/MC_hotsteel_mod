@@ -22,6 +22,9 @@ public class LavaBottleItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (player.getCooldowns().isOnCooldown(this)) {
+            return InteractionResultHolder.fail(stack);
+        }
         if (!level.isClientSide) {
             LavaBottleEntity bottle = new LavaBottleEntity(level, player, stack);
             // Launch from in front of the eyes: the vanilla origin (eyeY - 0.1) is inside the
@@ -35,6 +38,7 @@ public class LavaBottleItem extends Item {
         if (!player.getAbilities().instabuild) {
             stack.shrink(1);
         }
+        player.getCooldowns().addCooldown(this, 40);
         player.awardStat(Stats.ITEM_USED.get(this));
         return InteractionResultHolder.success(stack);
     }

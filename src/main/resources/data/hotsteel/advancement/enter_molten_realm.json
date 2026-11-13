@@ -1,0 +1,22 @@
+{
+  "parent": "hotsteel:chapter_5",
+  "display": {
+    "icon": { "id": "hotsteel:molten_shard_ore" },
+    "title": { "translate": "advancements.hotsteel.enter_molten_realm.title" },
+    "description": { "translate": "advancements.hotsteel.enter_molten_realm.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "from": "minecraft:overworld",
+        "to": "hotsteel:molten_realm"
+      }
+    }
+  },
+  "requirements": [ [ "enter" ] ]
+}

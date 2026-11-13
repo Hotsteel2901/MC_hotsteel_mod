@@ -10,6 +10,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
 
 public final class ModCreativeTab {
 
@@ -101,9 +103,31 @@ public final class ModCreativeTab {
                 output.accept(ModItems.MOLTEN_STEEL_SHOVEL);
                 output.accept(ModItems.MOLTEN_STEEL_HOE);
 
+                // Potions (previously registered but absent from the tab)
+                output.accept(PotionContents.createItemStack(Items.POTION,
+                    ModPotions.SUPER_FIRE_RESISTANCE));
+                output.accept(PotionContents.createItemStack(Items.POTION,
+                    ModPotions.SUPER_FIRE_RESISTANCE_LONG));
+                output.accept(PotionContents.createItemStack(Items.POTION,
+                    ModPotions.SUPER_FIRE_RESISTANCE_STRONG));
+                output.accept(PotionContents.createItemStack(Items.SPLASH_POTION,
+                    ModPotions.SUPER_FIRE_RESISTANCE));
+                output.accept(PotionContents.createItemStack(Items.LINGERING_POTION,
+                    ModPotions.SUPER_FIRE_RESISTANCE));
+                output.accept(PotionContents.createItemStack(Items.TIPPED_ARROW,
+                    ModPotions.SUPER_FIRE_RESISTANCE));
+
                 output.accept(ModItems.SLAG_CRAWLER_SPAWN_EGG);
                 output.accept(ModItems.EMBER_WISP_SPAWN_EGG);
                 output.accept(ModItems.ANCIENT_FORGEBORN_SPAWN_EGG);
+
+                // ---- Molten Realm ----
+                output.accept(ModItems.MOLTEN_PORTAL_IGNITER);
+                output.accept(ModBlocks.MOLTEN_SLAG);
+                output.accept(ModBlocks.ASH_BLOCK);
+                output.accept(ModBlocks.MOLTEN_SHARD_ORE);
+                output.accept(ModBlocks.EMBER_LOG);
+                output.accept(ModBlocks.EMBER_LEAVES);
             })
             .build());
 

@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
@@ -72,6 +73,14 @@ public class MoltenAltarBlock extends Block implements EntityBlock {
         if (!hasPlatform(level, pos)) {
             player.displayClientMessage(
                 Component.translatable("message.hotsteel.altar_needs_platform"), true);
+            return ItemInteractionResult.SUCCESS;
+        }
+        // One boss at a time per area: otherwise a stack of Molten Cores turns
+        // the altar into a boss printer (each boss is persistent and floods lava).
+        if (!level.getEntitiesOfClass(AncientForgebornEntity.class,
+                new AABB(pos).inflate(64.0)).isEmpty()) {
+            player.displayClientMessage(
+                Component.translatable("message.hotsteel.altar_boss_present"), true);
             return ItemInteractionResult.SUCCESS;
         }
         BlockPos altarPos = pos;

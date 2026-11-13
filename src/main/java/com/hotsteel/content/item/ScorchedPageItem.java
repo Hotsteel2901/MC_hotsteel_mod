@@ -34,8 +34,12 @@ public class ScorchedPageItem extends Item {
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
             SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 0.8f);
         if (next == null) {
+            boolean finalChapterLocked =
+                !ChronicleCodexItem.hasChapter(player, ChronicleCodexItem.CHAPTER_PATHS[4]);
             player.displayClientMessage(
-                Component.translatable("message.hotsteel.page_already_complete"), false);
+                Component.translatable(finalChapterLocked
+                    ? "message.hotsteel.page_final_locked"
+                    : "message.hotsteel.page_already_complete"), false);
             return InteractionResultHolder.fail(stack);
         }
         if (player instanceof ServerPlayer serverPlayer) {
@@ -50,9 +54,14 @@ public class ScorchedPageItem extends Item {
         return InteractionResultHolder.success(stack);
     }
 
-    /** Lowest-numbered chapter the player has not unlocked yet, or null if all are read. */
+    /**
+     * Lowest-numbered chapter the player has not unlocked yet, or null if the
+     * page-recoverable chapters (I-IV) are all read. Chapter V is deliberately
+     * excluded: it is the boss trophy and must be earned from the Forgeborn.
+     */
     private static String nextLockedChapter(Player player) {
-        for (String path : ChronicleCodexItem.CHAPTER_PATHS) {
+        for (int i = 0; i < ChronicleCodexItem.CHAPTER_PATHS.length - 1; i++) {
+            String path = ChronicleCodexItem.CHAPTER_PATHS[i];
             if (!ChronicleCodexItem.hasChapter(player, path)) {
                 return path;
             }

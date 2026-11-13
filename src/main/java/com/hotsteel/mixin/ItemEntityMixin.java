@@ -3,6 +3,7 @@ package com.hotsteel.mixin;
 import com.hotsteel.registry.ModItems;
 
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -68,5 +69,17 @@ public abstract class ItemEntityMixin {
     @Unique
     private boolean hotsteel$inFire(ItemEntity self) {
         return self.level().getBlockState(self.blockPosition()).getBlock() instanceof BaseFireBlock;
+    }
+
+    // Persist the heat progress: without this, walking away (chunk unload) or
+    // restarting the server resets a half-heated ingot to zero.
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    private void hotsteel$saveHeat(CompoundTag tag, CallbackInfo ci) {
+        tag.putInt("hotsteel:heat", hotsteel$heatProgress);
+    }
+
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    private void hotsteel$loadHeat(CompoundTag tag, CallbackInfo ci) {
+        hotsteel$heatProgress = tag.getInt("hotsteel:heat");
     }
 }

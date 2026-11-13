@@ -127,6 +127,12 @@ public class ChronicleScreen extends Screen {
                 }
             }
         }
+        // The class comment promises a click outside the panel closes the book.
+        if (mouseX < OUTER_MARGIN || mouseX > this.width - OUTER_MARGIN
+            || mouseY < panelTop() || mouseY > panelBottom()) {
+            this.onClose();
+            return true;
+        }
         return super.mouseClicked(mouseX, mouseY, button);
     }
 

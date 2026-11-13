@@ -26,8 +26,10 @@ public class FireWraithEntity extends Blaze {
     public void die(DamageSource source) {
         super.die(source);
         if (!this.level().isClientSide) {
-            int cores = 1 + this.random.nextInt(2);
-            for (int i = 0; i < cores; i++) {
+            // Molten Cores are the gate to the Molten Steel tier; a guaranteed
+            // 1-2 per wraith made the tier trivially farmable. The realm's ore
+            // is the reliable source now, so the wraith drop is a bonus roll.
+            if (this.random.nextFloat() < 0.5f) {
                 this.spawnAtLocation(new ItemStack(ModItems.MOLTEN_CORE));
             }
             if (this.random.nextInt(2) == 0) {

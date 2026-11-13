@@ -8,11 +8,17 @@ import com.hotsteel.logic.AutoSmeltHelper;
 import com.hotsteel.registry.ModItems;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -45,6 +51,16 @@ public abstract class BlockMixin {
                                            CallbackInfoReturnable<List<ItemStack>> cir) {
         if (!tool.is(ModItems.HOT_STEEL_PICKAXE) && !tool.is(ModItems.HOT_STEEL_PAXEL)
             && !tool.is(ModItems.MOLTEN_STEEL_PICKAXE)) {
+            return;
+        }
+        // Silk Touch is a deliberate choice to keep the ore block; auto-smelting
+        // it into an ingot would silently delete that choice.
+        ItemEnchantments enchantments = tool.getOrDefault(DataComponents.ENCHANTMENTS,
+            ItemEnchantments.EMPTY);
+        Holder<Enchantment> silkTouch = level.registryAccess()
+            .registryOrThrow(Registries.ENCHANTMENT)
+            .getHolderOrThrow(Enchantments.SILK_TOUCH);
+        if (enchantments.getLevel(silkTouch) > 0) {
             return;
         }
         List<ItemStack> original = cir.getReturnValue();

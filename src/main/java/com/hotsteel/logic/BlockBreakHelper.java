@@ -3,6 +3,7 @@ package com.hotsteel.logic;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -10,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Shared helper for breaking blocks as a player: spawns drops and charges tool durability. */
@@ -42,6 +44,19 @@ public final class BlockBreakHelper {
         if (state.isAir()) {
             return;
         }
+        // Respect spawn protection / world-border checks and let protection mods
+        // cancel bulk breaks through the standard Fabric event. Without this,
+        // area tools would happily mine through claims and protected regions.
+        if (!level.mayInteract(player, pos)) {
+            return;
+        }
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (!PlayerBlockBreakEvents.BEFORE.invoker()
+            .beforeBlockBreak(level, player, pos, state, blockEntity)) {
+            PlayerBlockBreakEvents.CANCELED.invoker()
+                .onBlockBreakCanceled(level, player, pos, state, blockEntity);
+            return;
+        }
         if (level instanceof ServerLevel serverLevel) {
             List<ItemStack> drops = Block.getDrops(state, serverLevel, pos,
                 level.getBlockEntity(pos), player, tool);
@@ -57,6 +72,8 @@ public final class BlockBreakHelper {
             }
         }
         level.destroyBlock(pos, false);
+        PlayerBlockBreakEvents.AFTER.invoker()
+            .afterBlockBreak(level, player, pos, state, blockEntity);
         if (chargeDurability && !player.getAbilities().instabuild) {
             tool.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
         }

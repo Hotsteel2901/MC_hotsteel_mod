@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "hotsteel:block/molten_portal_ns"
+    },
+    "axis=z": {
+      "model": "hotsteel:block/molten_portal_ew"
+    }
+  }
+}
