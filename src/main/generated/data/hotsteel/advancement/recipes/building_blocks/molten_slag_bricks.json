@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_polished_molten_slag": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:polished_molten_slag"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "hotsteel:molten_slag_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polished_molten_slag"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "hotsteel:molten_slag_bricks"
+    ]
+  }
+}

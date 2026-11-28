@@ -1,0 +1,30 @@
+{
+  "parent": "hotsteel:chapter_4",
+  "display": {
+    "icon": {
+      "id": "hotsteel:ember_dash_charm"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.ember_dash_charm.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.ember_dash_charm.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_charm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:ember_dash_charm"
+          }
+        ]
+      }
+    }
+  }
+}

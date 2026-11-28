@@ -1,6 +1,9 @@
 {
   "values": [
     "hotsteel:hot_steel_ladder",
-    "hotsteel:ember_log"
+    "hotsteel:ember_log",
+    "hotsteel:ember_planks",
+    "hotsteel:ember_stairs",
+    "hotsteel:ember_slab"
   ]
 }

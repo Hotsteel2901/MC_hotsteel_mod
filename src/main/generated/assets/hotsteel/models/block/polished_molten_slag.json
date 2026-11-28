@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "hotsteel:block/polished_molten_slag"
+  }
+}

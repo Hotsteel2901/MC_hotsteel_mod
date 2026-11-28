@@ -1,6 +1,7 @@
 package com.hotsteel.content.item;
 
 import com.hotsteel.HotSteel;
+import com.hotsteel.lore.Chronicle;
 
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.network.chat.Component;
@@ -15,17 +16,11 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 
 /**
- * 「热钢手册」— the in-game chronicle of the Molten Age.
- * <p>
- * Right-clicking it opens the chapter viewer. On a server the player also gets a
- * quick summary in chat so the item is still useful without the GUI.
+ * 「热钢手册」— the in-game 8-volume chronicle of the Molten Age.
  */
 public class ChronicleCodexItem extends Item {
 
-    /** Advancement id path of each chapter, index 0 = chapter I. */
-    public static final String[] CHAPTER_PATHS = {
-        "chapter_1", "chapter_2", "chapter_3", "chapter_4", "chapter_5"
-    };
+    public static final String[] CHAPTER_PATHS = Chronicle.CHAPTER_PATHS;
 
     public ChronicleCodexItem(Properties properties) {
         super(properties.rarity(Rarity.RARE).stacksTo(1));
@@ -35,7 +30,7 @@ public class ChronicleCodexItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide) {
-            com.hotsteel.lore.Chronicle.openScreen(player);
+            Chronicle.openScreen(player);
             return InteractionResultHolder.success(stack);
         }
         int unlocked = 0;
@@ -50,7 +45,6 @@ public class ChronicleCodexItem extends Item {
         return InteractionResultHolder.success(stack);
     }
 
-    /** True if the player has already been awarded the given chapter advancement. */
     public static boolean hasChapter(Player player, String path) {
         if (!(player instanceof ServerPlayer serverPlayer)) {
             return false;

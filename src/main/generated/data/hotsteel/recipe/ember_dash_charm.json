@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "C": {
+      "item": "hotsteel:molten_core"
+    },
+    "I": {
+      "item": "hotsteel:molten_steel_ingot"
+    }
+  },
+  "pattern": [
+    " B ",
+    "ICI",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "hotsteel:ember_dash_charm"
+  }
+}

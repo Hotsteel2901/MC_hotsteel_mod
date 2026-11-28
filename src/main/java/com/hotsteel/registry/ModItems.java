@@ -29,6 +29,13 @@ import com.hotsteel.content.item.MoltenSteelScytheItem;
 import com.hotsteel.content.item.MoltenSteelShovelItem;
 import com.hotsteel.content.item.MoltenSteelSwordItem;
 import com.hotsteel.content.item.ScorchedPageItem;
+import com.hotsteel.content.item.EmberDashCharmItem;
+import com.hotsteel.content.item.ForgeCompassItem;
+import com.hotsteel.content.item.MoltenAppleItem;
+import com.hotsteel.content.item.MoltenSteelBowItem;
+import com.hotsteel.content.item.MoltenSteelMaceItem;
+import com.hotsteel.content.item.MoltenSteelPaxelItem;
+import com.hotsteel.content.item.MoltenSteelShieldItem;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -253,6 +260,37 @@ public final class ModItems {
     public static final Item MOLTEN_STEEL_HOE = register("molten_steel_hoe",
         new MoltenSteelHoeItem(ModMaterials.MoltenSteelTier.INSTANCE, new Item.Properties().fireResistant()
             .attributes(HoeItem.createAttributes(ModMaterials.MoltenSteelTier.INSTANCE, -3.0f, 0.0f))));
+
+    public static final Item MOLTEN_STEEL_PAXEL = register("molten_steel_paxel",
+        new MoltenSteelPaxelItem(ModMaterials.MoltenSteelTier.INSTANCE, new Item.Properties().fireResistant()
+            .attributes(PickaxeItem.createAttributes(ModMaterials.MoltenSteelTier.INSTANCE, 4.0f, -2.7f))));
+
+    public static final Item MOLTEN_STEEL_MACE = register("molten_steel_mace",
+        new MoltenSteelMaceItem(new Item.Properties().fireResistant()
+            .durability(ModMaterials.MoltenSteelTier.INSTANCE.getUses())
+            .component(net.minecraft.core.component.DataComponents.TOOL,
+                net.minecraft.world.item.MaceItem.createToolProperties())
+            .attributes(MoltenSteelMaceItem.createAttributes())));
+
+    public static final Item MOLTEN_STEEL_BOW = register("molten_steel_bow",
+        new MoltenSteelBowItem(new Item.Properties().fireResistant().durability(1600)));
+
+    public static final Item MOLTEN_STEEL_SHIELD = register("molten_steel_shield",
+        new MoltenSteelShieldItem(new Item.Properties().fireResistant().durability(900)));
+
+    public static final Item MOLTEN_APPLE = register("molten_apple",
+        new MoltenAppleItem(new Item.Properties().fireResistant()
+            .food(new net.minecraft.world.food.FoodProperties.Builder()
+                .nutrition(10)
+                .saturationModifier(1.5f)
+                .alwaysEdible()
+                .build())));
+
+    public static final Item EMBER_DASH_CHARM = register("ember_dash_charm",
+        new EmberDashCharmItem(new Item.Properties().fireResistant()));
+
+    public static final Item FORGE_COMPASS = register("forge_compass",
+        new ForgeCompassItem(new Item.Properties().fireResistant()));
 
     // ---- Spawn eggs ----
     public static final Item SLAG_CRAWLER_SPAWN_EGG = register("slag_crawler_spawn_egg",

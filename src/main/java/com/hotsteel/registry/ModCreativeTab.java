@@ -102,6 +102,13 @@ public final class ModCreativeTab {
                 output.accept(ModItems.MOLTEN_STEEL_AXE);
                 output.accept(ModItems.MOLTEN_STEEL_SHOVEL);
                 output.accept(ModItems.MOLTEN_STEEL_HOE);
+                output.accept(ModItems.MOLTEN_STEEL_PAXEL);
+                output.accept(ModItems.MOLTEN_STEEL_MACE);
+                output.accept(ModItems.MOLTEN_STEEL_BOW);
+                output.accept(ModItems.MOLTEN_STEEL_SHIELD);
+                output.accept(ModItems.MOLTEN_APPLE);
+                output.accept(ModItems.EMBER_DASH_CHARM);
+                output.accept(ModItems.FORGE_COMPASS);
 
                 // Potions (previously registered but absent from the tab)
                 output.accept(PotionContents.createItemStack(Items.POTION,
@@ -128,6 +135,12 @@ public final class ModCreativeTab {
                 output.accept(ModBlocks.MOLTEN_SHARD_ORE);
                 output.accept(ModBlocks.EMBER_LOG);
                 output.accept(ModBlocks.EMBER_LEAVES);
+                output.accept(ModBlocks.EMBER_PLANKS);
+                output.accept(ModBlocks.EMBER_STAIRS);
+                output.accept(ModBlocks.EMBER_SLAB);
+                output.accept(ModBlocks.POLISHED_MOLTEN_SLAG);
+                output.accept(ModBlocks.MOLTEN_SLAG_BRICKS);
+                output.accept(ModBlocks.MOLTEN_BRAZIER);
             })
             .build());
 

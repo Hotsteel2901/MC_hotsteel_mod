@@ -66,16 +66,17 @@ public final class HotSteelRangedHandler {
             }
             ItemStack weapon = arrow.getWeaponItem();
             boolean hotBow = weapon.is(ModItems.HOT_STEEL_BOW);
+            boolean moltenBow = weapon.is(ModItems.MOLTEN_STEEL_BOW);
             boolean hotCrossbow = weapon.is(ModItems.HOT_STEEL_CROSSBOW);
-            if (!hotBow && !hotCrossbow
+            if (!hotBow && !moltenBow && !hotCrossbow
                 && !arrow.getPickupItemStackOrigin().is(ModItems.HOT_STEEL_ARROW)) {
                 return true;
             }
             if (!entity.fireImmune()) {
                 entity.setRemainingFireTicks(Math.max(entity.getRemainingFireTicks(),
-                    hotCrossbow ? BOLT_IGNITE_TICKS : BOW_IGNITE_TICKS));
+                    moltenBow ? 140 : (hotCrossbow ? BOLT_IGNITE_TICKS : BOW_IGNITE_TICKS)));
             }
-            if (hotCrossbow) {
+            if (hotCrossbow || moltenBow) {
                 burst(arrow, entity, arrow.getOwner() instanceof LivingEntity owner ? owner : null);
             }
             return true;

@@ -6,6 +6,7 @@ import com.hotsteel.content.block.HotSteelLanternBlock;
 import com.hotsteel.content.block.HotSteelPressurePlateBlock;
 import com.hotsteel.content.block.HotSteelSmelterBlock;
 import com.hotsteel.content.block.MoltenAltarBlock;
+import com.hotsteel.content.block.MoltenBrazierBlock;
 import com.hotsteel.content.block.MoltenGlassBlock;
 import com.hotsteel.content.block.MoltenPortalBlock;
 
@@ -267,6 +268,41 @@ public final class ModBlocks {
             .lightLevel(state -> 10)
             .sound(SoundType.GRASS)
             .noOcclusion()));
+
+    /** Crafted timber from petrified Emberwood — warm dark wood with ember veins. */
+    public static final Block EMBER_PLANKS = registerBlock("ember_planks",
+        new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_PLANKS)
+            .mapColor(MapColor.COLOR_ORANGE)
+            .strength(2.5f, 6.0f)
+            .lightLevel(state -> 4)
+            .sound(SoundType.WOOD)));
+
+    public static final Block EMBER_STAIRS = registerBlock("ember_stairs",
+        new StairBlock(EMBER_PLANKS.defaultBlockState(),
+            BlockBehaviour.Properties.ofFullCopy(EMBER_PLANKS)));
+
+    public static final Block EMBER_SLAB = registerBlock("ember_slab",
+        new SlabBlock(BlockBehaviour.Properties.ofFullCopy(EMBER_PLANKS)));
+
+    /** Dressed volcanic slag stone for Molten Realm architecture. */
+    public static final Block POLISHED_MOLTEN_SLAG = registerBlock("polished_molten_slag",
+        new Block(BlockBehaviour.Properties.ofFullCopy(MOLTEN_SLAG)
+            .strength(3.5f, 8.0f)
+            .lightLevel(state -> 4)));
+
+    public static final Block MOLTEN_SLAG_BRICKS = registerBlock("molten_slag_bricks",
+        new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_MOLTEN_SLAG)
+            .lightLevel(state -> 5)));
+
+    /** Blazing forge brazier — grants Fire Resistance and gentle Regeneration within 8 blocks. */
+    public static final Block MOLTEN_BRAZIER = registerBlock("molten_brazier",
+        new MoltenBrazierBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+            .mapColor(MapColor.FIRE)
+            .strength(8.0f, 30.0f)
+            .lightLevel(state -> 15)
+            .sound(SoundType.NETHERITE_BLOCK)
+            .noOcclusion()
+            .requiresCorrectToolForDrops()));
 
     /** The gate itself. Not obtainable as an item; created by the Forge Key. */
     public static final Block MOLTEN_PORTAL = registerBlockNoItem("molten_portal",

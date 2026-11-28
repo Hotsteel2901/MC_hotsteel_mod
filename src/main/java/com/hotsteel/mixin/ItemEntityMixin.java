@@ -1,5 +1,6 @@
 package com.hotsteel.mixin;
 
+import com.hotsteel.registry.ModBlocks;
 import com.hotsteel.registry.ModItems;
 
 import net.minecraft.core.particles.ParticleTypes;
@@ -10,6 +11,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.state.BlockState;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -19,7 +21,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Turns a dropped Steel Ingot into a Hot Steel Ingot by heating it:
- * in lava it takes ~5s (100 ticks); in fire it takes twice as long (~10s / 200 ticks).
+ * in lava or on a Hot Steel Smelter it takes ~5s (100 ticks); in fire it takes ~10s (200 ticks).
+ * Progress cools gradually if the item briefly bounces out of lava instead of hard-resetting.
  */
 @Mixin(ItemEntity.class)
 public abstract class ItemEntityMixin {
@@ -43,14 +46,18 @@ public abstract class ItemEntityMixin {
         }
 
         int add = 0;
-        if (self.isInLava()) {
-            add = 2;                              // lava: full speed -> 100 ticks
+        if (self.isInLava() || hotsteel$onSmelter(self)) {
+            add = 2;                              // lava / smelter: full speed -> 100 ticks (5s)
         } else if (hotsteel$inFire(self)) {
-            add = 1;                              // fire: half speed -> 200 ticks
+            add = 1;                              // fire: half speed -> 200 ticks (10s)
         }
 
         if (add > 0) {
             hotsteel$heatProgress += add;
+            if (self.tickCount % 10 == 0 && self.level() instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(ParticleTypes.FLAME,
+                    self.getX(), self.getY() + 0.15, self.getZ(), 2, 0.08, 0.08, 0.08, 0.01);
+            }
             if (hotsteel$heatProgress >= HEAT_THRESHOLD) {
                 hotsteel$heatProgress = 0;
                 self.setItem(new ItemStack(ModItems.HOT_STEEL_INGOT, stack.getCount()));
@@ -61,8 +68,8 @@ public abstract class ItemEntityMixin {
                         self.getX(), self.getY() + 0.2, self.getZ(), 10, 0.15, 0.15, 0.15, 0.0);
                 }
             }
-        } else {
-            hotsteel$heatProgress = 0;
+        } else if (hotsteel$heatProgress > 0) {
+            hotsteel$heatProgress = Math.max(0, hotsteel$heatProgress - 1);
         }
     }
 
@@ -71,8 +78,12 @@ public abstract class ItemEntityMixin {
         return self.level().getBlockState(self.blockPosition()).getBlock() instanceof BaseFireBlock;
     }
 
-    // Persist the heat progress: without this, walking away (chunk unload) or
-    // restarting the server resets a half-heated ingot to zero.
+    @Unique
+    private boolean hotsteel$onSmelter(ItemEntity self) {
+        BlockState below = self.level().getBlockState(self.blockPosition().below());
+        return below.is(ModBlocks.HOT_STEEL_SMELTER);
+    }
+
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void hotsteel$saveHeat(CompoundTag tag, CallbackInfo ci) {
         tag.putInt("hotsteel:heat", hotsteel$heatProgress);

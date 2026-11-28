@@ -27,6 +27,10 @@
     "hotsteel:molten_steel_pickaxe",
     "hotsteel:molten_steel_axe",
     "hotsteel:molten_steel_shovel",
-    "hotsteel:molten_steel_hoe"
+    "hotsteel:molten_steel_hoe",
+    "hotsteel:molten_steel_paxel",
+    "hotsteel:molten_steel_mace",
+    "hotsteel:molten_steel_bow",
+    "hotsteel:molten_steel_shield"
   ]
 }

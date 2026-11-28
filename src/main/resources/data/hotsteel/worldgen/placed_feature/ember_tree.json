@@ -2,15 +2,8 @@
   "feature": "hotsteel:ember_tree",
   "placement": [
     {
-      "type": "minecraft:count",
+      "type": "minecraft:count_on_every_layer",
       "count": 8
-    },
-    {
-      "type": "minecraft:in_square"
-    },
-    {
-      "type": "minecraft:heightmap",
-      "heightmap": "MOTION_BLOCKING"
     },
     {
       "type": "minecraft:biome"

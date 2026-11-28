@@ -50,7 +50,7 @@ public abstract class BlockMixin {
                                            BlockEntity blockEntity, Entity entity, ItemStack tool,
                                            CallbackInfoReturnable<List<ItemStack>> cir) {
         if (!tool.is(ModItems.HOT_STEEL_PICKAXE) && !tool.is(ModItems.HOT_STEEL_PAXEL)
-            && !tool.is(ModItems.MOLTEN_STEEL_PICKAXE)) {
+            && !tool.is(ModItems.MOLTEN_STEEL_PICKAXE) && !tool.is(ModItems.MOLTEN_STEEL_PAXEL)) {
             return;
         }
         // Silk Touch is a deliberate choice to keep the ore block; auto-smelting

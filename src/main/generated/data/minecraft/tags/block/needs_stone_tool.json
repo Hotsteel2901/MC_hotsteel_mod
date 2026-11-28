@@ -3,6 +3,8 @@
     "hotsteel:crude_steel_block",
     "hotsteel:steel_block",
     "hotsteel:charred_bricks",
-    "hotsteel:molten_slag"
+    "hotsteel:molten_slag",
+    "hotsteel:polished_molten_slag",
+    "hotsteel:molten_slag_bricks"
   ]
 }

@@ -771,7 +771,7 @@ public class AncientForgebornEntity extends Monster {
                 continue;
             }
             minion.moveTo(x, this.getY() + 0.5, z, this.random.nextFloat() * 360.0f, 0.0f);
-            if (minion instanceof SlagCrawlerEntity && target instanceof Player player) {
+            if (target instanceof Player player) {
                 minion.setTarget(player);
             }
             server.addFreshEntity(minion);
@@ -796,12 +796,12 @@ public class AncientForgebornEntity extends Monster {
             dropSafely(server, new ItemStack(ModItems.MOLTEN_STEEL_INGOT, ingots));
             int cores = 1 + this.random.nextInt(3);
             dropSafely(server, new ItemStack(ModItems.MOLTEN_CORE, cores));
-            if (source.getEntity() instanceof ServerPlayer player) {
-                AdvancementHelper.award(player, "chapter_5", "unlocked");
-            } else if (server.getNearestPlayer(this, 32.0) instanceof ServerPlayer player) {
-                AdvancementHelper.award(player, "chapter_5", "unlocked");
+            dropSafely(server, new ItemStack(ModItems.SCORCHED_PAGE, 2));
+            if (source.getEntity() instanceof ServerPlayer killer) {
+                AdvancementHelper.award(killer, "chapter_5", "unlocked");
             }
             for (ServerPlayer player : server.getPlayers(p -> p.distanceTo(this) < 64.0)) {
+                AdvancementHelper.award(player, "chapter_5", "unlocked");
                 player.displayClientMessage(
                     Component.translatable("message.hotsteel.forgeborn_defeated"), false);
             }

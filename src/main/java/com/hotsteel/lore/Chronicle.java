@@ -6,22 +6,20 @@ import java.util.function.Consumer;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * 「熔炉纪元」编年史 — the static chapter table behind the Hot Steel Codex.
- * <p>
- * Every chapter is pure text: the title and body live in the language files, so
- * the story can be translated without touching code. The codex shows all
- * chapters; in-world progression is carried by the advancement tree and by
- * reading {@code scorched_page} fragments.
+ * 「熔炉纪元编年史」— the 8-volume chronicle behind the Hot Steel Codex.
+ * Covers the full arc from the first blast of crude steel to the Ancient
+ * Forgeborn and across the portal into the Molten Realm.
  */
 public final class Chronicle {
 
     private Chronicle() {}
 
-    /** A single chapter of the chronicle. */
-    public record Chapter(String path, String titleKey, String bodyKey) {}
+    /** A single volume/chapter of the chronicle. */
+    public record Chapter(String path, String titleKey, String subtitleKey, String bodyKey) {}
 
     public static final String[] CHAPTER_PATHS = {
-        "chapter_1", "chapter_2", "chapter_3", "chapter_4", "chapter_5"
+        "chapter_1", "chapter_2", "chapter_3", "chapter_4",
+        "chapter_5", "chapter_6", "chapter_7", "chapter_8"
     };
 
     public static final List<Chapter> CHAPTERS = List.of(
@@ -29,27 +27,24 @@ public final class Chronicle {
         chapter("chapter_2"),
         chapter("chapter_3"),
         chapter("chapter_4"),
-        chapter("chapter_5"));
+        chapter("chapter_5"),
+        chapter("chapter_6"),
+        chapter("chapter_7"),
+        chapter("chapter_8"));
 
     private static Chapter chapter(String path) {
         return new Chapter(path,
             "hotsteel.chronicle." + path + ".title",
+            "hotsteel.chronicle." + path + ".subtitle",
             "hotsteel.chronicle." + path + ".body");
     }
 
-    /**
-     * Client-side screen opener, installed by {@code HotSteelClient}. Keeping the
-     * client class out of this common class means a dedicated-server jar never
-     * has to resolve {@code net.minecraft.client.Minecraft} or {@code Screen}.
-     */
     private static Consumer<Player> screenOpener = player -> {};
 
-    /** Called once from the client entrypoint. */
     public static void setScreenOpener(Consumer<Player> opener) {
         screenOpener = opener;
     }
 
-    /** Opens the codex viewer. No-op on a dedicated server. */
     public static void openScreen(Player player) {
         if (!player.level().isClientSide) {
             return;

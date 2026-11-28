@@ -91,15 +91,30 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
         // ---- Molten Realm ----
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .add(key(ModBlocks.HOT_STEEL_LADDER))
             .add(key(ModBlocks.MOLTEN_SLAG))
+            .add(key(ModBlocks.POLISHED_MOLTEN_SLAG))
+            .add(key(ModBlocks.MOLTEN_SLAG_BRICKS))
+            .add(key(ModBlocks.MOLTEN_BRAZIER))
             .add(key(ModBlocks.MOLTEN_SHARD_ORE));
         this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(key(ModBlocks.ASH_BLOCK));
-        this.tag(BlockTags.MINEABLE_WITH_AXE).add(key(ModBlocks.EMBER_LOG));
+        this.tag(BlockTags.MINEABLE_WITH_AXE)
+            .add(key(ModBlocks.EMBER_LOG))
+            .add(key(ModBlocks.EMBER_PLANKS))
+            .add(key(ModBlocks.EMBER_STAIRS))
+            .add(key(ModBlocks.EMBER_SLAB));
         this.tag(BlockTags.MINEABLE_WITH_HOE).add(key(ModBlocks.EMBER_LEAVES));
         this.tag(BlockTags.NEEDS_STONE_TOOL)
-            .add(key(ModBlocks.MOLTEN_SLAG));
-        this.tag(BlockTags.NEEDS_IRON_TOOL).add(key(ModBlocks.MOLTEN_SHARD_ORE));
+            .add(key(ModBlocks.MOLTEN_SLAG))
+            .add(key(ModBlocks.POLISHED_MOLTEN_SLAG))
+            .add(key(ModBlocks.MOLTEN_SLAG_BRICKS));
+        this.tag(BlockTags.NEEDS_IRON_TOOL)
+            .add(key(ModBlocks.MOLTEN_SHARD_ORE))
+            .add(key(ModBlocks.MOLTEN_BRAZIER));
         this.tag(BlockTags.LEAVES).add(key(ModBlocks.EMBER_LEAVES));
         this.tag(BlockTags.LOGS).add(key(ModBlocks.EMBER_LOG));
+        this.tag(BlockTags.PLANKS).add(key(ModBlocks.EMBER_PLANKS));
+        this.tag(BlockTags.WOODEN_STAIRS).add(key(ModBlocks.EMBER_STAIRS));
+        this.tag(BlockTags.WOODEN_SLABS).add(key(ModBlocks.EMBER_SLAB));
     }
 }

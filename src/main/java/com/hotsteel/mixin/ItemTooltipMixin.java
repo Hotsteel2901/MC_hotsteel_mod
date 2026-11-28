@@ -21,11 +21,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Describes what every Hot Steel / Molten-forged item actually does.
- * <p>
- * The two sets are deliberately distinct, so each piece gets its own line — the
- * Hot Steel hoe tills while the sickle harvests, the Molten-forged sword throws a
- * flame wave while the Hot Steel sword strikes a point, and so on.
+ * Adds rich lore & mechanical descriptions to every Hot Steel / Molten Age /
+ * Molten Realm item and block.
  */
 @Mixin(Item.class)
 public abstract class ItemTooltipMixin {
@@ -46,8 +43,16 @@ public abstract class ItemTooltipMixin {
             hotsteel$line(tooltip, "item.hotsteel.scorched_page.lore");
         } else if (item == ModItems.MOLTEN_CORE) {
             hotsteel$line(tooltip, "item.hotsteel.molten_core.lore");
+        } else if (item == ModItems.MOLTEN_PORTAL_IGNITER) {
+            hotsteel$line(tooltip, "item.hotsteel.molten_portal_igniter.lore");
         } else if (item == ModItems.HOT_STEEL_APPLE) {
             hotsteel$line(tooltip, "item.hotsteel.hot_steel_apple.lore");
+        } else if (item == ModItems.MOLTEN_APPLE) {
+            hotsteel$line(tooltip, "item.hotsteel.molten_apple.lore");
+        } else if (item == ModItems.EMBER_DASH_CHARM) {
+            hotsteel$line(tooltip, "item.hotsteel.ember_dash_charm.lore");
+        } else if (item == ModItems.FORGE_COMPASS) {
+            hotsteel$line(tooltip, "item.hotsteel.forge_compass.lore");
         } else if (item == ModItems.HOT_STEEL_ARROW) {
             hotsteel$line(tooltip, "item.hotsteel.hot_steel_arrow.lore");
         } else if (item == ModItems.HOT_STEEL_FIREBALL) {
@@ -98,6 +103,14 @@ public abstract class ItemTooltipMixin {
             hotsteel$line(tooltip, "item.hotsteel.molten_steel_shovel.lore");
         } else if (item == ModItems.MOLTEN_STEEL_HOE) {
             hotsteel$line(tooltip, "item.hotsteel.molten_steel_hoe.lore");
+        } else if (item == ModItems.MOLTEN_STEEL_PAXEL) {
+            hotsteel$line(tooltip, "item.hotsteel.molten_steel_paxel.lore");
+        } else if (item == ModItems.MOLTEN_STEEL_MACE) {
+            hotsteel$line(tooltip, "item.hotsteel.molten_steel_mace.lore");
+        } else if (item == ModItems.MOLTEN_STEEL_BOW) {
+            hotsteel$line(tooltip, "item.hotsteel.molten_steel_bow.lore");
+        } else if (item == ModItems.MOLTEN_STEEL_SHIELD) {
+            hotsteel$line(tooltip, "item.hotsteel.molten_steel_shield.lore");
 
         // ---- spawn eggs --------------------------------------------------
         } else if (item == ModItems.LAVA_GOLEM_SPAWN_EGG) {
@@ -111,7 +124,7 @@ public abstract class ItemTooltipMixin {
         } else if (item == ModItems.ANCIENT_FORGEBORN_SPAWN_EGG) {
             hotsteel$line(tooltip, "item.hotsteel.ancient_forgeborn_spawn_egg.lore");
 
-        // ---- armor: the two sets have different bonuses ------------------
+        // ---- armor -------------------------------------------------------
         } else if (item == ModItems.HOT_STEEL_HELMET || item == ModItems.HOT_STEEL_CHESTPLATE
             || item == ModItems.HOT_STEEL_LEGGINGS || item == ModItems.HOT_STEEL_BOOTS) {
             hotsteel$line(tooltip, "item.hotsteel.armor.lore");
@@ -161,6 +174,22 @@ public abstract class ItemTooltipMixin {
                 hotsteel$line(tooltip, "block.hotsteel.hot_steel_wall.lore");
             } else if (block == ModBlocks.CHARRED_BRICKS) {
                 hotsteel$line(tooltip, "block.hotsteel.charred_bricks.lore");
+            } else if (block == ModBlocks.MOLTEN_SLAG) {
+                hotsteel$line(tooltip, "block.hotsteel.molten_slag.lore");
+            } else if (block == ModBlocks.ASH_BLOCK) {
+                hotsteel$line(tooltip, "block.hotsteel.ash_block.lore");
+            } else if (block == ModBlocks.MOLTEN_SHARD_ORE) {
+                hotsteel$line(tooltip, "block.hotsteel.molten_shard_ore.lore");
+            } else if (block == ModBlocks.EMBER_LOG) {
+                hotsteel$line(tooltip, "block.hotsteel.ember_log.lore");
+            } else if (block == ModBlocks.EMBER_LEAVES) {
+                hotsteel$line(tooltip, "block.hotsteel.ember_leaves.lore");
+            } else if (block == ModBlocks.EMBER_PLANKS) {
+                hotsteel$line(tooltip, "block.hotsteel.ember_planks.lore");
+            } else if (block == ModBlocks.POLISHED_MOLTEN_SLAG || block == ModBlocks.MOLTEN_SLAG_BRICKS) {
+                hotsteel$line(tooltip, "block.hotsteel.molten_slag_bricks.lore");
+            } else if (block == ModBlocks.MOLTEN_BRAZIER) {
+                hotsteel$line(tooltip, "block.hotsteel.molten_brazier.lore");
             }
         }
     }

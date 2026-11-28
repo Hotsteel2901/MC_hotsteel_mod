@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "hotsteel:hot_steel_apple"
+    },
+    "I": {
+      "item": "hotsteel:molten_steel_ingot"
+    }
+  },
+  "pattern": [
+    "III",
+    "IAI",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hotsteel:molten_apple"
+  }
+}

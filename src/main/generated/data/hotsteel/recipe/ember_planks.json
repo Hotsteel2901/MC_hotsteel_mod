@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "hotsteel:ember_log"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "hotsteel:ember_planks"
+  }
+}

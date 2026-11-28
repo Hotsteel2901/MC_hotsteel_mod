@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "hotsteel:block/ember_planks",
+    "side": "hotsteel:block/ember_planks",
+    "top": "hotsteel:block/ember_planks"
+  }
+}

@@ -27,10 +27,8 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * 「熔火祭坛」— the ritual focus of the Molten Age.
- * <p>
- * Standing on a 3×3 platform of Blocks of Hot Steel, the altar accepts a Molten
- * Core: right-clicking with one in hand consumes the core, erupts in lava
- * particles and summons the Ancient Forgeborn — the final boss of the story.
+ * Standing on a 3×3 platform of Hot Steel or Molten Steel blocks, accepts a
+ * Molten Core to summon the Ancient Forgeborn.
  */
 public class MoltenAltarBlock extends Block implements EntityBlock {
 
@@ -75,20 +73,17 @@ public class MoltenAltarBlock extends Block implements EntityBlock {
                 Component.translatable("message.hotsteel.altar_needs_platform"), true);
             return ItemInteractionResult.SUCCESS;
         }
-        // One boss at a time per area: otherwise a stack of Molten Cores turns
-        // the altar into a boss printer (each boss is persistent and floods lava).
         if (!level.getEntitiesOfClass(AncientForgebornEntity.class,
                 new AABB(pos).inflate(64.0)).isEmpty()) {
             player.displayClientMessage(
                 Component.translatable("message.hotsteel.altar_boss_present"), true);
             return ItemInteractionResult.SUCCESS;
         }
-        BlockPos altarPos = pos;
         AncientForgebornEntity boss = ModEntities.ANCIENT_FORGEBORN.create(level);
         if (boss == null) {
             return ItemInteractionResult.SUCCESS;
         }
-        boss.moveTo(altarPos.getX() + 0.5, altarPos.getY() + 1.0, altarPos.getZ() + 0.5,
+        boss.moveTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
             level.random.nextFloat() * 360.0f, 0.0f);
         level.addFreshEntity(boss);
 
@@ -97,24 +92,25 @@ public class MoltenAltarBlock extends Block implements EntityBlock {
         }
         if (level instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(ParticleTypes.LAVA,
-                altarPos.getX() + 0.5, altarPos.getY() + 1.2, altarPos.getZ() + 0.5,
+                pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5,
                 80, 1.2, 0.6, 1.2, 0.1);
             serverLevel.sendParticles(ParticleTypes.FLAME,
-                altarPos.getX() + 0.5, altarPos.getY() + 1.2, altarPos.getZ() + 0.5,
+                pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5,
                 60, 1.0, 0.8, 1.0, 0.08);
         }
-        level.playSound(null, altarPos, SoundEvents.WITHER_SPAWN, SoundSource.BLOCKS, 1.6f, 0.7f);
+        level.playSound(null, pos, SoundEvents.WITHER_SPAWN, SoundSource.BLOCKS, 1.6f, 0.7f);
         player.displayClientMessage(
             Component.translatable("message.hotsteel.altar_awakened"), false);
         return ItemInteractionResult.SUCCESS;
     }
 
-    /** True if the block directly under the altar is part of a full 3×3 hot steel platform. */
+    /** True if the block directly under the altar sits on a full 3×3 Hot Steel or Molten Steel platform. */
     public static boolean hasPlatform(Level level, BlockPos altarPos) {
         BlockPos center = altarPos.below();
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
-                if (!level.getBlockState(center.offset(dx, 0, dz)).is(ModBlocks.HOT_STEEL_BLOCK)) {
+                BlockState s = level.getBlockState(center.offset(dx, 0, dz));
+                if (!s.is(ModBlocks.HOT_STEEL_BLOCK) && !s.is(ModBlocks.MOLTEN_STEEL_BLOCK)) {
                     return false;
                 }
             }

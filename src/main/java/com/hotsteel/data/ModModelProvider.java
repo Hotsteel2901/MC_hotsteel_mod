@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
 import net.minecraft.data.models.model.ModelTemplates;
-import net.minecraft.data.models.model.TexturedModel;
 
 public class ModModelProvider extends FabricModelProvider {
 
@@ -27,16 +26,23 @@ public class ModModelProvider extends FabricModelProvider {
         // ---- Molten Age blocks ----
         gen.createTrivialCube(ModBlocks.MOLTEN_STEEL_BLOCK);
         gen.createTrivialCube(ModBlocks.CHARRED_BRICKS);
-        // molten glass / altar / chain / lantern models are hand-written
-        // (glass needs a translucent model, the altar a custom multi-part model).
 
         // ---- Molten Realm blocks ----
         gen.createTrivialCube(ModBlocks.MOLTEN_SLAG);
         gen.createTrivialCube(ModBlocks.ASH_BLOCK);
         gen.createTrivialCube(ModBlocks.MOLTEN_SHARD_ORE);
         gen.createTrivialCube(ModBlocks.EMBER_LEAVES);
-        gen.createAxisAlignedPillarBlock(ModBlocks.EMBER_LOG, TexturedModel.COLUMN);
-        // The portal blockstate and its two translucent plane models are hand-written.
+        // Use woodProvider().log() so side maps to block/ember_log (NOT ember_log_side),
+        // fixing the purple-black missing texture checkerboard on Emberwood trees!
+        gen.woodProvider(ModBlocks.EMBER_LOG).log(ModBlocks.EMBER_LOG);
+
+        // ---- New Molten Realm building blocks ----
+        gen.family(ModBlocks.EMBER_PLANKS)
+            .stairs(ModBlocks.EMBER_STAIRS)
+            .slab(ModBlocks.EMBER_SLAB);
+        gen.createTrivialCube(ModBlocks.POLISHED_MOLTEN_SLAG);
+        gen.createTrivialCube(ModBlocks.MOLTEN_SLAG_BRICKS);
+        // molten_brazier / molten_glass / molten_altar / molten_portal are hand-written JSON.
     }
 
     @Override
@@ -85,9 +91,12 @@ public class ModModelProvider extends FabricModelProvider {
         gen.generateFlatItem(ModItems.MOLTEN_STEEL_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
         gen.generateFlatItem(ModItems.MOLTEN_STEEL_SHOVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
         gen.generateFlatItem(ModItems.MOLTEN_STEEL_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(ModItems.MOLTEN_STEEL_PAXEL, ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(ModItems.MOLTEN_STEEL_MACE, ModelTemplates.FLAT_HANDHELD_ITEM);
 
-        // The three spawn eggs use the vanilla spawn-egg template model (hand-written).
-
-        // bow / crossbow / trident / shield / fishing-rod item models are hand-written
+        gen.generateFlatItem(ModItems.MOLTEN_APPLE, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(ModItems.EMBER_DASH_CHARM, ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(ModItems.FORGE_COMPASS, ModelTemplates.FLAT_ITEM);
+        // molten_steel_bow & molten_steel_shield use hand-written models with overrides.
     }
 }

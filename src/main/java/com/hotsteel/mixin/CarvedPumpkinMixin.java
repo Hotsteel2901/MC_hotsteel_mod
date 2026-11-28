@@ -22,39 +22,34 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Lets players summon a Lava Golem exactly like an Iron Golem — build a
- * T-shape out of Hot Steel blocks and place a carved pumpkin on top. The whole
- * structure is consumed and a player-created Lava Golem appears. This makes the
- * golem fully obtainable in survival mode (no spawn egg needed).
+ * Lets players summon a Lava Golem like an Iron Golem — build a T-shape out of
+ * Hot Steel (or Molten Steel) blocks in either East-West or North-South
+ * orientation and place a carved pumpkin on top.
  */
 @Mixin(CarvedPumpkinBlock.class)
 public abstract class CarvedPumpkinMixin {
 
-    /**
-     * Runs every time a carved pumpkin / jack o'lantern is placed. Mirrors the
-     * vanilla iron-golem structure check but for Hot Steel blocks:
-     * <pre>
-     *   ~ ^ ~    top    (the pumpkin head being placed)
-     *   # # #    middle (torso + arms)
-     *   ~ # ~    bottom (legs)
-     * </pre>
-     */
     @Inject(method = "trySpawnGolem", at = @At("HEAD"), cancellable = true)
     private void hotsteel$trySpawnLavaGolem(Level level, BlockPos pos, CallbackInfo ci) {
         if (level.isClientSide) {
             return;
         }
-        if (!isHotSteel(level, pos.below())
-            || !isHotSteel(level, pos.below().east())
-            || !isHotSteel(level, pos.below().west())
-            || !isHotSteel(level, pos.below(2))) {
+        if (!isForgeSteel(level, pos.below()) || !isForgeSteel(level, pos.below(2))) {
             return;
         }
-        // Like vanilla, the air cells around the body must not be full of fluid.
-        if (!isEmptyFluid(level, pos.below().north())
-            || !isEmptyFluid(level, pos.below().south())
-            || !isEmptyFluid(level, pos.below(2).east())
-            || !isEmptyFluid(level, pos.below(2).west())) {
+
+        boolean eastWest = isForgeSteel(level, pos.below().east())
+            && isForgeSteel(level, pos.below().west())
+            && isEmptyFluid(level, pos.below(2).east())
+            && isEmptyFluid(level, pos.below(2).west());
+
+        boolean northSouth = !eastWest
+            && isForgeSteel(level, pos.below().north())
+            && isForgeSteel(level, pos.below().south())
+            && isEmptyFluid(level, pos.below(2).north())
+            && isEmptyFluid(level, pos.below(2).south());
+
+        if (!eastWest && !northSouth) {
             return;
         }
 
@@ -62,7 +57,7 @@ public abstract class CarvedPumpkinMixin {
         if (golem == null) {
             return;
         }
-        consumeStructure(level, pos);
+        consumeStructure(level, pos, eastWest);
         golem.setPlayerCreated(true);
         float yaw = Mth.wrapDegrees(level.random.nextFloat() * 360.0F);
         golem.moveTo(pos.getX() + 0.5, pos.below(2).getY() + 0.05, pos.getZ() + 0.5, yaw, 0.0F);
@@ -77,8 +72,9 @@ public abstract class CarvedPumpkinMixin {
     }
 
     @Unique
-    private static boolean isHotSteel(Level level, BlockPos pos) {
-        return level.getBlockState(pos).is(ModBlocks.HOT_STEEL_BLOCK);
+    private static boolean isForgeSteel(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.is(ModBlocks.HOT_STEEL_BLOCK) || state.is(ModBlocks.MOLTEN_STEEL_BLOCK);
     }
 
     @Unique
@@ -86,12 +82,11 @@ public abstract class CarvedPumpkinMixin {
         return level.getFluidState(pos).isEmpty();
     }
 
-    /** Remove the head + 4 body blocks with vanilla-style break effects. */
     @Unique
-    private static void consumeStructure(Level level, BlockPos head) {
-        BlockPos[] positions = {
-            head, head.below(), head.below().east(), head.below().west(), head.below(2)
-        };
+    private static void consumeStructure(Level level, BlockPos head, boolean eastWest) {
+        BlockPos armA = eastWest ? head.below().east() : head.below().north();
+        BlockPos armB = eastWest ? head.below().west() : head.below().south();
+        BlockPos[] positions = { head, head.below(), armA, armB, head.below(2) };
         for (BlockPos p : positions) {
             BlockState state = level.getBlockState(p);
             level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);

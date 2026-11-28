@@ -1,0 +1,23 @@
+{
+  "parent": "hotsteel:chapter_7",
+  "display": {
+    "icon": {
+      "id": "hotsteel:forge_heart"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.chapter_8.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.chapter_8.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

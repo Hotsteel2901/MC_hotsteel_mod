@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hotsteel:charred_bricks"
+    },
+    "I": {
+      "item": "hotsteel:molten_steel_ingot"
+    },
+    "M": {
+      "item": "hotsteel:molten_core"
+    }
+  },
+  "pattern": [
+    "IMI",
+    "CCC",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "hotsteel:molten_brazier"
+  }
+}

@@ -2,6 +2,8 @@ package com.hotsteel.content.item;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -16,22 +18,16 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Hot Steel hoe — a field preparation tool. Right-clicking tillable ground tills
- * the whole 3x3 around it at once.
- * <p>
- * Harvesting is deliberately NOT part of this tool: that job belongs to the
- * {@link HotSteelSickleItem}, so the hoe and the sickle never do the same thing.
+ * Hot Steel hoe — tills a 3x3 area of dirt/grass into farmland at once.
  */
 public class HotSteelHoeItem extends HoeItem {
 
-    /** Blocks this hoe can turn into farmland, and what they become. */
     private static final int RADIUS = 1;
 
     public HotSteelHoeItem(Tier tier, Item.Properties properties) {
         super(tier, properties);
     }
 
-    /** Called after a successful area-till; subclasses use it for extra effects. */
     protected void afterTill(Level level, BlockPos center, Player player, ItemStack tool) {
         // no extra effect on the Hot Steel hoe
     }
@@ -53,7 +49,7 @@ public class HotSteelHoeItem extends HoeItem {
             for (int dx = -RADIUS; dx <= RADIUS; dx++) {
                 for (int dz = -RADIUS; dz <= RADIUS; dz++) {
                     BlockPos pos = center.offset(dx, 0, dz);
-                    if (canTill(level, pos)) {
+                    if (level.mayInteract(player, pos) && canTill(level, pos)) {
                         level.setBlock(pos, Blocks.FARMLAND.defaultBlockState(), 11);
                         if (!player.getAbilities().instabuild) {
                             tool.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
@@ -63,14 +59,14 @@ public class HotSteelHoeItem extends HoeItem {
                 }
             }
             if (tilled > 0) {
+                level.playSound(null, center, SoundEvents.HOE_TILL, SoundSource.BLOCKS, 1.0f, 1.0f);
                 afterTill(level, center, player, tool);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    /** Vanilla-like tilling rule: dirt-ish ground with air above. */
-    private static boolean canTill(Level level, BlockPos pos) {
+    protected static boolean canTill(Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         Block block = state.getBlock();
         boolean tillable = block == Blocks.GRASS_BLOCK || block == Blocks.DIRT

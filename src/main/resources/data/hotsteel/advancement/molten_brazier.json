@@ -1,0 +1,30 @@
+{
+  "parent": "hotsteel:chapter_4",
+  "display": {
+    "icon": {
+      "id": "hotsteel:molten_brazier"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.molten_brazier.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.molten_brazier.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_brazier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:molten_brazier"
+          }
+        ]
+      }
+    }
+  }
+}

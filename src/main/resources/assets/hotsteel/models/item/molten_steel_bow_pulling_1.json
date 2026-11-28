@@ -1,0 +1,6 @@
+{
+  "parent": "hotsteel:item/molten_steel_bow",
+  "textures": {
+    "layer0": "hotsteel:item/molten_steel_bow_pulling_1"
+  }
+}

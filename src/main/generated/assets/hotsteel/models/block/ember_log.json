@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cube_column",
   "textures": {
     "end": "hotsteel:block/ember_log_top",
-    "side": "hotsteel:block/ember_log_side"
+    "side": "hotsteel:block/ember_log"
   }
 }

@@ -12,6 +12,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -19,9 +20,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
  * A surface landmark of the Molten Realm: a cracked 9x9 forge platform, four
- * Hot Steel pillars, a central Molten Altar, and a loot chest. It is the first
- * "dungeon-like" destination in the realm and the anchor for future jigsaw
- * structures.
+ * Hot Steel pillars, a central Molten Altar, and a loot chest. Anchored on
+ * solid terrain with charred-brick foundation piers so it never floats over lava.
  */
 public class MoltenForgeRuinFeature extends Feature<NoneFeatureConfiguration> {
 
@@ -38,30 +38,55 @@ public class MoltenForgeRuinFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos origin = context.origin();
         RandomSource random = context.random();
 
-        // Do not carve into a solid hill; the surface anchor should be open.
-        if (!level.getBlockState(origin).canBeReplaced()) {
+        // Stay inside the cavern (below ceiling, above lava sea) and require solid ground beneath.
+        if (origin.getY() < 33 || origin.getY() > 108) {
+            return false;
+        }
+        BlockState below = level.getBlockState(origin.below());
+        if (!level.getBlockState(origin).canBeReplaced()
+            || !below.isSolid()
+            || !below.getFluidState().isEmpty()
+            || below.is(Blocks.BEDROCK)) {
             return false;
         }
 
-        // 9x9 platform: charred brick rim, molten slag floor.
+        // 9x9 platform: charred brick rim, molten slag floor, plus downward support piers.
         for (int dx = -4; dx <= 4; dx++) {
             for (int dz = -4; dz <= 4; dz++) {
                 boolean rim = Math.abs(dx) == 4 || Math.abs(dz) == 4;
                 level.setBlock(origin.offset(dx, -1, dz),
                     (rim ? ModBlocks.CHARRED_BRICKS : ModBlocks.MOLTEN_SLAG).defaultBlockState(), 2);
                 for (int dy = 0; dy <= 5; dy++) {
-                    level.setBlock(origin.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), 2);
+                    BlockPos clearPos = origin.offset(dx, dy, dz);
+                    if (!level.getBlockState(clearPos).is(Blocks.BEDROCK)) {
+                        level.setBlock(clearPos, Blocks.AIR.defaultBlockState(), 2);
+                    }
+                }
+                // Extend corner/rim foundations down to solid rock so ruins never hover.
+                if (rim) {
+                    for (int dy = -2; dy >= -10; dy--) {
+                        BlockPos pierPos = origin.offset(dx, dy, dz);
+                        BlockState pierState = level.getBlockState(pierPos);
+                        if (pierState.isSolid() && pierState.getFluidState().isEmpty()) {
+                            break;
+                        }
+                        level.setBlock(pierPos, ModBlocks.CHARRED_BRICKS.defaultBlockState(), 2);
+                    }
                 }
             }
         }
 
-        // Four broken Hot Steel pillars.
+        // Four broken Hot Steel pillars topped with glowing lanterns on some corners.
         for (int dx : new int[] {-3, 3}) {
             for (int dz : new int[] {-3, 3}) {
-                int height = 2 + random.nextInt(2);
+                int height = 2 + random.nextInt(3);
                 for (int dy = 0; dy < height; dy++) {
                     level.setBlock(origin.offset(dx, dy, dz),
                         ModBlocks.HOT_STEEL_BRICKS.defaultBlockState(), 2);
+                }
+                if (random.nextBoolean()) {
+                    level.setBlock(origin.offset(dx, height, dz),
+                        ModBlocks.MOLTEN_LANTERN.defaultBlockState(), 2);
                 }
             }
         }
@@ -74,8 +99,6 @@ public class MoltenForgeRuinFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         level.setBlock(origin.above(), ModBlocks.MOLTEN_ALTAR.defaultBlockState(), 2);
-        // WorldGenRegion does not always instantiate custom block entities; the
-        // chest below gets one because we query it, so query the altar as well.
         level.getBlockEntity(origin.above());
 
         // Loot chest behind one of the pillars.

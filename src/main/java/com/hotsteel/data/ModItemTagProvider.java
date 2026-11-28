@@ -111,10 +111,16 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
         // Tool type tags
         this.tag(ItemTags.SWORDS)
             .add(k(ModItems.MOLTEN_STEEL_SWORD)).add(k(ModItems.MOLTEN_STEEL_SCYTHE));
-        this.tag(ItemTags.PICKAXES).add(k(ModItems.MOLTEN_STEEL_PICKAXE));
-        this.tag(ItemTags.AXES).add(k(ModItems.MOLTEN_STEEL_AXE));
-        this.tag(ItemTags.SHOVELS).add(k(ModItems.MOLTEN_STEEL_SHOVEL));
+        this.tag(ItemTags.PICKAXES)
+            .add(k(ModItems.MOLTEN_STEEL_PICKAXE)).add(k(ModItems.MOLTEN_STEEL_PAXEL));
+        this.tag(ItemTags.AXES)
+            .add(k(ModItems.MOLTEN_STEEL_AXE)).add(k(ModItems.MOLTEN_STEEL_PAXEL));
+        this.tag(ItemTags.SHOVELS)
+            .add(k(ModItems.MOLTEN_STEEL_SHOVEL)).add(k(ModItems.MOLTEN_STEEL_PAXEL));
         this.tag(ItemTags.HOES).add(k(ModItems.MOLTEN_STEEL_HOE));
+        this.tag(ItemTags.MACE_ENCHANTABLE).add(k(ModItems.MOLTEN_STEEL_MACE));
+        this.tag(ItemTags.BOW_ENCHANTABLE).add(k(ModItems.MOLTEN_STEEL_BOW));
+        this.tag(ItemTags.PLANKS).add(k(ModBlocks.EMBER_PLANKS.asItem()));
 
         // Melee enchantability
         this.tag(ItemTags.SWORD_ENCHANTABLE)
@@ -131,10 +137,12 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
         // Mining enchantability
         this.tag(ItemTags.MINING_ENCHANTABLE)
             .add(k(ModItems.MOLTEN_STEEL_PICKAXE)).add(k(ModItems.MOLTEN_STEEL_AXE))
-            .add(k(ModItems.MOLTEN_STEEL_SHOVEL)).add(k(ModItems.MOLTEN_STEEL_HOE));
+            .add(k(ModItems.MOLTEN_STEEL_SHOVEL)).add(k(ModItems.MOLTEN_STEEL_HOE))
+            .add(k(ModItems.MOLTEN_STEEL_PAXEL));
         this.tag(ItemTags.MINING_LOOT_ENCHANTABLE)
             .add(k(ModItems.MOLTEN_STEEL_PICKAXE)).add(k(ModItems.MOLTEN_STEEL_AXE))
-            .add(k(ModItems.MOLTEN_STEEL_SHOVEL)).add(k(ModItems.MOLTEN_STEEL_HOE));
+            .add(k(ModItems.MOLTEN_STEEL_SHOVEL)).add(k(ModItems.MOLTEN_STEEL_HOE))
+            .add(k(ModItems.MOLTEN_STEEL_PAXEL));
 
         // Armor
         this.tag(ItemTags.ARMOR_ENCHANTABLE)
@@ -157,12 +165,16 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
             .add(k(ModItems.MOLTEN_STEEL_LEGGINGS)).add(k(ModItems.MOLTEN_STEEL_BOOTS))
             .add(k(ModItems.MOLTEN_STEEL_SWORD)).add(k(ModItems.MOLTEN_STEEL_SCYTHE))
             .add(k(ModItems.MOLTEN_STEEL_PICKAXE)).add(k(ModItems.MOLTEN_STEEL_AXE))
-            .add(k(ModItems.MOLTEN_STEEL_SHOVEL)).add(k(ModItems.MOLTEN_STEEL_HOE));
+            .add(k(ModItems.MOLTEN_STEEL_SHOVEL)).add(k(ModItems.MOLTEN_STEEL_HOE))
+            .add(k(ModItems.MOLTEN_STEEL_PAXEL)).add(k(ModItems.MOLTEN_STEEL_MACE))
+            .add(k(ModItems.MOLTEN_STEEL_BOW)).add(k(ModItems.MOLTEN_STEEL_SHIELD));
         this.tag(ItemTags.VANISHING_ENCHANTABLE)
             .add(k(ModItems.MOLTEN_STEEL_HELMET)).add(k(ModItems.MOLTEN_STEEL_CHESTPLATE))
             .add(k(ModItems.MOLTEN_STEEL_LEGGINGS)).add(k(ModItems.MOLTEN_STEEL_BOOTS))
             .add(k(ModItems.MOLTEN_STEEL_SWORD)).add(k(ModItems.MOLTEN_STEEL_SCYTHE))
             .add(k(ModItems.MOLTEN_STEEL_PICKAXE)).add(k(ModItems.MOLTEN_STEEL_AXE))
-            .add(k(ModItems.MOLTEN_STEEL_SHOVEL)).add(k(ModItems.MOLTEN_STEEL_HOE));
+            .add(k(ModItems.MOLTEN_STEEL_SHOVEL)).add(k(ModItems.MOLTEN_STEEL_HOE))
+            .add(k(ModItems.MOLTEN_STEEL_PAXEL)).add(k(ModItems.MOLTEN_STEEL_MACE))
+            .add(k(ModItems.MOLTEN_STEEL_BOW)).add(k(ModItems.MOLTEN_STEEL_SHIELD));
     }
 }

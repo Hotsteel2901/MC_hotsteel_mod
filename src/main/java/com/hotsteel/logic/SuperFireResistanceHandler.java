@@ -29,50 +29,43 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 /**
- * Drives the Hot Steel armor set bonuses and the Super Fire Resistance potion:
+ * Drives the Hot Steel & Molten Steel armor set bonuses, Forge Blessing, and the
+ * Super Fire Resistance potion.
  * <ul>
- *   <li><b>2+ pieces — Flame Ward:</b> immune to fire damage (fire, magma, fireballs…),
- *       but lava still hurts without the full set.</li>
- *   <li><b>4 pieces + fire environment — Super Fire Resistance:</b> up to 60s of full
- *       fire/lava immunity plus water-like lava movement (Dolphin's Grace speed boost),
- *       with a HUD countdown effect. With the boots, the player can also walk ON lava.</li>
- *   <li><b>Potion of Super Fire Resistance:</b> grants the same immunity + lava movement
- *       without any armor (managed so we never strip a potion-applied effect).</li>
+ *   <li><b>2+ pieces (Flame Ward):</b> immune to non-lava fire damage.</li>
+ *   <li><b>4 pieces Hot Steel (Super Fire Resistance):</b> up to 60s of full fire/lava
+ *       immunity + lava walking + water-like lava swimming.</li>
+ *   <li><b>4 pieces Molten Steel (Molten Body):</b> permanent fire/lava immunity with no
+ *       60s timeout, continuous healing in lava, and an expanded 5-block scorching aura.</li>
+ *   <li><b>2+ pieces Molten Steel (Molten Thorns):</b> any melee attacker is ignited.</li>
  * </ul>
  */
 public final class SuperFireResistanceHandler {
 
     private SuperFireResistanceHandler() {}
 
-    private static final int MAX_TICKS = 1200; // 60 seconds
-    /** Molten-forged pieces required for the "molten thorns" trait. */
+    private static final int MAX_TICKS = 1200; // 60 seconds for Hot Steel set
     private static final int MOLTEN_PIECES_FOR_THORNS = 2;
-    /** Fire ticks applied to whatever melee-hits a Molten-forged wearer (5s). */
     private static final int MOLTEN_THORNS_TICKS = 100;
     private static final Map<UUID, Integer> TIMER = new HashMap<>();
     private static final Set<UUID> HAD_FULL_SET = new HashSet<>();
     private static final Set<UUID> HAD_TWO_SET = new HashSet<>();
-    /** Players who already got the "Molten Body" announcement. */
     private static final Set<UUID> HAD_MOLTEN_SET = new HashSet<>();
-    /** Players whose SUPER_FIRE_RESISTANCE effect was applied by us (armor). */
     private static final Set<UUID> MANAGED = new HashSet<>();
 
-    /** Client-safe check: driven by the auto-synced marker effect. */
+    /** Client-safe check: driven by auto-synced beneficial effects. */
     public static boolean isActive(LivingEntity entity) {
-        return entity.hasEffect(ModEffects.SUPER_FIRE_RESISTANCE);
+        return entity.hasEffect(ModEffects.SUPER_FIRE_RESISTANCE)
+            || entity.hasEffect(ModEffects.FORGE_BLESSING);
     }
 
-    /**
-     * Returns true if any part of the entity's bounding box intersects a lava block.
-     * Checks the whole bounding box (not just eye level) so the effect and speed
-     * boost stay stable across bobbing at the lava surface.
-     */
     public static boolean isBodyTouchingLava(LivingEntity entity) {
         if (entity.isInLava()) {
-            return true; // fast path: eye-level check is enough when fully submerged
+            return true;
         }
         AABB box = entity.getBoundingBox();
         Level level = entity.level();
@@ -95,7 +88,6 @@ public final class SuperFireResistanceHandler {
         return false;
     }
 
-    /** Top Y (block coordinate) of the highest lava block inside the entity's AABB, or null if none. */
     private static Integer lavaSurfaceY(LivingEntity entity) {
         AABB box = entity.getBoundingBox();
         Level level = entity.level();
@@ -120,30 +112,24 @@ public final class SuperFireResistanceHandler {
             }
         });
 
-        // Player UUIDs are used as keys in several transient maps. Without this
-        // cleanup a long-running server would retain an entry for every player
-        // who ever logged in.
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
-            forget(handler.getPlayer().getUUID()));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            UUID id = handler.getPlayer().getUUID();
+            forget(id);
+            MoltenPortalHelper.forget(id);
+        });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             TIMER.clear();
             HAD_FULL_SET.clear();
             HAD_TWO_SET.clear();
             HAD_MOLTEN_SET.clear();
             MANAGED.clear();
+            MoltenPortalHelper.clearAll();
         });
 
-        // Cancel fire/lava damage:
-        //  - 2+ pieces: immune to all fire-tag damage EXCEPT direct lava (keeps the 4-piece meaningful).
-        //  - full set (timer active) OR having the Super Fire Resistance effect (armor or potion):
-        //    full immunity including lava.
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
             if (!(entity instanceof ServerPlayer player)) {
                 return true;
             }
-            // 熔核护膜 (2+ Molten-forged pieces): anything that strikes you in melee
-            // is set alight — this is the Molten set's own trait, distinct from the
-            // Hot Steel chestplate's fire-only thorns.
             if (countMoltenPieces(player) >= MOLTEN_PIECES_FOR_THORNS
                 && source.getDirectEntity() instanceof LivingEntity attacker
                 && attacker != player
@@ -151,19 +137,17 @@ public final class SuperFireResistanceHandler {
                 attacker.setRemainingFireTicks(MOLTEN_THORNS_TICKS);
             }
             if (source.is(DamageTypeTags.IS_FIRE)) {
-                // Blocking with a Hot Steel shield makes you fully fireproof and
-                // instantly puts out any fire on you.
                 if (player.isBlocking()
-                    && player.getUseItem().is(ModItems.HOT_STEEL_SHIELD)) {
+                    && (player.getUseItem().is(ModItems.HOT_STEEL_SHIELD) || player.getUseItem().is(ModItems.MOLTEN_STEEL_SHIELD))) {
                     player.clearFire();
                     return false;
                 }
                 int pieces = countPieces(player);
-                // Forge Blessing (Forge Heart) promises the same immunity as the
-                // armor set; it must be consulted here or lava still hurts.
-                boolean hasSuperEffect = player.hasEffect(ModEffects.SUPER_FIRE_RESISTANCE)
-                    || player.hasEffect(ModEffects.FORGE_BLESSING);
+                int moltenPieces = countMoltenPieces(player);
+                boolean hasSuperEffect = isActive(player);
+                // Full 4-piece Molten Steel grants permanent lava immunity (Molten Body).
                 boolean fullSuper = hasSuperEffect
+                    || moltenPieces >= 4
                     || (pieces >= 4 && TIMER.getOrDefault(player.getUUID(), 0) < MAX_TICKS);
                 boolean flameWard = pieces >= 2 && !"lava".equals(source.type().msgId());
                 if (fullSuper || flameWard) {
@@ -174,7 +158,6 @@ public final class SuperFireResistanceHandler {
         });
     }
 
-    /** Drops all transient per-player state when a player disconnects. */
     private static void forget(UUID id) {
         TIMER.remove(id);
         HAD_FULL_SET.remove(id);
@@ -218,29 +201,42 @@ public final class SuperFireResistanceHandler {
         }
 
         // Armor-driven Super Fire Resistance timer.
+        // 4-piece Molten Steel has permanent Molten Body (no 60s expiry).
         boolean inLava = isBodyTouchingLava(player);
         boolean inFire = inLava || player.isOnFire();
         if (fullSet && inFire) {
-            int elapsed = TIMER.getOrDefault(id, 0) + 1;
-            TIMER.put(id, elapsed);
-            if (elapsed <= MAX_TICKS) {
+            if (moltenPieces >= 4) {
+                TIMER.remove(id);
                 player.clearFire();
-                int remaining = MAX_TICKS - elapsed + 1;
                 MobEffectInstance existing = player.getEffect(ModEffects.SUPER_FIRE_RESISTANCE);
-                // Don't overwrite a strong potion with the weaker armor-level effect.
                 boolean keepStrong = existing != null && existing.getAmplifier() >= 1;
                 if (!keepStrong) {
                     boolean hadEffect = existing != null;
                     player.addEffect(new MobEffectInstance(ModEffects.SUPER_FIRE_RESISTANCE,
-                        remaining, 0, true, false, true));
-                    // Only mark effects we created; otherwise leaving the fire
-                    // would strip a potion the player drank themselves.
+                        60, 0, true, false, true));
                     if (!hadEffect) {
                         MANAGED.add(id);
                     }
                 }
-            } else if (MANAGED.remove(id)) {
-                player.removeEffect(ModEffects.SUPER_FIRE_RESISTANCE);
+            } else {
+                int elapsed = TIMER.getOrDefault(id, 0) + 1;
+                TIMER.put(id, elapsed);
+                if (elapsed <= MAX_TICKS) {
+                    player.clearFire();
+                    int remaining = MAX_TICKS - elapsed + 1;
+                    MobEffectInstance existing = player.getEffect(ModEffects.SUPER_FIRE_RESISTANCE);
+                    boolean keepStrong = existing != null && existing.getAmplifier() >= 1;
+                    if (!keepStrong) {
+                        boolean hadEffect = existing != null;
+                        player.addEffect(new MobEffectInstance(ModEffects.SUPER_FIRE_RESISTANCE,
+                            remaining, 0, true, false, true));
+                        if (!hadEffect) {
+                            MANAGED.add(id);
+                        }
+                    }
+                } else if (MANAGED.remove(id)) {
+                    player.removeEffect(ModEffects.SUPER_FIRE_RESISTANCE);
+                }
             }
         } else {
             TIMER.remove(id);
@@ -251,14 +247,10 @@ public final class SuperFireResistanceHandler {
             }
         }
 
-        // Lava speed boost is driven by the actual effect (armor OR potion):
-        // Dolphin's Grace amplifier = 1 + effect level, so the Strong potion is faster.
-        MobEffectInstance superEffect = player.getEffect(ModEffects.SUPER_FIRE_RESISTANCE);
-        if (superEffect != null && inLava) {
-            int amp = superEffect.getAmplifier();
-            // Short refresh instead of a long one: if the player leaves the
-            // lava the boost fades on its own, and we never strip a Dolphin's
-            // Grace the player got from a real dolphin or potion.
+        // Lava speed boost driven by Super Fire Resistance OR Forge Blessing.
+        if (inLava && isActive(player)) {
+            MobEffectInstance superEffect = player.getEffect(ModEffects.SUPER_FIRE_RESISTANCE);
+            int amp = superEffect != null ? superEffect.getAmplifier() : 0;
             player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE,
                 20, 1 + amp, false, false, false));
         }
@@ -272,7 +264,6 @@ public final class SuperFireResistanceHandler {
                 double surface = top + 1.0;
                 boolean headAboveSurface = player.getY() + player.getBbHeight() - 0.3 > surface;
                 if (headAboveSurface) {
-                    // stop sinking; stay on top of the lava
                     if (player.getDeltaMovement().y < 0) {
                         player.setDeltaMovement(player.getDeltaMovement().x, 0.0, player.getDeltaMovement().z);
                     }
@@ -283,38 +274,34 @@ public final class SuperFireResistanceHandler {
             }
         }
 
-        // Molten Aura: with the full set in lava, nearby mobs are scorched.
-        // Molten-forged plating also burns through anything standing nearby.
+        // Molten Aura: scorches nearby non-allied mobs while in lava.
         if (fullSet && isActive(player) && inLava) {
             AABB aura = player.getBoundingBox().inflate(moltenPieces >= 4 ? 5.0 : 3.0);
             for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, aura)) {
-                if (target != player && !target.fireImmune()) {
+                if (target != player && !target.fireImmune() && !target.isAlliedTo(player)) {
                     target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), 40));
                 }
             }
         }
 
-        // 熔铸之躯: full Molten-forged plating drinks the heat of the lava and mends
-        // the wearer while they are submerged in it.
-        if (moltenPieces >= 4 && inLava) {
-            if (player.tickCount % 20 == 0 && player.getHealth() < player.getMaxHealth()) {
-                player.heal(1.0f);
-            }
+        // 熔铸之躯: full Molten-forged plating announces on equip and mends the wearer in lava.
+        if (moltenPieces >= 4) {
             if (!HAD_MOLTEN_SET.contains(id)) {
                 HAD_MOLTEN_SET.add(id);
                 player.displayClientMessage(
                     Component.translatable("message.hotsteel.molten_body_on").withStyle(ChatFormatting.GOLD),
                     false);
             }
-        } else if (moltenPieces < 4 && HAD_MOLTEN_SET.remove(id)) {
+            if (inLava && player.tickCount % 20 == 0 && player.getHealth() < player.getMaxHealth()) {
+                player.heal(1.0f);
+            }
+        } else if (HAD_MOLTEN_SET.remove(id)) {
             player.displayClientMessage(
                 Component.translatable("message.hotsteel.molten_body_off").withStyle(ChatFormatting.RED),
                 false);
         }
 
-        // Warm Hearth: standing near a Block of Hot Steel grants passive Fire
-        // Resistance. The 5x5x3 scan is throttled to once a second; the effect
-        // lasts long enough to bridge the gap and fades shortly after leaving.
+        // Warm Hearth: standing near a Hot Steel / Molten Steel Block grants passive Fire Resistance.
         if (player.tickCount % 20 == 0 && nearHotSteelBlock(player)
             && !player.hasEffect(MobEffects.FIRE_RESISTANCE)) {
             player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,
@@ -322,7 +309,6 @@ public final class SuperFireResistanceHandler {
         }
     }
 
-    /** True if the player is within a couple of blocks of a Block of Hot Steel. */
     private static boolean nearHotSteelBlock(Player player) {
         Level level = player.level();
         BlockPos center = player.blockPosition();
@@ -330,10 +316,9 @@ public final class SuperFireResistanceHandler {
         for (int dy = -1; dy <= 1; dy++) {
             for (int dx = -2; dx <= 2; dx++) {
                 for (int dz = -2; dz <= 2; dz++) {
-                    if (level.getBlockState(
-                        pos.set(center.getX() + dx, center.getY() + dy, center.getZ() + dz))
-                        .is(ModBlocks.HOT_STEEL_BLOCK)
-                        || level.getBlockState(pos).is(ModBlocks.MOLTEN_STEEL_BLOCK)) {
+                    BlockState state = level.getBlockState(
+                        pos.set(center.getX() + dx, center.getY() + dy, center.getZ() + dz));
+                    if (state.is(ModBlocks.HOT_STEEL_BLOCK) || state.is(ModBlocks.MOLTEN_STEEL_BLOCK)) {
                         return true;
                     }
                 }
@@ -342,7 +327,6 @@ public final class SuperFireResistanceHandler {
         return false;
     }
 
-    /** True if the armor piece in this slot belongs to either set. */
     private static boolean isSetPiece(ItemStack stack, EquipmentSlot slot) {
         Item item = stack.getItem();
         return switch (slot) {
@@ -354,7 +338,6 @@ public final class SuperFireResistanceHandler {
         };
     }
 
-    /** True if the armor piece in this slot is Molten-forged. */
     private static boolean isMoltenPiece(ItemStack stack, EquipmentSlot slot) {
         Item item = stack.getItem();
         return switch (slot) {
@@ -366,8 +349,7 @@ public final class SuperFireResistanceHandler {
         };
     }
 
-    /** Number of set armor pieces currently worn (0–4); Hot Steel and Molten count alike. */
-    private static int countPieces(Player player) {
+    public static int countPieces(Player player) {
         int count = 0;
         if (isSetPiece(player.getItemBySlot(EquipmentSlot.HEAD), EquipmentSlot.HEAD)) count++;
         if (isSetPiece(player.getItemBySlot(EquipmentSlot.CHEST), EquipmentSlot.CHEST)) count++;
@@ -376,8 +358,7 @@ public final class SuperFireResistanceHandler {
         return count;
     }
 
-    /** Number of Molten-forged armor pieces currently worn (0–4). */
-    private static int countMoltenPieces(Player player) {
+    public static int countMoltenPieces(Player player) {
         int count = 0;
         if (isMoltenPiece(player.getItemBySlot(EquipmentSlot.HEAD), EquipmentSlot.HEAD)) count++;
         if (isMoltenPiece(player.getItemBySlot(EquipmentSlot.CHEST), EquipmentSlot.CHEST)) count++;

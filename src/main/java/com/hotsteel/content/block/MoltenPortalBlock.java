@@ -1,6 +1,7 @@
 package com.hotsteel.content.block;
 
 import com.hotsteel.logic.MoltenPortalHelper;
+import com.hotsteel.registry.ModBlocks;
 import com.hotsteel.registry.ModDimensions;
 
 import net.minecraft.core.BlockPos;
@@ -14,7 +15,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Portal;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -26,11 +29,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * The Molten Portal — the gate between the overworld and the Molten Realm.
- * <p>
- * The frame is built from Blocks of Hot Steel (5x5 with a 3x3 opening) and lit
- * with the Forge Key. The portal uses the vanilla {@link Portal} plumbing, so
- * entities (and passengers) are carried across dimensions with the same
- * cooldown and sound handling as a Nether portal.
  */
 public class MoltenPortalBlock extends Block implements Portal {
 
@@ -54,6 +52,25 @@ public class MoltenPortalBlock extends Block implements Portal {
         return state.getValue(AXIS) == Direction.Axis.X ? X_SHAPE : Z_SHAPE;
     }
 
+    /** Collapse portal tiles cleanly if the frame or an adjacent portal tile is broken. */
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
+                                     LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        Direction.Axis portalAxis = state.getValue(AXIS);
+        Direction.Axis changedAxis = direction.getAxis();
+        boolean inPortalPlane = changedAxis == Direction.Axis.Y || changedAxis == portalAxis;
+        if (inPortalPlane && !isPortalOrFrame(neighborState)) {
+            return Blocks.AIR.defaultBlockState();
+        }
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    private static boolean isPortalOrFrame(BlockState state) {
+        return state.is(ModBlocks.MOLTEN_PORTAL)
+            || state.is(ModBlocks.HOT_STEEL_BLOCK)
+            || state.is(ModBlocks.MOLTEN_STEEL_BLOCK);
+    }
+
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!level.isClientSide && entity.canUsePortal(false)) {
@@ -63,16 +80,11 @@ public class MoltenPortalBlock extends Block implements Portal {
 
     @Override
     public int getPortalTransitionTime(ServerLevel level, Entity entity) {
-        // A short, readable pause: long enough to feel like a gate, short
-        // enough that players do not think the portal is broken.
         return 20;
     }
 
     @Override
     public DimensionTransition getPortalDestination(ServerLevel level, Entity entity, BlockPos pos) {
-        // This is an Overworld <-> Molten Realm gate. Refusing other source
-        // dimensions is safer than sending a Nether traveller to the Overworld
-        // and making their return trip one-way.
         if (!level.dimension().equals(Level.OVERWORLD)
             && !level.dimension().equals(ModDimensions.MOLTEN_REALM)) {
             return null;

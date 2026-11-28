@@ -3,7 +3,6 @@ package com.hotsteel.content.entity;
 import com.hotsteel.logic.AdvancementHelper;
 import com.hotsteel.registry.ModItems;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -11,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -26,9 +26,9 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Lava Golem — a molten guardian forged from Hot Steel. It is immune to fire and
- * lava, floats on the surface of lava, burns whatever damages it, and drops Hot
- * Steel ingots when it dies. Crafted by a player, it stays peaceful unless provoked.
+ * Lava Golem — a molten guardian forged from Hot Steel. Immune to fire and lava,
+ * floats and heals in lava, ignites enemies it punches or that strike it, and
+ * drops Hot Steel ingots on death.
  */
 public class LavaGolemEntity extends IronGolem {
 
@@ -67,6 +67,15 @@ public class LavaGolemEntity extends IronGolem {
     }
 
     @Override
+    public boolean doHurtTarget(Entity target) {
+        boolean hit = super.doHurtTarget(target);
+        if (hit && !this.level().isClientSide && target instanceof LivingEntity living && !living.fireImmune()) {
+            living.setRemainingFireTicks(Math.max(living.getRemainingFireTicks(), 100));
+        }
+        return hit;
+    }
+
+    @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
         if (hurt && !this.level().isClientSide) {
@@ -83,8 +92,6 @@ public class LavaGolemEntity extends IronGolem {
         if (this.level().isClientSide) {
             return;
         }
-        // Float on the surface of lava like a buoyant forge-heart, and slowly
-        // mend itself while submerged in the molten rock.
         if (this.isInLava()) {
             if (this.tickCount % 20 == 0 && this.getHealth() < this.getMaxHealth()) {
                 this.heal(1.0f);
@@ -95,7 +102,6 @@ public class LavaGolemEntity extends IronGolem {
                     SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.4f, 1.2f);
             }
             if (this.level() instanceof ServerLevel serverLevel) {
-                BlockPos pos = this.blockPosition();
                 serverLevel.sendParticles(ParticleTypes.LAVA,
                     this.getX(), this.getY() + 0.5, this.getZ(), 3, 0.4, 0.2, 0.4, 0.0);
                 serverLevel.sendParticles(ParticleTypes.SMOKE,

@@ -25,7 +25,8 @@ public class ModBlockLootProvider extends FabricBlockLootTableProvider {
         this.dropSelf(ModBlocks.HOT_STEEL_WALL);
         this.dropSelf(ModBlocks.HOT_STEEL_FORGE);
         this.dropSelf(ModBlocks.HOT_STEEL_SMELTER);
-        this.dropSelf(ModBlocks.HOT_STEEL_DOOR);
+        // Fix: DoorBlock must use createDoorTable or breaking it drops 2 doors!
+        this.add(ModBlocks.HOT_STEEL_DOOR, this.createDoorTable(ModBlocks.HOT_STEEL_DOOR));
         this.dropSelf(ModBlocks.HOT_STEEL_TRAPDOOR);
         this.dropSelf(ModBlocks.HOT_STEEL_FENCE);
         this.dropSelf(ModBlocks.HOT_STEEL_BRICKS);
@@ -40,7 +41,6 @@ public class ModBlockLootProvider extends FabricBlockLootTableProvider {
         this.dropSelf(ModBlocks.MOLTEN_STEEL_CHAIN);
         this.dropSelf(ModBlocks.MOLTEN_LANTERN);
         this.dropSelf(ModBlocks.MOLTEN_ALTAR);
-        // Molten glass drops only when mined with Silk Touch (like vanilla glass).
         this.dropWhenSilkTouch(ModBlocks.MOLTEN_GLASS);
 
         // ---- Molten Realm ----
@@ -48,6 +48,12 @@ public class ModBlockLootProvider extends FabricBlockLootTableProvider {
         this.dropSelf(ModBlocks.ASH_BLOCK);
         this.dropSelf(ModBlocks.EMBER_LOG);
         this.dropSelf(ModBlocks.EMBER_LEAVES);
+        this.dropSelf(ModBlocks.EMBER_PLANKS);
+        this.dropSelf(ModBlocks.EMBER_STAIRS);
+        this.add(ModBlocks.EMBER_SLAB, this.createSlabItemTable(ModBlocks.EMBER_SLAB));
+        this.dropSelf(ModBlocks.POLISHED_MOLTEN_SLAG);
+        this.dropSelf(ModBlocks.MOLTEN_SLAG_BRICKS);
+        this.dropSelf(ModBlocks.MOLTEN_BRAZIER);
         this.add(ModBlocks.MOLTEN_SHARD_ORE,
             this.createOreDrop(ModBlocks.MOLTEN_SHARD_ORE, ModItems.MOLTEN_SHARD));
     }

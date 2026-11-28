@@ -2,6 +2,7 @@ package com.hotsteel.content.item;
 
 import com.hotsteel.logic.AdvancementHelper;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -15,8 +16,8 @@ import net.minecraft.world.level.Level;
 
 /**
  * 「焦痕残页」— a scorched fragment of the old forge-logs. Reading one recovers
- * the next unrecovered chapter of the chronicle, so the story can be pieced
- * together even without triggering every milestone by hand.
+ * the next unrecovered chapter of the 8-volume chronicle (all chapters except
+ * Volume V, which must be claimed from the Ancient Forgeborn).
  */
 public class ScorchedPageItem extends Item {
 
@@ -34,19 +35,19 @@ public class ScorchedPageItem extends Item {
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
             SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 0.8f);
         if (next == null) {
-            boolean finalChapterLocked =
-                !ChronicleCodexItem.hasChapter(player, ChronicleCodexItem.CHAPTER_PATHS[4]);
+            boolean bossChapterLocked = !ChronicleCodexItem.hasChapter(player, "chapter_5");
             player.displayClientMessage(
-                Component.translatable(finalChapterLocked
+                Component.translatable(bossChapterLocked
                     ? "message.hotsteel.page_final_locked"
-                    : "message.hotsteel.page_already_complete"), false);
+                    : "message.hotsteel.page_already_complete").withStyle(ChatFormatting.GOLD), false);
             return InteractionResultHolder.fail(stack);
         }
         if (player instanceof ServerPlayer serverPlayer) {
             AdvancementHelper.award(serverPlayer, next, "unlocked");
             player.displayClientMessage(
                 Component.translatable("message.hotsteel.page_recovered",
-                    Component.translatable("hotsteel.chronicle." + next + ".title")), false);
+                    Component.translatable("hotsteel.chronicle." + next + ".title"))
+                    .withStyle(ChatFormatting.GOLD), false);
         }
         if (!player.getAbilities().instabuild) {
             stack.shrink(1);
@@ -54,14 +55,12 @@ public class ScorchedPageItem extends Item {
         return InteractionResultHolder.success(stack);
     }
 
-    /**
-     * Lowest-numbered chapter the player has not unlocked yet, or null if the
-     * page-recoverable chapters (I-IV) are all read. Chapter V is deliberately
-     * excluded: it is the boss trophy and must be earned from the Forgeborn.
-     */
     private static String nextLockedChapter(Player player) {
-        for (int i = 0; i < ChronicleCodexItem.CHAPTER_PATHS.length - 1; i++) {
-            String path = ChronicleCodexItem.CHAPTER_PATHS[i];
+        for (String path : ChronicleCodexItem.CHAPTER_PATHS) {
+            // Volume V is the boss trophy; all other volumes can be recovered from scorched pages.
+            if ("chapter_5".equals(path)) {
+                continue;
+            }
             if (!ChronicleCodexItem.hasChapter(player, path)) {
                 return path;
             }

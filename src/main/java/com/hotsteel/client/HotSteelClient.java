@@ -18,15 +18,16 @@ import com.hotsteel.registry.ModItems;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
-import net.minecraft.client.Minecraft;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ChargedProjectiles;
 
@@ -34,7 +35,6 @@ public class HotSteelClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        // The common lore package must not reference client classes directly.
         Chronicle.setScreenOpener(player -> Minecraft.getInstance().setScreen(new ChronicleScreen()));
 
         EntityRendererRegistry.register(ModEntities.HOT_STEEL_TRIDENT, HotSteelTridentRenderer::new);
@@ -53,11 +53,12 @@ public class HotSteelClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(AncientForgebornModel.LAYER_LOCATION,
             AncientForgebornModel::createBodyLayer);
 
-        // 1.21.1 has no "render_type" in block models yet, so transparent and
-        // cutout layers have to be assigned here or the blocks render black.
+        // Transparent & cutout render layers (including EMBER_LEAVES and MOLTEN_BRAZIER).
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MOLTEN_GLASS, RenderType.translucent());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MOLTEN_PORTAL, RenderType.translucent());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.EMBER_LEAVES, RenderType.cutoutMipped());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MOLTEN_ALTAR, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MOLTEN_BRAZIER, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HOT_STEEL_LANTERN, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MOLTEN_LANTERN, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.HOT_STEEL_CHAIN, RenderType.cutout());
@@ -72,23 +73,14 @@ public class HotSteelClient implements ClientModInitializer {
         ResourceLocation pulling = ResourceLocation.withDefaultNamespace("pulling");
         ResourceLocation charged = ResourceLocation.withDefaultNamespace("charged");
         ResourceLocation firework = ResourceLocation.withDefaultNamespace("firework");
+        ResourceLocation blocking = ResourceLocation.withDefaultNamespace("blocking");
 
-        // Bow
-        ItemProperties.register(ModItems.HOT_STEEL_BOW, pull, (stack, level, entity, seed) -> {
-            if (entity == null || entity.getUseItem() != stack) {
-                return 0.0f;
-            }
-            return (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) / 20.0f;
-        });
-        ItemProperties.register(ModItems.HOT_STEEL_BOW, pulling, (stack, level, entity, seed) ->
-            entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+        registerBowProperties(ModItems.HOT_STEEL_BOW, pull, pulling);
+        registerBowProperties(ModItems.MOLTEN_STEEL_BOW, pull, pulling);
 
         // Crossbow
         ItemProperties.register(ModItems.HOT_STEEL_CROSSBOW, pull, (stack, level, entity, seed) -> {
-            if (entity == null) {
-                return 0.0f;
-            }
-            if (CrossbowItem.isCharged(stack)) {
+            if (entity == null || CrossbowItem.isCharged(stack)) {
                 return 0.0f;
             }
             return (float) (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks())
@@ -104,10 +96,24 @@ public class HotSteelClient implements ClientModInitializer {
             return cp != null && cp.contains(Items.FIREWORK_ROCKET) ? 1.0f : 0.0f;
         });
 
-        // Shield: raise-to-front pose when blocking
-        ItemProperties.register(ModItems.HOT_STEEL_SHIELD,
-            ResourceLocation.withDefaultNamespace("blocking"),
-            (stack, level, entity, seed) ->
-                entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+        // Shields: raise-to-front pose when blocking
+        registerShieldProperties(ModItems.HOT_STEEL_SHIELD, blocking);
+        registerShieldProperties(ModItems.MOLTEN_STEEL_SHIELD, blocking);
+    }
+
+    private static void registerBowProperties(Item bow, ResourceLocation pull, ResourceLocation pulling) {
+        ItemProperties.register(bow, pull, (stack, level, entity, seed) -> {
+            if (entity == null || entity.getUseItem() != stack) {
+                return 0.0f;
+            }
+            return (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) / 20.0f;
+        });
+        ItemProperties.register(bow, pulling, (stack, level, entity, seed) ->
+            entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+    }
+
+    private static void registerShieldProperties(Item shield, ResourceLocation blocking) {
+        ItemProperties.register(shield, blocking, (stack, level, entity, seed) ->
+            entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
     }
 }

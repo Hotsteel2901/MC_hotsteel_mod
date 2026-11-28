@@ -4,7 +4,9 @@ import com.hotsteel.logic.AdvancementHelper;
 import com.hotsteel.logic.AutoSmeltHelper;
 import com.hotsteel.registry.ModEffects;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -18,10 +20,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
- * Molten Core: the blazing heart of a Fire Wraith. Right-click to consume it
- * and instantly smelt every smeltable item in your inventory (using the real
- * furnace recipe map — no furnace needed), while gaining a short burst of
- * Super Fire Resistance.
+ * Molten Core: right-click to instantly smelt every smeltable ore/raw metal in
+ * your inventory and gain 20s of Super Fire Resistance. Refuses to consume
+ * itself if there is nothing smeltable, preventing accidental loss near an altar.
  */
 public class MoltenCoreItem extends Item {
 
@@ -36,7 +37,13 @@ public class MoltenCoreItem extends Item {
             return InteractionResultHolder.fail(stack);
         }
         if (!level.isClientSide) {
-            int smelted = smeltInventory(level, player);
+            int smelted = smeltInventory(player);
+            if (smelted <= 0) {
+                player.displayClientMessage(
+                    Component.translatable("message.hotsteel.molten_core_empty")
+                        .withStyle(ChatFormatting.YELLOW), true);
+                return InteractionResultHolder.fail(stack);
+            }
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
             }
@@ -49,6 +56,9 @@ public class MoltenCoreItem extends Item {
                     40, 0.5, 0.5, 0.5, 0.0);
             }
             player.addEffect(new MobEffectInstance(ModEffects.SUPER_FIRE_RESISTANCE, 400, 0));
+            player.displayClientMessage(
+                Component.translatable("message.hotsteel.molten_core_smelted", smelted)
+                    .withStyle(ChatFormatting.GOLD), true);
             if (player instanceof ServerPlayer sp) {
                 AdvancementHelper.award(sp, "molten_core_use", "use_molten_core");
             }
@@ -56,12 +66,7 @@ public class MoltenCoreItem extends Item {
         return InteractionResultHolder.success(stack);
     }
 
-    /**
-     * Smelts only the curated ore/raw-material map in the player's main inventory.
-     * Using every smelting recipe also converted enchanted iron/gold gear, food,
-     * logs and sand — destroying items the player never meant to feed the core.
-     */
-    private int smeltInventory(Level level, Player player) {
+    private int smeltInventory(Player player) {
         int smelted = 0;
         var slots = player.getInventory().items;
         for (int i = 0; i < slots.size(); i++) {

@@ -404,5 +404,80 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 RecipeCategory.MISC, Items.CHARCOAL, 0.15f, 200)
             .unlockedBy("has_ember_log", has(ModBlocks.EMBER_LOG))
             .save(exporter, "charcoal_from_ember_log");
+
+        // ---- New Molten Steel endgame equipment ----
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.MOLTEN_STEEL_PAXEL)
+            .pattern("IPI").pattern("SAS").pattern(" S ")
+            .define('I', ModItems.MOLTEN_STEEL_INGOT)
+            .define('P', ModItems.MOLTEN_STEEL_PICKAXE)
+            .define('A', ModItems.MOLTEN_STEEL_AXE)
+            .define('S', Items.STICK)
+            .unlockedBy("has_molten_steel_pickaxe", has(ModItems.MOLTEN_STEEL_PICKAXE)).save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.MOLTEN_STEEL_MACE)
+            .pattern(" I ").pattern("IMI").pattern(" I ")
+            .define('I', ModItems.MOLTEN_STEEL_INGOT)
+            .define('M', ModItems.MOLTEN_CORE)
+            .unlockedBy("has_molten_steel_ingot", has(ModItems.MOLTEN_STEEL_INGOT)).save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.MOLTEN_STEEL_BOW)
+            .pattern(" IR").pattern("I R").pattern(" IR")
+            .define('I', ModItems.MOLTEN_STEEL_INGOT).define('R', Items.STRING)
+            .unlockedBy("has_molten_steel_ingot", has(ModItems.MOLTEN_STEEL_INGOT)).save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.MOLTEN_STEEL_SHIELD)
+            .pattern("I I").pattern("ISI").pattern(" I ")
+            .define('I', ModItems.MOLTEN_STEEL_INGOT).define('S', ModItems.HOT_STEEL_SHIELD)
+            .unlockedBy("has_molten_steel_ingot", has(ModItems.MOLTEN_STEEL_INGOT)).save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.MOLTEN_APPLE)
+            .pattern("III").pattern("IAI").pattern("III")
+            .define('I', ModItems.MOLTEN_STEEL_INGOT).define('A', ModItems.HOT_STEEL_APPLE)
+            .unlockedBy("has_molten_steel_ingot", has(ModItems.MOLTEN_STEEL_INGOT)).save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.EMBER_DASH_CHARM)
+            .pattern(" B ").pattern("ICI").pattern(" B ")
+            .define('I', ModItems.MOLTEN_STEEL_INGOT)
+            .define('C', ModItems.MOLTEN_CORE)
+            .define('B', Items.BLAZE_POWDER)
+            .unlockedBy("has_molten_steel_ingot", has(ModItems.MOLTEN_STEEL_INGOT)).save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FORGE_COMPASS)
+            .pattern(" S ").pattern("SCS").pattern(" S ")
+            .define('S', ModItems.MOLTEN_SHARD)
+            .define('C', Items.COMPASS)
+            .unlockedBy("has_molten_shard", has(ModItems.MOLTEN_SHARD)).save(exporter);
+
+        // ---- New Molten Realm building & utility blocks ----
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.EMBER_PLANKS, 4)
+            .requires(ModBlocks.EMBER_LOG)
+            .unlockedBy("has_ember_log", has(ModBlocks.EMBER_LOG)).save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.EMBER_STAIRS, 4)
+            .pattern("P  ").pattern("PP ").pattern("PPP")
+            .define('P', ModBlocks.EMBER_PLANKS)
+            .unlockedBy("has_ember_planks", has(ModBlocks.EMBER_PLANKS)).save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.EMBER_SLAB, 6)
+            .pattern("PPP")
+            .define('P', ModBlocks.EMBER_PLANKS)
+            .unlockedBy("has_ember_planks", has(ModBlocks.EMBER_PLANKS)).save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_MOLTEN_SLAG, 4)
+            .pattern("SS").pattern("SS")
+            .define('S', ModBlocks.MOLTEN_SLAG)
+            .unlockedBy("has_molten_slag", has(ModBlocks.MOLTEN_SLAG)).save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOLTEN_SLAG_BRICKS, 4)
+            .pattern("PP").pattern("PP")
+            .define('P', ModBlocks.POLISHED_MOLTEN_SLAG)
+            .unlockedBy("has_polished_molten_slag", has(ModBlocks.POLISHED_MOLTEN_SLAG)).save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.MOLTEN_BRAZIER)
+            .pattern("IMI").pattern("CCC").pattern(" C ")
+            .define('I', ModItems.MOLTEN_STEEL_INGOT)
+            .define('M', ModItems.MOLTEN_CORE)
+            .define('C', ModBlocks.CHARRED_BRICKS)
+            .unlockedBy("has_molten_core", has(ModItems.MOLTEN_CORE)).save(exporter);
     }
 }

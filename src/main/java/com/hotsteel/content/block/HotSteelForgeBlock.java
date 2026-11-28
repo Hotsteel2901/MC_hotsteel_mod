@@ -23,20 +23,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * Hot Steel forge: a glowing decorative block that repairs the mod's equipment.
- * Right-click the forge while holding a damaged piece and it is restored to full
- * durability in exchange for the matching ingot family
- * (hot steel gear → Hot Steel Ingots, Molten-forged gear → Molten Ingots;
- * 1 ingot per 200 durability, minimum 1).
+ * Hot Steel forge: repairs Hot Steel and Molten Steel gear using their matching
+ * ingot family (1 ingot per 200 durability, minimum 1).
  */
 public class HotSteelForgeBlock extends Block {
 
-    /**
-     * Repair sets live in a nested holder so constructing the forge block during
-     * ModBlocks' static initialization does not force ModItems to initialize
-     * mid-way through the block registry. The holder is first touched from
-     * {@link #ingotFor(ItemStack)}, long after both registries are ready.
-     */
     private static final class RepairSets {
         static final Set<Item> HOT_STEEL = Set.of(
             ModItems.HOT_STEEL_HELMET, ModItems.HOT_STEEL_CHESTPLATE,
@@ -52,17 +43,17 @@ public class HotSteelForgeBlock extends Block {
             ModItems.MOLTEN_STEEL_LEGGINGS, ModItems.MOLTEN_STEEL_BOOTS,
             ModItems.MOLTEN_STEEL_SWORD, ModItems.MOLTEN_STEEL_SCYTHE,
             ModItems.MOLTEN_STEEL_PICKAXE, ModItems.MOLTEN_STEEL_AXE,
-            ModItems.MOLTEN_STEEL_SHOVEL, ModItems.MOLTEN_STEEL_HOE);
+            ModItems.MOLTEN_STEEL_SHOVEL, ModItems.MOLTEN_STEEL_HOE,
+            ModItems.MOLTEN_STEEL_PAXEL, ModItems.MOLTEN_STEEL_MACE,
+            ModItems.MOLTEN_STEEL_BOW, ModItems.MOLTEN_STEEL_SHIELD);
     }
 
-    /** Durability restored per ingot. */
     private static final int DURABILITY_PER_INGOT = 200;
 
     public HotSteelForgeBlock(Properties properties) {
         super(properties);
     }
 
-    /** The ingot family that repairs this stack, or null if the forge cannot touch it. */
     private static Item ingotFor(ItemStack stack) {
         Item item = stack.getItem();
         if (RepairSets.HOT_STEEL.contains(item)) {
@@ -93,10 +84,11 @@ public class HotSteelForgeBlock extends Block {
 
         int ingotsNeeded = Math.max(1, (damage + DURABILITY_PER_INGOT - 1) / DURABILITY_PER_INGOT);
         int available = countIngots(player, ingot);
+        Component ingotName = ingot.getDescription();
         if (available < ingotsNeeded) {
             if (!level.isClientSide) {
                 player.displayClientMessage(
-                    Component.translatable("message.hotsteel.forge_need_ingots", ingotsNeeded), true);
+                    Component.translatable("message.hotsteel.forge_need_ingots", ingotsNeeded, ingotName), true);
             }
             return ItemInteractionResult.SUCCESS;
         }
@@ -112,7 +104,7 @@ public class HotSteelForgeBlock extends Block {
                     pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 20, 0.3, 0.1, 0.3, 0.0);
             }
             player.displayClientMessage(
-                Component.translatable("message.hotsteel.forge_repair", ingotsNeeded), true);
+                Component.translatable("message.hotsteel.forge_repair", ingotsNeeded, ingotName), true);
             if (player instanceof ServerPlayer serverPlayer) {
                 AdvancementHelper.award(serverPlayer, "forge_repair", "repair_gear");
             }
