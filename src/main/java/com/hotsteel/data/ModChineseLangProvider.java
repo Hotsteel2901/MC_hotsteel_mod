@@ -20,6 +20,11 @@ public class ModChineseLangProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder tb) {
+        for (var pair : com.hotsteel.frontier.ReachText.ZH) tb.add(pair[0],pair[1]);
+        for (var pair : com.hotsteel.frontier.ReachFieldText.ZH) tb.add(pair[0],pair[1]);
+        for (var pair : com.hotsteel.archive.ArchiveText.ZH) tb.add(pair[0],pair[1]);
+        for (var pair : com.hotsteel.kiln.KilnText.ZH) tb.add(pair[0],pair[1]);
+        for (var pair : com.hotsteel.wayline.WaylineText.ZH) tb.add(pair[0],pair[1]);
         // ---- 基础材料与方块 ----
         tb.add(ModItems.CRUDE_STEEL, "粗钢");
         tb.add(ModItems.STEEL_INGOT, "钢锭");
@@ -324,7 +329,8 @@ public class ModChineseLangProvider extends FabricLanguageProvider {
         tb.add("message.hotsteel.forgeborn_defeated", "巨像崩落如陨星，唯有那枚不熄的熔炉之心静静落入你掌中。");
         tb.add("message.hotsteel.codex_progress", "《熔炉纪元编年史》已复原 %s / %s 卷。");
         tb.add("message.hotsteel.page_recovered", "灰烬簌簌剥落，焦痕残页为你复原了：%s");
-        tb.add("message.hotsteel.page_already_complete", "八卷编年史皆已重见天日，残页上已再无未读之字。");
+        tb.add("message.hotsteel.page_already_complete", "残页能修补的卷册都已恢复。后续卷册需要调查见证与传炉。");
+        tb.add("message.hotsteel.page_needs_journey", "先踏入熔炉界并取得余烬原木，才能修补第八卷。");
         tb.add("message.hotsteel.page_final_locked", "残页难以承载第五卷的重量——唯有亲手击败远古熔铸者，方能夺回那一页。");
         tb.add("message.hotsteel.molten_body_on", "熔铸之躯已成——你即是行走的锻炉，岩浆将永世温养你的血脉！");
         tb.add("message.hotsteel.molten_body_off", "熔铸之躯已解。");
@@ -414,5 +420,65 @@ public class ModChineseLangProvider extends FabricLanguageProvider {
             + "去吧，后来者。\n"
             + "愿你身披炽铁而不畏霜雪，愿你心怀余烬而不惧长夜。\n"
             + "愿你的熔炉，永不熄灭。");
+
+        // The survey campaign and original sound subtitle captions.
+        tb.add("item.hotsteel.slag_log", "轮班刻账");
+        tb.add("item.hotsteel.ember_logbook", "余烬林档");
+        tb.add("item.hotsteel.tide_record", "黑潮测板");
+        tb.add("item.hotsteel.concord_relay", "合鸣传炉");
+        tb.add("record.hotsteel.slag_log", "第三声钟响，先卸压再装料。闸门上已经刻不下名字，不值得添一个。");
+        tb.add("record.hotsteel.ember_logbook", "最后一道冷却管从树根之间走过。我把它当作普通检修签了字。天亮时，树上结出了第一枚火种。");
+        tb.add("record.hotsteel.tide_record", "潮平第三道刻线，等七次呼吸。海面看上去最牢靠的时候，恰恰是它快翻身的时候。");
+        tb.add("message.hotsteel.altar_obstructed", "古铸者无法在此成形。请清理祭坛上方的空间。");
+        tb.add("message.hotsteel.relay_realm", "传炉只能接通熔炉界的地热。");
+        tb.add("message.hotsteel.relay_fuel", "合鸣传炉需要一枚熔火碎片。");
+        tb.add("message.hotsteel.relay_slag", "炉渣回路：急迫 II、抗性提升。");
+        tb.add("message.hotsteel.relay_ember", "树根回路：跳跃提升、夜视。");
+        tb.add("message.hotsteel.relay_sea", "黑潮回路：抗火、缓降。");
+        tb.add("subtitles.hotsteel.forge_ring", "锻炉鸣响");
+        tb.add("subtitles.hotsteel.quench", "熔料淬冷");
+        tb.add("subtitles.hotsteel.smelter_cycle", "熔炼炉完成一轮");
+        tb.add("subtitles.hotsteel.altar_call", "祭坛呼唤古铸者");
+        tb.add("subtitles.hotsteel.portal_open", "熔火门开启");
+        tb.add("subtitles.hotsteel.phase_fury", "古铸者裂甲");
+        tb.add("subtitles.hotsteel.phase_horror", "古铸者释放炉心");
+        tb.add("subtitles.hotsteel.slag_ram", "炉渣冲击波落下");
+        tb.add("subtitles.hotsteel.wisp_ray", "余烬掠过");
+        tb.add("subtitles.hotsteel.boss_claw", "古铸者挥爪");
+        tb.add("subtitles.hotsteel.ember_dash", "余烬疾驰");
+        tb.add("subtitles.hotsteel.forge_legacy", "炉乡回声共鸣");
+        tb.add("advancements.hotsteel.survey_slag_signal.title", "最后一班");
+        tb.add("advancements.hotsteel.survey_slag_signal.description", "在炉渣荒原的信号架找到轮班刻账。");
+        tb.add("advancements.hotsteel.survey_ember_archive.title", "树根之下");
+        tb.add("advancements.hotsteel.survey_ember_archive.description", "在余烬林的架空木棚找到余烬林档。");
+        tb.add("advancements.hotsteel.survey_obsidian_breakwater.title", "第三道潮线");
+        tb.add("advancements.hotsteel.survey_obsidian_breakwater.description", "在黑曜石海低矮的防波堤找到黑潮测板。");
+        tb.add("advancements.hotsteel.chapter_9.title", "三只手握住同一扇阀门");
+        tb.add("advancements.hotsteel.chapter_9.description", "收集三个调查站的轮班、树根与黑潮见证。");
+        tb.add("advancements.hotsteel.chapter_10.title", "带门的炉子");
+        tb.add("advancements.hotsteel.chapter_10.description", "把三份见证、锻炉之心与回响碎片合成合鸣传炉。");
+        tb.add("hotsteel.chronicle.chapter_9.title", "第九卷 · 三份见证");
+        tb.add("hotsteel.chronicle.chapter_9.subtitle", "——水记得每一扇关上的阀门——");
+        tb.add("hotsteel.chronicle.chapter_9.body", "炉渣荒原上，信号架是最先能望见的东西，却是最后有人抬头看的东西。火盆下有一长条记工刻痕，最后一个名字写了一半，就没再往下刻。余烬林的木棚里，检修员把冷却管画到纸边，索性从另一头拿树根接上。他们不知道，画的是第二天清早的树林。\n\n第三份见证没有墨迹。沿着黑曜石海的岸走，低矮的防波堤把潮高留在一片玻璃里。三样东西拼在一起，才看出古铸者为何守着阀门：它受得了热，却没有权力把送料停下来。\n\n调查指引：在炉渣荒原找信号架，在余烬林找架空灯棚，在黑曜石海找黑色防波堤。调查站只会在新生成的区块出现；手持见证使用可阅读。");
+        tb.add("hotsteel.chronicle.chapter_10.title", "第十卷 · 留一道门");
+        tb.add("hotsteel.chronicle.chapter_10.subtitle", "——炉膛有了能走出去的门，就成了炉灶——");
+        tb.add("hotsteel.chronicle.chapter_10.body", "把炉心从祭坛带走，它还在跳。那三份记录连火焰是什么颜色都对不上，却写着同一个数：那一夜走出来的人，一个也没有。调查队没有画一座更响的炉子。他们画了三条回路，第一次给每一条都画上了能独立关掉的闸。\n\n把见证接在炉心上。不是领走旧工场的产权，而是给新炉留下操作手记。能记住回声的碎片会分开三条回路。荒原用它凿石、抵住震荡；树林用它登高、照见脚边的根；黑潮上空用它拖慢坠落，挨过那一阵热风。然后松开手。说不定下个人也要用那只闸。\n\n终局指引：打败古铸者取得锻炉之心，到远古城市取得回响碎片，合成合鸣传炉。仅在熔炉界生效，每次消耗一枚熔火碎片，冷却 45 秒。");
+        tb.add("message.hotsteel.compass_no_station", "已加载的熔炉界地形中，80 格内没有发现未开启的调查站。");
+        tb.add("survey.hotsteel.slag_signal", "炉渣信号架");
+        tb.add("survey.hotsteel.ember_archive", "余烬林灯棚");
+        tb.add("survey.hotsteel.obsidian_breakwater", "黑曜防波堤");
+        tb.add("message.hotsteel.portal_no_site", "熔炉界没有找到安全的落脚处，熔火门未传送。");
+        tb.add("subtitles.hotsteel.slag_flood", "熔渣沸溢");
+        tb.add("subtitles.hotsteel.ember_ambience", "熔火门低鸣");
+        tb.add("subtitles.hotsteel.brazier_crackle", "火盆噼啪作响");
+        tb.add("subtitles.hotsteel.smelter_idle", "炉火噗响");
+        tb.add("subtitles.hotsteel.crop_swath", "镰刀扫过作物");
+        tb.add("subtitles.hotsteel.furrow", "热钢锄开沟");
+        tb.add("subtitles.hotsteel.ash_furrow", "熔钢锄松土");
+        tb.add("subtitles.hotsteel.flint_pop", "热钢迸火");
+        tb.add("subtitles.hotsteel.ember_throw", "熔火球飞啸");
+        tb.add("subtitles.hotsteel.trident_tone", "三叉戟破风");
+        tb.add("subtitles.hotsteel.incense", "熔钢共振");
+        tb.add("subtitles.hotsteel.page_shake", "焦痕残页窸窣");
     }
 }

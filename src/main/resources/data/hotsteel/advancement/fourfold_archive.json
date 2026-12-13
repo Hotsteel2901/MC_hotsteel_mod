@@ -1,0 +1,29 @@
+{
+  "parent": "hotsteel:chapter_15",
+  "display": {
+    "icon": {
+      "id": "hotsteel:archive_lens"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.fourfold_archive.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.fourfold_archive.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": true,
+    "show_toast": true
+  },
+  "criteria": {
+    "lens": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:archive_lens"
+          }
+        ]
+      }
+    }
+  }
+}

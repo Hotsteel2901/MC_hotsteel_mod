@@ -115,7 +115,6 @@ public final class SuperFireResistanceHandler {
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             UUID id = handler.getPlayer().getUUID();
             forget(id);
-            MoltenPortalHelper.forget(id);
         });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             TIMER.clear();
@@ -123,7 +122,6 @@ public final class SuperFireResistanceHandler {
             HAD_TWO_SET.clear();
             HAD_MOLTEN_SET.clear();
             MANAGED.clear();
-            MoltenPortalHelper.clearAll();
         });
 
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {

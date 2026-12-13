@@ -6,7 +6,7 @@ import com.hotsteel.registry.ModBlocks;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
@@ -39,7 +39,7 @@ public class MoltenPortalIgniterItem extends Item {
             return InteractionResult.SUCCESS;
         }
         if (MoltenPortalShape.tryIgnite(level, clicked)) {
-            level.playSound(null, clicked, SoundEvents.PORTAL_TRIGGER, SoundSource.BLOCKS, 1.0f, 1.0f);
+            level.playSound(null, clicked, ModSounds.PORTAL_OPEN, SoundSource.BLOCKS, 1.0f, 1.0f);
             if (context.getPlayer() != null) {
                 context.getPlayer().displayClientMessage(
                     Component.translatable("message.hotsteel.portal_ignited")

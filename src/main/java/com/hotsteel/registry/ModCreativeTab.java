@@ -109,6 +109,32 @@ public final class ModCreativeTab {
                 output.accept(ModItems.MOLTEN_APPLE);
                 output.accept(ModItems.EMBER_DASH_CHARM);
                 output.accept(ModItems.FORGE_COMPASS);
+                output.accept(ModItems.SLAG_LOG);
+                output.accept(ModItems.EMBER_LOGBOOK);
+                output.accept(ModItems.TIDE_RECORD);
+                output.accept(ModItems.CONCORD_RELAY);
+                output.accept(com.hotsteel.frontier.ReachItems.ATLAS);
+                output.accept(com.hotsteel.frontier.ReachItems.RETURN_COIL);
+                output.accept(com.hotsteel.frontier.ReachItems.FIELD_FOLIO);
+                output.accept(com.hotsteel.archive.ArchiveItems.CHART);
+                output.accept(com.hotsteel.archive.ArchiveItems.LENS);
+                output.accept(com.hotsteel.kiln.Kiln.MOORING);
+                output.accept(com.hotsteel.wayline.Wayline.LODESTONE);
+                output.accept(com.hotsteel.frontier.ReachItems.REED_MARK);
+                output.accept(com.hotsteel.frontier.ReachItems.GLASS_MARK);
+                output.accept(com.hotsteel.frontier.ReachItems.FROST_MARK);
+                output.accept(com.hotsteel.frontier.ReachItems.IRON_MARK);
+                output.accept(com.hotsteel.frontier.ReachItems.HEART_MARK);
+                output.accept(com.hotsteel.frontier.ReachItems.CONFLUENCE_RING);
+                output.accept(com.hotsteel.frontier.ReachItems.STEWARD_CORE);
+                output.accept(com.hotsteel.frontier.ReachItems.HEARTH_DIAL);
+                output.accept(com.hotsteel.frontier.ReachBlocks.WAYSTONE);
+                output.accept(com.hotsteel.frontier.ReachBlocks.REED_TILE);
+                output.accept(com.hotsteel.frontier.ReachBlocks.GLASS_TILE);
+                output.accept(com.hotsteel.frontier.ReachBlocks.FROST_TILE);
+                output.accept(com.hotsteel.frontier.ReachBlocks.IRON_TILE);
+                output.accept(com.hotsteel.frontier.ReachBlocks.HEART_TILE);
+                output.accept(com.hotsteel.frontier.ReachBlocks.CHANNEL_LAMP);
 
                 // Potions (previously registered but absent from the tab)
                 output.accept(PotionContents.createItemStack(Items.POTION,

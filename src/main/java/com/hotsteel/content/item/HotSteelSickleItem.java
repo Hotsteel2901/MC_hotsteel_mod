@@ -7,7 +7,7 @@ import com.hotsteel.logic.AdvancementHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -44,7 +44,7 @@ public class HotSteelSickleItem extends HoeItem {
                 ItemStack tool = context.getItemInHand();
                 int harvested = harvestCrops(level, pos, player, tool);
                 if (harvested > 0) {
-                    level.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 0.9f, 1.0f);
+                    level.playSound(null, pos, ModSounds.CROP_SWATH, SoundSource.BLOCKS, 0.9f, 1.0f);
                     if (!player.getAbilities().instabuild) {
                         tool.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
                     }

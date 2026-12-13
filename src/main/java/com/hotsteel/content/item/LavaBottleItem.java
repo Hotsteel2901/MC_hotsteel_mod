@@ -2,7 +2,7 @@ package com.hotsteel.content.item;
 
 import com.hotsteel.content.entity.LavaBottleEntity;
 
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
@@ -33,7 +33,7 @@ public class LavaBottleItem extends Item {
             bottle.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, 1.5f, 1.0f);
             level.addFreshEntity(bottle);
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5f, 0.6f);
+                ModSounds.EMBER_DASH, SoundSource.NEUTRAL, 0.5f, 0.6f);
         }
         if (!player.getAbilities().instabuild) {
             stack.shrink(1);

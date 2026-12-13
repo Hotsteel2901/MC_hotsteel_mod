@@ -1,0 +1,33 @@
+{
+  "parent": "hotsteel:chapter_14",
+  "display": {
+    "icon": {
+      "id": "hotsteel:steward_core"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.chapter_15.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.chapter_15.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:steward_core"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 250
+  }
+}

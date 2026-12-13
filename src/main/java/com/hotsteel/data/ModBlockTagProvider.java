@@ -3,6 +3,7 @@ package com.hotsteel.data;
 import java.util.concurrent.CompletableFuture;
 
 import com.hotsteel.registry.ModBlocks;
+import com.hotsteel.frontier.ReachBlocks;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
@@ -47,8 +48,6 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
             .add(key(ModBlocks.CHARRED_BRICKS))
             .add(key(ModBlocks.MOLTEN_STEEL_CHAIN))
             .add(key(ModBlocks.MOLTEN_LANTERN));
-        this.tag(BlockTags.MINEABLE_WITH_AXE)
-            .add(key(ModBlocks.HOT_STEEL_LADDER));
         // Ladders must be in the climbable tag or the player cannot climb them.
         this.tag(BlockTags.CLIMBABLE)
             .add(key(ModBlocks.HOT_STEEL_LADDER));
@@ -96,7 +95,14 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
             .add(key(ModBlocks.POLISHED_MOLTEN_SLAG))
             .add(key(ModBlocks.MOLTEN_SLAG_BRICKS))
             .add(key(ModBlocks.MOLTEN_BRAZIER))
-            .add(key(ModBlocks.MOLTEN_SHARD_ORE));
+            .add(key(ModBlocks.MOLTEN_SHARD_ORE))
+            .add(key(ReachBlocks.WAYSTONE))
+            .add(key(ReachBlocks.REED_TILE))
+            .add(key(ReachBlocks.GLASS_TILE))
+            .add(key(ReachBlocks.FROST_TILE))
+            .add(key(ReachBlocks.IRON_TILE))
+            .add(key(ReachBlocks.HEART_TILE))
+            .add(key(ReachBlocks.CHANNEL_LAMP));
         this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(key(ModBlocks.ASH_BLOCK));
         this.tag(BlockTags.MINEABLE_WITH_AXE)
             .add(key(ModBlocks.EMBER_LOG))

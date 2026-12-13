@@ -11,4 +11,8 @@ public class MoltenSteelShieldItem extends ShieldItem {
     public MoltenSteelShieldItem(Properties properties) {
         super(properties);
     }
+    @Override
+    public boolean isValidRepairItem(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.ItemStack material) {
+        return material.is(com.hotsteel.registry.ModItems.MOLTEN_STEEL_INGOT);
+    }
 }

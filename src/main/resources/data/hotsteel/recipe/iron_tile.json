@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AB",
+    "BA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:deepslate"
+    },
+    "B": {
+      "item": "hotsteel:molten_shard"
+    }
+  },
+  "result": {
+    "id": "hotsteel:iron_tile",
+    "count": 4
+  }
+}

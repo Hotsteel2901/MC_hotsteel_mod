@@ -1,0 +1,86 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.18,
+  "effects": {
+    "sky_color": 12950961,
+    "fog_color": 6836842,
+    "water_color": 10972570,
+    "water_fog_color": 6836842,
+    "music": {
+      "sound": "hotsteel:reach_music_heart",
+      "min_delay": 3000,
+      "max_delay": 5400,
+      "replace_current_music": false
+    },
+    "mood_sound": {
+      "sound": "hotsteel:reach_weather_heart",
+      "tick_delay": 7700,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "grass_color": 9271151,
+    "foliage_color": 7824489
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "hotsteel:reach_heart_ground"
+    ],
+    [],
+    [],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [
+      "minecraft:patch_grass_plain",
+      "minecraft:trees_birch"
+    ],
+    [
+      "hotsteel:reach_heart_dungeon",
+      "hotsteel:reach_heart_outpost"
+    ]
+  ],
+  "spawners": {
+    "monster": [
+      {
+        "type": "hotsteel:fire_wraith",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "hotsteel:slag_crawler",
+        "weight": 9,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "hotsteel:ember_wisp",
+        "weight": 9,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "hotsteel:reach_skittercoil",
+        "weight": 14,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "creature": [
+      {
+        "type": "hotsteel:reach_lamplighter",
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ]
+  },
+  "spawn_costs": {}
+}

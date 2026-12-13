@@ -1,0 +1,30 @@
+{
+  "parent": "hotsteel:chapter_6",
+  "display": {
+    "icon": {
+      "id": "hotsteel:slag_log"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.survey_slag_signal.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.survey_slag_signal.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "frame": "task"
+  },
+  "criteria": {
+    "record": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:slag_log"
+          }
+        ]
+      }
+    }
+  }
+}

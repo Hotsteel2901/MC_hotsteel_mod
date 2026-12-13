@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -60,7 +60,7 @@ public class HotSteelSmelterBlock extends Block implements EntityBlock {
         }
         if (random.nextInt(6) == 0) {
             level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-                SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.4f, 1.3f, false);
+                ModSounds.SMELTER_IDLE, SoundSource.BLOCKS, 0.4f, 1.3f, false);
         }
     }
 

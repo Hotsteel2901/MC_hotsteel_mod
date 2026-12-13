@@ -9,7 +9,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -49,7 +49,7 @@ public class MoltenCoreItem extends Item {
             }
             player.getCooldowns().addCooldown(this, 20);
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.PLAYERS, 0.9f, 0.8f);
+                ModSounds.QUENCH, SoundSource.PLAYERS, 0.9f, 0.8f);
             if (level instanceof ServerLevel sl) {
                 sl.sendParticles(ParticleTypes.LAVA,
                     player.getX(), player.getY() + 1.0, player.getZ(),

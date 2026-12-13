@@ -2,7 +2,30 @@
 
 A Fabric content mod for **Minecraft 1.21.1** (Java 21) built around a molten
 forging fantasy: steel, Hot Steel, Molten Steel, the **Molten Realm** dimension,
-set bonuses, a five-chapter chronicle, and a three-phase boss.
+set bonuses, a fifteen-volume chronicle, and distinct boss encounters.
+
+**5.4 · Wayline Expedition / 归线远征** links earlier landmarks with a choice of two field routes and a
+native interactive chart. [5.4 field guide / 归线远征游玩与升级说明](docs/5.4-wayline.md).
+
+**5.3 · Undertow Kiln / 沉汐窑** adds a native three-ring descent in the Reach, the Silt Bell's
+three-stage pressure encounter, and a return charm. [5.3 field guide / 沉汐窑游玩与升级说明](docs/5.3-undertow-kiln.md).
+
+**5.2 · Fourfold Archive / 四契回廊** connects the five old Circuit Marks to a
+native 47×47 hall and a player-owned, paged exploration chart.
+[5.2 Field guide / 游玩与升级说明](docs/5.2-fourfold-archive.md).
+
+**5.1 · Field Surveys / 逐境勘察** adds three original field expeditions, a
+player-owned folio, and a registration and progression repair pass.
+[5.1 Field guide / 游玩与升级说明](docs/5.1-field-surveys.md).
+
+**5.0 · The Last Reach / 熔炉余境** continues beyond the Concord Relay with a
+second dimension, five themed regions, four open-order circuits and a finale.
+Each region has its own guardian, field outpost, survey vault, and score.
+[5.0 Field guide / 游玩与升级说明](docs/5.0-last-reach.md).
+
+**4.2 · The Foundry Survey** expands the three biomes with distinct field
+stations and archives, adds a terrain-adaptive endgame relay, and redraws
+Hot Steel’s equipment, creatures, and environment. [4.2 Field guide](docs/4.2-field-guide.md).
 
 [游玩指南 / Player Guide](游玩指南.md)
 
@@ -18,7 +41,7 @@ set bonuses, a five-chapter chronicle, and a three-phase boss.
   Wastes, Emberwood, and the Obsidian Sea — plus Molten Shard Ore, Emberwood
   trees, lava seas, and a reusable portal.
 - **The Molten Age:** a readable in-game chronicle (Codex), scorched pages, a
-  five-chapter advancement chain, and the Ancient Forgeborn boss.
+  fifteen-volume chronicle, exploration advancements, and the Ancient Forgeborn boss.
 - **Quality of life:** auto-smelting tools, whole-tree felling, area digging,
   area tilling, crop harvesting, auto-cooking fishing rod, and more.
 
@@ -38,10 +61,12 @@ set bonuses, a five-chapter chronicle, and a three-phase boss.
 ```
 
 The remapped jar is written to `build/libs/hotsteel-<version>.jar`.
-Data generation is part of the build; to refresh the generated resources:
+The build runs the server-side regression suite. To refresh the committed
+Fabric datagen resources or run GameTest separately:
 
 ```bash
 ./gradlew runDatagen
+./gradlew runGameTest
 ```
 
 ## Install
@@ -60,6 +85,4 @@ Data generation is part of the build; to refresh the generated resources:
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Some entity textures are recolored derivatives of
-vanilla Minecraft textures and are not covered by the MIT license; see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for current original art and earlier release notices.

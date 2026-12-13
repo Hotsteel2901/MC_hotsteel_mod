@@ -1,0 +1,102 @@
+{
+  "type": "hotsteel:last_reach",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:overworld",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "hotsteel:copper_reedbeds",
+          "parameters": {
+            "temperature": -0.1,
+            "humidity": -0.84,
+            "continentalness": 0.35,
+            "erosion": -0.22,
+            "weirdness": [
+              -1,
+              1
+            ],
+            "depth": [
+              -1,
+              1
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "hotsteel:mirror_crags",
+          "parameters": {
+            "temperature": 0.38,
+            "humidity": -0.12,
+            "continentalness": 0.8,
+            "erosion": 0.55,
+            "weirdness": [
+              -1,
+              1
+            ],
+            "depth": [
+              -1,
+              1
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "hotsteel:hoarfrost_shelf",
+          "parameters": {
+            "temperature": -0.79,
+            "humidity": 0.25,
+            "continentalness": 0.36,
+            "erosion": -0.05,
+            "weirdness": [
+              -1,
+              1
+            ],
+            "depth": [
+              -1,
+              1
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "hotsteel:magnet_ravines",
+          "parameters": {
+            "temperature": 0.63,
+            "humidity": 0.57,
+            "continentalness": 0.35,
+            "erosion": -0.42,
+            "weirdness": [
+              -1,
+              1
+            ],
+            "depth": [
+              -1,
+              1
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "hotsteel:confluence_basin",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0.14,
+            "erosion": 0.19,
+            "weirdness": [
+              -1,
+              1
+            ],
+            "depth": [
+              -1,
+              1
+            ],
+            "offset": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

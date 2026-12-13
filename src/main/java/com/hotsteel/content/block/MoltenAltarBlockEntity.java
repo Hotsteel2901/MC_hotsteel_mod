@@ -5,7 +5,7 @@ import com.hotsteel.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -43,7 +43,7 @@ public class MoltenAltarBlockEntity extends BlockEntity {
             server.sendParticles(ParticleTypes.LAVA,
                 pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5,
                 2, 0.2, 0.1, 0.2, 0.0);
-            level.playSound(null, pos, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.3f, 1.4f);
+            level.playSound(null, pos, ModSounds.SMELTER_IDLE, SoundSource.BLOCKS, 0.3f, 1.4f);
         }
     }
 }

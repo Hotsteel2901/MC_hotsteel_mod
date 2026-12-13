@@ -6,7 +6,7 @@ import com.hotsteel.registry.ModItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -99,7 +99,7 @@ public class LavaGolemEntity extends IronGolem {
             this.setDeltaMovement(this.getDeltaMovement().x, 0.16, this.getDeltaMovement().z);
             if (this.random.nextInt(4) == 0) {
                 this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                    SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.4f, 1.2f);
+                    ModSounds.SMELTER_IDLE, SoundSource.BLOCKS, 0.4f, 1.2f);
             }
             if (this.level() instanceof ServerLevel serverLevel) {
                 serverLevel.sendParticles(ParticleTypes.LAVA,

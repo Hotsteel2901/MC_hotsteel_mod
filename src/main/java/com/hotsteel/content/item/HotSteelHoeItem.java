@@ -2,7 +2,7 @@ package com.hotsteel.content.item;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -59,7 +59,7 @@ public class HotSteelHoeItem extends HoeItem {
                 }
             }
             if (tilled > 0) {
-                level.playSound(null, center, SoundEvents.HOE_TILL, SoundSource.BLOCKS, 1.0f, 1.0f);
+                level.playSound(null, center, ModSounds.FURROW, SoundSource.BLOCKS, 1.0f, 1.0f);
                 afterTill(level, center, player, tool);
             }
         }

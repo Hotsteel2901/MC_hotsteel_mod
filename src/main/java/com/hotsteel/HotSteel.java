@@ -37,6 +37,8 @@ public class HotSteel implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        com.hotsteel.registry.ModSounds.initialize();
+        com.hotsteel.logic.MoltenPortalHelper.initialize();
         ModMaterials.init();
         ModBlocks.register();
         ModBlockEntities.register();
@@ -45,6 +47,22 @@ public class HotSteel implements ModInitializer {
         ModEffects.register();
         ModItems.register();
         ModPotions.register();
+        com.hotsteel.frontier.ReachState.init();
+        com.hotsteel.frontier.ReachSounds.init();
+        com.hotsteel.frontier.ReachBlocks.init();
+        com.hotsteel.frontier.ReachItems.init();
+        com.hotsteel.frontier.ReachEntities.init();
+        com.hotsteel.frontier.ReachFauna.init();
+        com.hotsteel.frontier.ReachWorldgen.init();
+        com.hotsteel.archive.ArchiveStructure.init();
+        com.hotsteel.kiln.KilnStructure.init();
+        com.hotsteel.kiln.Kiln.init();
+        com.hotsteel.archive.ArchiveItems.init();
+        com.hotsteel.archive.ArchiveChartPayload.init();
+        com.hotsteel.archive.ArchiveInteractions.init();
+        com.hotsteel.wayline.SurveySnapshot.init();
+        com.hotsteel.wayline.WaylineStructure.init();
+        com.hotsteel.wayline.Wayline.init();
         ModCreativeTab.register();
         FabricDefaultAttributeRegistry.register(ModEntities.LAVA_GOLEM, LavaGolemEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(ModEntities.FIRE_WRAITH,
@@ -95,6 +113,7 @@ public class HotSteel implements ModInitializer {
         // in the log rather than a mysterious teleport failure later. Set
         // HOTSTEEL_VERIFY_WORLDGEN=1 to also generate one chunk of the realm.
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            com.hotsteel.logic.RegistryAudit.afterStart(server);
             ServerLevel realm = server.getLevel(ModDimensions.MOLTEN_REALM);
             if (realm == null) {
                 LOGGER.error("Molten Realm dimension failed to load — check data/hotsteel/dimension");

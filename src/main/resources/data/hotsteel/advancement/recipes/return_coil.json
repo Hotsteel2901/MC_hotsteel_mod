@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:concord_relay"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "hotsteel:return_coil"
+    ]
+  }
+}

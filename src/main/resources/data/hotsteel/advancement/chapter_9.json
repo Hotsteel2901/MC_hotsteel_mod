@@ -1,0 +1,53 @@
+{
+  "parent": "hotsteel:chapter_7",
+  "display": {
+    "icon": {
+      "id": "hotsteel:tide_record"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.chapter_9.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.chapter_9.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "frame": "goal"
+  },
+  "criteria": {
+    "slag_log": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:slag_log"
+          }
+        ]
+      }
+    },
+    "ember_logbook": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:ember_logbook"
+          }
+        ]
+      }
+    },
+    "tide_record": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:tide_record"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 25
+  }
+}

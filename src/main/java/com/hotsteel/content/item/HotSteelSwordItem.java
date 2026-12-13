@@ -2,7 +2,7 @@ package com.hotsteel.content.item;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -48,7 +48,7 @@ public class HotSteelSwordItem extends SwordItem {
                 }
                 // Server-side only: playing it on both sides made the client hear it twice.
                 level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.6f, 1.0f);
+                    ModSounds.FLINT_POP, SoundSource.PLAYERS, 0.6f, 1.0f);
             }
             player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
         }

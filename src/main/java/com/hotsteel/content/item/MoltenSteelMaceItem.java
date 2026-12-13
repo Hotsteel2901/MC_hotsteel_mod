@@ -2,7 +2,7 @@ package com.hotsteel.content.item;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
@@ -52,7 +52,7 @@ public class MoltenSteelMaceItem extends MaceItem {
                 target.getX(), target.getY() + 0.3, target.getZ(), 14, 1.0, 0.2, 1.0, 0.0);
             server.sendParticles(ParticleTypes.FLAME,
                 target.getX(), target.getY() + 0.3, target.getZ(), 22, 1.2, 0.3, 1.2, 0.05);
-            server.playSound(null, target.blockPosition(), SoundEvents.FIRECHARGE_USE,
+            server.playSound(null, target.blockPosition(), ModSounds.BOSS_CLAW,
                 SoundSource.PLAYERS, 0.8f, 0.7f);
         }
         AABB shock = target.getBoundingBox().inflate(SHOCK_RADIUS);
@@ -77,5 +77,9 @@ public class MoltenSteelMaceItem extends MaceItem {
             }
         }
         return hit;
+    }
+    @Override
+    public boolean isValidRepairItem(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.ItemStack material) {
+        return material.is(com.hotsteel.registry.ModItems.MOLTEN_STEEL_INGOT);
     }
 }

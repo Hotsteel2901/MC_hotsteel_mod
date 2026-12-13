@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NPN",
+    "PFP",
+    " P "
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:copper_ingot"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "F": {
+      "item": "hotsteel:field_folio"
+    }
+  },
+  "result": {
+    "id": "hotsteel:archive_chart",
+    "count": 1
+  }
+}

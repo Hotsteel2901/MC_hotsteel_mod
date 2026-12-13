@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "hotsteel:undertow_kiln",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 23,
+    "separation": 10,
+    "salt": 9534041
+  }
+}

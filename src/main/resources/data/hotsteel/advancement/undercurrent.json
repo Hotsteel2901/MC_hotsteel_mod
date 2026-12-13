@@ -1,0 +1,22 @@
+{
+  "parent": "hotsteel:fourfold_archive",
+  "display": {
+    "icon": {
+      "id": "hotsteel:undertow_mooring"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.undercurrent.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.undercurrent.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": true,
+    "show_toast": true
+  },
+  "criteria": {
+    "claimed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

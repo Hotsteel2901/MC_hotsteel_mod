@@ -16,7 +16,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.BossEvent;
@@ -43,6 +43,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.SmallFireball;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.GameRules;
+import com.hotsteel.registry.ModDimensions;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -383,7 +385,7 @@ public class AncientForgebornEntity extends Monster {
                     : "entity.hotsteel.ancient_forgeborn.phase2"));
         }
         if (this.level() instanceof ServerLevel server) {
-            server.playSound(null, this.blockPosition(), SoundEvents.WITHER_SPAWN,
+            server.playSound(null, this.blockPosition(), (newPhase >= 3 ? ModSounds.PHASE_HORROR : ModSounds.PHASE_FURY),
                 SoundSource.HOSTILE, 1.6f, 0.55f + newPhase * 0.15f);
         }
     }
@@ -423,7 +425,7 @@ public class AncientForgebornEntity extends Monster {
         // Stage 3 (55-70): the shockwave — shoved back, and the bar flares.
         if (elapsed == 56) {
             server.sendParticles(ParticleTypes.EXPLOSION_EMITTER, cx, baseY + 0.4, cz, 3, 1.0, 0.2, 1.0, 0.0);
-            server.playSound(null, this.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(),
+            server.playSound(null, this.blockPosition(), ModSounds.SLAG_RAM,
                 SoundSource.HOSTILE, 1.6f, 0.6f);
             AABB area = this.getBoundingBox().inflate(9.0);
             for (LivingEntity victim : server.getEntitiesOfClass(LivingEntity.class, area)) {
@@ -457,7 +459,7 @@ public class AncientForgebornEntity extends Monster {
                     ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.YELLOW);
             }
             server.playSound(null, this.blockPosition(),
-                SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 1.8f, 0.5f);
+                ModSounds.WISP_RAY, SoundSource.HOSTILE, 1.8f, 0.5f);
             if (this.pendingPhase >= 2) {
                 summonMinions(this.getTarget(), true);
             }
@@ -512,7 +514,7 @@ public class AncientForgebornEntity extends Monster {
         this.dashTicks = 22;
         this.dashCooldown = 140;
         if (this.level() instanceof ServerLevel server) {
-            server.playSound(null, this.blockPosition(), SoundEvents.RAVAGER_ROAR,
+            server.playSound(null, this.blockPosition(), ModSounds.PHASE_FURY,
                 SoundSource.HOSTILE, 1.4f, 0.7f);
         }
     }
@@ -558,7 +560,7 @@ public class AncientForgebornEntity extends Monster {
             server.sendParticles(ParticleTypes.LAVA,
                 cx + Math.cos(a) * 3.1, cy, cz + Math.sin(a) * 3.1, 1, 0.0, 0.0, 0.0, 0.0);
         }
-        server.playSound(null, this.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(),
+        server.playSound(null, this.blockPosition(), ModSounds.SLAG_RAM,
             SoundSource.HOSTILE, 1.2f, 0.8f);
         AABB area = this.getBoundingBox().inflate(4.0);
         for (LivingEntity victim : server.getEntitiesOfClass(LivingEntity.class, area)) {
@@ -595,7 +597,7 @@ public class AncientForgebornEntity extends Monster {
             fireball.setPos(muzzle.x, muzzle.y, muzzle.z);
             server.addFreshEntity(fireball);
         }
-        server.playSound(null, this.blockPosition(), SoundEvents.BLAZE_SHOOT,
+        server.playSound(null, this.blockPosition(), ModSounds.WISP_RAY,
             SoundSource.HOSTILE, 1.4f, 0.8f);
     }
 
@@ -616,7 +618,7 @@ public class AncientForgebornEntity extends Monster {
                     2, 0.05, 0.15, 0.05, 0.01);
             }
         }
-        server.playSound(null, this.blockPosition(), SoundEvents.BLAZE_SHOOT,
+        server.playSound(null, this.blockPosition(), ModSounds.WISP_RAY,
             SoundSource.HOSTILE, 1.5f, 0.6f);
         AABB area = this.getBoundingBox().inflate(6.0);
         for (LivingEntity victim : server.getEntitiesOfClass(LivingEntity.class, area)) {
@@ -644,7 +646,7 @@ public class AncientForgebornEntity extends Monster {
         if (!(this.level() instanceof ServerLevel server)) {
             return;
         }
-        server.playSound(null, this.blockPosition(), SoundEvents.RAVAGER_ATTACK,
+        server.playSound(null, this.blockPosition(), ModSounds.BOSS_CLAW,
             SoundSource.HOSTILE, 1.5f, 0.6f);
         double cx = this.getX();
         double cy = this.getY() + this.getBbHeight() * 0.5;
@@ -696,13 +698,15 @@ public class AncientForgebornEntity extends Monster {
         }
         server.sendParticles(ParticleTypes.LAVA,
             target.getX(), target.getY() + 3.0, target.getZ(), 12, 2.5, 2.0, 2.5, 0.0);
-        server.playSound(null, this.blockPosition(), SoundEvents.BLAZE_SHOOT,
+        server.playSound(null, this.blockPosition(), ModSounds.WISP_RAY,
             SoundSource.HOSTILE, 1.3f, 1.1f);
     }
 
     /** Phase 3 only: opens lava pools around the target. */
     private void floodLava(LivingEntity target) {
-        if (!(this.level() instanceof ServerLevel server)) {
+        if (!(this.level() instanceof ServerLevel server)
+            || !server.dimension().equals(ModDimensions.MOLTEN_REALM)
+            || !server.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
             return;
         }
         BlockPos around = target.blockPosition();
@@ -727,7 +731,7 @@ public class AncientForgebornEntity extends Monster {
             }
         }
         if (placed > 0) {
-            server.playSound(null, this.blockPosition(), SoundEvents.LAVA_POP,
+            server.playSound(null, this.blockPosition(), ModSounds.SLAG_FLOOD,
                 SoundSource.HOSTILE, 1.2f, 0.7f);
         }
     }
@@ -784,6 +788,7 @@ public class AncientForgebornEntity extends Monster {
 
     @Override
     public void die(DamageSource source) {
+        if (this.dead || this.isRemoved()) return;
         if (!this.level().isClientSide && this.level() instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.EXPLOSION_EMITTER,
                 this.getX(), this.getY() + this.getBbHeight() * 0.5, this.getZ(),

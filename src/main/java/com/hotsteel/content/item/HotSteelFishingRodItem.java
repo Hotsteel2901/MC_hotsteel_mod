@@ -9,4 +9,8 @@ public class HotSteelFishingRodItem extends FishingRodItem {
     public HotSteelFishingRodItem(Properties properties) {
         super(properties);
     }
+    @Override
+    public boolean isValidRepairItem(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.ItemStack material) {
+        return material.is(com.hotsteel.registry.ModItems.HOT_STEEL_INGOT);
+    }
 }

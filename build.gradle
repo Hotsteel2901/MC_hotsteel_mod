@@ -50,3 +50,24 @@ java {
 tasks.named('sourcesJar') {
     mustRunAfter('runDatagen')
 }
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "hotsteel_gametest"
+        enableClientGameTests = false
+    }
+}
+
+loom {
+    runs {
+        named("gameTest") {
+            vmArg "-Dfabric-api.gametest.report-file=${project.layout.buildDirectory.file('gameTest-results.xml').get().asFile.absolutePath}"
+        }
+    }
+}
+
+tasks.named('jar') {
+    from('LICENSE')
+    from('THIRD_PARTY_NOTICES.md')
+}

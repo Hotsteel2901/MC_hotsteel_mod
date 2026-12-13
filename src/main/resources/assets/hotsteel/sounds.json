@@ -1,0 +1,261 @@
+{
+  "forge_ring": {
+    "subtitle": "subtitles.hotsteel.forge_ring",
+    "sounds": [
+      "hotsteel:forge_ring"
+    ]
+  },
+  "quench": {
+    "subtitle": "subtitles.hotsteel.quench",
+    "sounds": [
+      "hotsteel:quench"
+    ]
+  },
+  "smelter_cycle": {
+    "subtitle": "subtitles.hotsteel.smelter_cycle",
+    "sounds": [
+      "hotsteel:smelter_cycle"
+    ]
+  },
+  "altar_call": {
+    "subtitle": "subtitles.hotsteel.altar_call",
+    "sounds": [
+      "hotsteel:altar_call"
+    ]
+  },
+  "portal_open": {
+    "subtitle": "subtitles.hotsteel.portal_open",
+    "sounds": [
+      "hotsteel:portal_open"
+    ]
+  },
+  "phase_fury": {
+    "subtitle": "subtitles.hotsteel.phase_fury",
+    "sounds": [
+      "hotsteel:phase_fury"
+    ]
+  },
+  "phase_horror": {
+    "subtitle": "subtitles.hotsteel.phase_horror",
+    "sounds": [
+      "hotsteel:phase_horror"
+    ]
+  },
+  "slag_ram": {
+    "subtitle": "subtitles.hotsteel.slag_ram",
+    "sounds": [
+      "hotsteel:slag_ram"
+    ]
+  },
+  "wisp_ray": {
+    "subtitle": "subtitles.hotsteel.wisp_ray",
+    "sounds": [
+      "hotsteel:wisp_ray"
+    ]
+  },
+  "boss_claw": {
+    "subtitle": "subtitles.hotsteel.boss_claw",
+    "sounds": [
+      "hotsteel:boss_claw"
+    ]
+  },
+  "ember_dash": {
+    "subtitle": "subtitles.hotsteel.ember_dash",
+    "sounds": [
+      "hotsteel:ember_dash"
+    ]
+  },
+  "slag_flood": {
+    "subtitle": "subtitles.hotsteel.slag_flood",
+    "sounds": [
+      "hotsteel:slag_flood"
+    ]
+  },
+  "ember_ambience": {
+    "subtitle": "subtitles.hotsteel.ember_ambience",
+    "sounds": [
+      "hotsteel:ember_ambience"
+    ]
+  },
+  "brazier_crackle": {
+    "subtitle": "subtitles.hotsteel.brazier_crackle",
+    "sounds": [
+      "hotsteel:brazier_crackle"
+    ]
+  },
+  "smelter_idle": {
+    "subtitle": "subtitles.hotsteel.smelter_idle",
+    "sounds": [
+      "hotsteel:smelter_idle"
+    ]
+  },
+  "crop_swath": {
+    "subtitle": "subtitles.hotsteel.crop_swath",
+    "sounds": [
+      "hotsteel:crop_swath"
+    ]
+  },
+  "furrow": {
+    "subtitle": "subtitles.hotsteel.furrow",
+    "sounds": [
+      "hotsteel:furrow"
+    ]
+  },
+  "ash_furrow": {
+    "subtitle": "subtitles.hotsteel.ash_furrow",
+    "sounds": [
+      "hotsteel:ash_furrow"
+    ]
+  },
+  "flint_pop": {
+    "subtitle": "subtitles.hotsteel.flint_pop",
+    "sounds": [
+      "hotsteel:flint_pop"
+    ]
+  },
+  "ember_throw": {
+    "subtitle": "subtitles.hotsteel.ember_throw",
+    "sounds": [
+      "hotsteel:ember_throw"
+    ]
+  },
+  "trident_tone": {
+    "subtitle": "subtitles.hotsteel.trident_tone",
+    "sounds": [
+      "hotsteel:trident_tone"
+    ]
+  },
+  "incense": {
+    "subtitle": "subtitles.hotsteel.incense",
+    "sounds": [
+      "hotsteel:incense"
+    ]
+  },
+  "page_shake": {
+    "subtitle": "subtitles.hotsteel.page_shake",
+    "sounds": [
+      "hotsteel:page_shake"
+    ]
+  },
+  "forge_legacy": {
+    "subtitle": "subtitles.hotsteel.forge_legacy",
+    "sounds": [
+      "hotsteel:forge_legacy"
+    ]
+  },
+  "reach_music_reed": {
+    "sounds": [
+      {
+        "name": "hotsteel:reach_music_reed",
+        "stream": true
+      }
+    ]
+  },
+  "reach_weather_reed": {
+    "sounds": [
+      "hotsteel:reach_weather_reed"
+    ],
+    "subtitle": "subtitles.hotsteel.reach_weather_reed"
+  },
+  "reach_attack_reed": {
+    "sounds": [
+      "hotsteel:reach_attack_reed"
+    ],
+    "subtitle": "subtitles.hotsteel.reach_attack_reed"
+  },
+  "reach_music_glass": {
+    "sounds": [
+      {
+        "name": "hotsteel:reach_music_glass",
+        "stream": true
+      }
+    ]
+  },
+  "reach_weather_glass": {
+    "sounds": [
+      "hotsteel:reach_weather_glass"
+    ],
+    "subtitle": "subtitles.hotsteel.reach_weather_glass"
+  },
+  "reach_attack_glass": {
+    "sounds": [
+      "hotsteel:reach_attack_glass"
+    ],
+    "subtitle": "subtitles.hotsteel.reach_attack_glass"
+  },
+  "reach_music_frost": {
+    "sounds": [
+      {
+        "name": "hotsteel:reach_music_frost",
+        "stream": true
+      }
+    ]
+  },
+  "reach_weather_frost": {
+    "sounds": [
+      "hotsteel:reach_weather_frost"
+    ],
+    "subtitle": "subtitles.hotsteel.reach_weather_frost"
+  },
+  "reach_attack_frost": {
+    "sounds": [
+      "hotsteel:reach_attack_frost"
+    ],
+    "subtitle": "subtitles.hotsteel.reach_attack_frost"
+  },
+  "reach_music_iron": {
+    "sounds": [
+      {
+        "name": "hotsteel:reach_music_iron",
+        "stream": true
+      }
+    ]
+  },
+  "reach_weather_iron": {
+    "sounds": [
+      "hotsteel:reach_weather_iron"
+    ],
+    "subtitle": "subtitles.hotsteel.reach_weather_iron"
+  },
+  "reach_attack_iron": {
+    "sounds": [
+      "hotsteel:reach_attack_iron"
+    ],
+    "subtitle": "subtitles.hotsteel.reach_attack_iron"
+  },
+  "reach_music_heart": {
+    "sounds": [
+      {
+        "name": "hotsteel:reach_music_heart",
+        "stream": true
+      }
+    ]
+  },
+  "reach_weather_heart": {
+    "sounds": [
+      "hotsteel:reach_weather_heart"
+    ],
+    "subtitle": "subtitles.hotsteel.reach_weather_heart"
+  },
+  "reach_attack_heart": {
+    "sounds": [
+      "hotsteel:reach_attack_heart"
+    ],
+    "subtitle": "subtitles.hotsteel.reach_attack_heart"
+  },
+  "archive_pulse": {
+    "subtitle": "subtitles.hotsteel.archive_pulse",
+    "sounds": [
+      "hotsteel:archive_pulse"
+    ]
+  },
+  "archive_return": {
+    "subtitle": "subtitles.hotsteel.archive_return",
+    "sounds": [
+      "hotsteel:archive_return"
+    ]
+  },
+  "kiln_call": {"subtitle": "subtitles.hotsteel.kiln_call", "sounds": ["hotsteel:kiln_call"]},
+  "kiln_release": {"subtitle": "subtitles.hotsteel.kiln_release", "sounds": ["hotsteel:kiln_release"]},
+  "wayline_signal": {"subtitle": "subtitles.hotsteel.wayline_signal", "sounds": ["hotsteel:wayline_signal"]}
+}

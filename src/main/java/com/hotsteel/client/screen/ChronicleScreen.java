@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
- * 「热钢手册」阅读界面 — a gilded dark-obsidian tome viewer for the 8-volume
+ * 「热钢手册」阅读界面 — a gilded dark-obsidian tome viewer for the ten-volume
  * Chronicle of the Molten Age, featuring chapter epigraphs, a scrollbar, and
  * prev/next chapter navigation.
  */
@@ -54,8 +54,17 @@ public class ChronicleScreen extends Screen {
         return this.height - OUTER_MARGIN;
     }
 
+    private boolean compactLayout() {
+        return this.width < 360 || this.height < 180;
+    }
+
+    private int firstVisible() {
+        int available = Math.max(1, (panelBottom() - panelTop() - 30) / ITEM_STEP);
+        return Math.max(0, this.selected - available + 1);
+    }
+
     private int bodyLeft() {
-        return OUTER_MARGIN + LIST_WIDTH + 14;
+        return compactLayout() ? OUTER_MARGIN + 8 : OUTER_MARGIN + LIST_WIDTH + 14;
     }
 
     private int bodyRight() {
@@ -73,11 +82,11 @@ public class ChronicleScreen extends Screen {
         graphics.drawCenteredString(font, this.title, this.width / 2, OUTER_MARGIN + 2, TITLE_COLOR);
 
         // --- Left pane: chapter index ---
-        drawFramedPanel(graphics, OUTER_MARGIN, top, OUTER_MARGIN + LIST_WIDTH, bottom);
+        if (!compactLayout()) drawFramedPanel(graphics, OUTER_MARGIN, top, OUTER_MARGIN + LIST_WIDTH, bottom);
 
         List<Chronicle.Chapter> chapters = Chronicle.CHAPTERS;
-        for (int i = 0; i < chapters.size(); i++) {
-            int y = top + 10 + i * ITEM_STEP;
+        for (int i = firstVisible(); !compactLayout() && i < chapters.size(); i++) {
+            int y = top + 10 + (i - firstVisible()) * ITEM_STEP;
             if (y + ITEM_STEP > bottom - 22) {
                 break;
             }
@@ -96,7 +105,7 @@ public class ChronicleScreen extends Screen {
         // Left pane footer: volume counter
         String counter = Component.translatable("gui.hotsteel.codex.volume_counter",
             this.selected + 1, chapters.size()).getString();
-        graphics.drawCenteredString(font, counter, OUTER_MARGIN + LIST_WIDTH / 2, bottom - 15, SUBTITLE_COLOR);
+        if (!compactLayout()) graphics.drawCenteredString(font, counter, OUTER_MARGIN + LIST_WIDTH / 2, bottom - 15, SUBTITLE_COLOR);
 
         // --- Right pane: prose ---
         int paneLeft = bodyLeft() - 8;
@@ -113,8 +122,8 @@ public class ChronicleScreen extends Screen {
         graphics.fill(paneLeft + 6, top + 37, paneRight - 6, top + 38, INNER_BORDER);
 
         int textTop = top + 44;
-        int textBottom = bottom - 22;
-        int textWidth = Math.max(80, bodyRight() - bodyLeft() - 6);
+        int textBottom = Math.max(textTop + 1, bottom - 22);
+        int textWidth = Math.max(1, bodyRight() - bodyLeft() - 6);
         List<FormattedCharSequence> lines = font.split(Component.translatable(chapter.bodyKey()), textWidth);
         int visibleHeight = Math.max(20, textBottom - textTop);
         int totalHeight = lines.size() * LINE_HEIGHT;
@@ -172,10 +181,13 @@ public class ChronicleScreen extends Screen {
         int bottom = panelBottom();
         List<Chronicle.Chapter> chapters = Chronicle.CHAPTERS;
 
+        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+
         // Chapter index clicks
-        if (mouseX >= OUTER_MARGIN + 4 && mouseX <= OUTER_MARGIN + LIST_WIDTH - 4) {
-            for (int i = 0; i < chapters.size(); i++) {
-                int y = top + 10 + i * ITEM_STEP;
+        if (!compactLayout() && mouseX >= OUTER_MARGIN + 4 && mouseX <= OUTER_MARGIN + LIST_WIDTH - 4) {
+            for (int i = firstVisible(); i < chapters.size(); i++) {
+                int y = top + 10 + (i - firstVisible()) * ITEM_STEP;
+                if (y + ITEM_STEP > bottom - 22) break;
                 if (mouseY >= y - 3 && mouseY <= y + 12) {
                     this.selected = i;
                     this.scroll = 0.0;
@@ -206,6 +218,23 @@ public class ChronicleScreen extends Screen {
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        switch (keyCode) {
+            case org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT -> {
+                if (this.selected > 0) { this.selected--; this.scroll = 0.0; }
+                return true;
+            }
+            case org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT -> {
+                if (this.selected < Chronicle.CHAPTERS.size() - 1) { this.selected++; this.scroll = 0.0; }
+                return true;
+            }
+            case org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_UP -> { this.scroll -= 6 * LINE_HEIGHT; return true; }
+            case org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_DOWN -> { this.scroll += 6 * LINE_HEIGHT; return true; }
+            default -> { return super.keyPressed(keyCode, scanCode, modifiers); }
+        }
     }
 
     @Override

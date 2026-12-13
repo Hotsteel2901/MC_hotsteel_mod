@@ -2,7 +2,7 @@ package com.hotsteel.content.item;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -65,7 +65,7 @@ public class EmberDashCharmItem extends Item {
                     target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), 80));
                 }
             }
-            server.playSound(null, player.blockPosition(), SoundEvents.BLAZE_SHOOT,
+            server.playSound(null, player.blockPosition(), ModSounds.EMBER_DASH,
                 SoundSource.PLAYERS, 0.9f, 1.3f);
         }
         player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);

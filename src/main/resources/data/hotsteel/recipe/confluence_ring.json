@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " RG",
+    "FOI",
+    "MEH"
+  ],
+  "key": {
+    "R": {
+      "item": "hotsteel:reed_mark"
+    },
+    "G": {
+      "item": "hotsteel:glass_mark"
+    },
+    "F": {
+      "item": "hotsteel:frost_mark"
+    },
+    "O": {
+      "item": "minecraft:echo_shard"
+    },
+    "I": {
+      "item": "hotsteel:iron_mark"
+    },
+    "M": {
+      "item": "hotsteel:molten_steel_ingot"
+    },
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "H": {
+      "item": "hotsteel:forge_heart"
+    }
+  },
+  "result": {
+    "id": "hotsteel:confluence_ring",
+    "count": 1
+  }
+}

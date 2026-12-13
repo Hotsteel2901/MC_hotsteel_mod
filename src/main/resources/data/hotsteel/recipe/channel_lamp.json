@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GSG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "hotsteel:molten_glass"
+    },
+    "S": {
+      "item": "minecraft:shroomlight"
+    }
+  },
+  "result": {
+    "id": "hotsteel:channel_lamp",
+    "count": 2
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "folio": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:field_folio"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "hotsteel:archive_chart"
+    ]
+  }
+}

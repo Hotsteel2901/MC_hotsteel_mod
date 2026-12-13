@@ -9,7 +9,7 @@ import com.hotsteel.registry.ModItems;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -129,7 +129,7 @@ public final class HotSteelRangedHandler {
             }
             server.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 26, 0.45, 0.45, 0.45, 0.06);
             server.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 6, 0.3, 0.3, 0.3, 0.0);
-            server.playSound(null, arrow.blockPosition(), SoundEvents.FIRECHARGE_USE,
+            server.playSound(null, arrow.blockPosition(), ModSounds.FLINT_POP,
                 SoundSource.PLAYERS, 1.0f, 0.7f);
         } finally {
             BURSTING.remove(arrowId);

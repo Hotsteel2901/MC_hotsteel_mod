@@ -3,7 +3,7 @@ package com.hotsteel.content.item;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -49,7 +49,7 @@ public class MoltenSteelHoeItem extends HotSteelHoeItem {
                         context.getItemInHand().hurtAndBreak(2, player, EquipmentSlot.MAINHAND);
                     }
                     player.getCooldowns().addCooldown(this, RIPEN_COOLDOWN);
-                    level.playSound(null, center, SoundEvents.BONE_MEAL_USE, SoundSource.BLOCKS, 0.9f, 1.1f);
+                    level.playSound(null, center, ModSounds.ASH_FURROW, SoundSource.BLOCKS, 0.9f, 1.1f);
                 }
             }
             return InteractionResult.sidedSuccess(level.isClientSide);

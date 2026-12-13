@@ -3,7 +3,7 @@ package com.hotsteel.content.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -73,7 +73,7 @@ public class MoltenBrazierBlock extends Block {
                 0.0, 0.04, 0.0);
         }
         if (random.nextInt(12) == 0) {
-            level.playLocalSound(cx, cy, cz, SoundEvents.CAMPFIRE_CRACKLE,
+            level.playLocalSound(cx, cy, cz, ModSounds.BRAZIER_CRACKLE,
                 SoundSource.BLOCKS, 0.5f, 0.9f + random.nextFloat() * 0.2f, false);
         }
     }

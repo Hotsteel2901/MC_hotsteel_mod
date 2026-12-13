@@ -6,7 +6,7 @@ import com.hotsteel.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -60,7 +60,7 @@ public class HotSteelSmelterBlockEntity extends BlockEntity {
             server.sendParticles(ParticleTypes.LAVA,
                 pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
                 12, 0.3, 0.1, 0.3, 0.0);
-            level.playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.8f, 1.2f);
+            level.playSound(null, pos, ModSounds.SMELTER_CYCLE, SoundSource.BLOCKS, 0.8f, 1.2f);
             // Award the advancement to any nearby player.
             if (server.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 10.0, false)
                     instanceof net.minecraft.server.level.ServerPlayer player) {

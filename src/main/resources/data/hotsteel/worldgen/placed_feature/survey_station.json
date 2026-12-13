@@ -1,0 +1,21 @@
+{
+  "feature": "hotsteel:survey_station",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 11
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:constant",
+        "value": {
+          "absolute": 64
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

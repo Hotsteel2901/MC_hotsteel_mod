@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ASE",
+    "MHM",
+    "PDP"
+  ],
+  "key": {
+    "A": {
+      "item": "hotsteel:slag_log"
+    },
+    "S": {
+      "item": "hotsteel:tide_record"
+    },
+    "E": {
+      "item": "hotsteel:ember_logbook"
+    },
+    "M": {
+      "item": "hotsteel:molten_steel_ingot"
+    },
+    "H": {
+      "item": "hotsteel:forge_heart"
+    },
+    "P": {
+      "item": "hotsteel:polished_molten_slag"
+    },
+    "D": {
+      "item": "minecraft:echo_shard"
+    }
+  },
+  "result": {
+    "id": "hotsteel:concord_relay",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "hotsteel:wayline_relay",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 21,
+    "separation": 8,
+    "salt": 372029810
+  }
+}

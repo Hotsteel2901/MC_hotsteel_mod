@@ -2,7 +2,7 @@ package com.hotsteel.content.item;
 
 import com.hotsteel.content.entity.HotSteelTridentEntity;
 
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
@@ -81,11 +81,15 @@ public class HotSteelTridentItem extends Item {
             }
             level.addFreshEntity(trident);
             level.playSound(null, trident.getX(), trident.getY(), trident.getZ(),
-                SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 1.0f, 1.0f);
+                ModSounds.TRIDENT_TONE, SoundSource.PLAYERS, 1.0f, 1.0f);
             if (!player.getAbilities().instabuild) {
                 player.getInventory().removeItem(stack);
             }
         }
         player.awardStat(Stats.ITEM_USED.get(this));
+    }
+    @Override
+    public boolean isValidRepairItem(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.ItemStack material) {
+        return material.is(com.hotsteel.registry.ModItems.HOT_STEEL_INGOT);
     }
 }

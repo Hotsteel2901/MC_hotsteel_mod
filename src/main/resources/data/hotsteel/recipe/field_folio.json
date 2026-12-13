@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "FSF",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "F": {
+      "item": "hotsteel:scorched_page"
+    },
+    "S": {
+      "item": "minecraft:compass"
+    }
+  },
+  "result": {
+    "id": "hotsteel:field_folio",
+    "count": 1
+  }
+}

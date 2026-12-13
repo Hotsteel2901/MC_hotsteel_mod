@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "hotsteel:fourfold_archive",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 17,
+    "separation": 7,
+    "salt": 67214021
+  }
+}

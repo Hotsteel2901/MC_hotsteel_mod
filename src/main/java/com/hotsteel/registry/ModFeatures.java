@@ -24,6 +24,11 @@ public final class ModFeatures {
         HotSteel.id("slag_spire"),
         new MoltenSpireFeature(NoneFeatureConfiguration.CODEC));
 
+    public static final Feature<NoneFeatureConfiguration> SURVEY_STATION = Registry.register(
+        BuiltInRegistries.FEATURE,
+        HotSteel.id("survey_station"),
+        new com.hotsteel.content.worldgen.SurveyStationFeature(NoneFeatureConfiguration.CODEC));
+
     public static void register() {
         HotSteel.LOGGER.info("Registering Hot Steel worldgen features");
     }

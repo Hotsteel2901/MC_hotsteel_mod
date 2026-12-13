@@ -1,0 +1,81 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.62,
+  "downfall": 0.65,
+  "effects": {
+    "sky_color": 9546402,
+    "fog_color": 4351058,
+    "water_color": 3515027,
+    "water_fog_color": 4351058,
+    "music": {
+      "sound": "hotsteel:reach_music_reed",
+      "min_delay": 3000,
+      "max_delay": 5400,
+      "replace_current_music": false
+    },
+    "mood_sound": {
+      "sound": "hotsteel:reach_weather_reed",
+      "tick_delay": 7700,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "grass_color": 8820054,
+    "foliage_color": 5340502
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "hotsteel:reach_reed_ground"
+    ],
+    [],
+    [],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [
+      "minecraft:patch_grass_plain",
+      "minecraft:trees_birch"
+    ],
+    [
+      "hotsteel:reach_reed_dungeon",
+      "hotsteel:reach_reed_outpost",
+      "hotsteel:reach_reed_expedition"
+    ]
+  ],
+  "spawners": {
+    "monster": [
+      {
+        "type": "hotsteel:slag_crawler",
+        "weight": 16,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "hotsteel:ember_wisp",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "creature": [
+      {
+        "type": "minecraft:frog",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "hotsteel:reach_lamplighter",
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ]
+  },
+  "spawn_costs": {}
+}

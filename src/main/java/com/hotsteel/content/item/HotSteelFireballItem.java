@@ -3,7 +3,7 @@ package com.hotsteel.content.item;
 import com.hotsteel.logic.LaunchHelper;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -46,7 +46,7 @@ public class HotSteelFireballItem extends Item {
             fireball.setPos(LaunchHelper.muzzle(player, MUZZLE_FORWARD));
             level.addFreshEntity(fireball);
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.GHAST_SHOOT, SoundSource.PLAYERS, 0.8f, 1.3f);
+                ModSounds.EMBER_THROW, SoundSource.PLAYERS, 0.8f, 1.3f);
             player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
             if (level instanceof ServerLevel) {
                 player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));

@@ -1,0 +1,22 @@
+{
+  "parent": "hotsteel:undercurrent",
+  "display": {
+    "icon": {
+      "id": "hotsteel:wayline_lodestone"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.wayline_complete.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.wayline_complete.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": true,
+    "show_toast": true
+  },
+  "criteria": {
+    "sealed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "hotsteel:chapter_11",
+  "display": {
+    "icon": {
+      "id": "hotsteel:iron_mark"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.reach_iron.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.reach_iron.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mark": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:iron_mark"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 40
+  }
+}

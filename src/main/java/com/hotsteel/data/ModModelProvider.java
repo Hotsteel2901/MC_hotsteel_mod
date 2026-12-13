@@ -59,15 +59,6 @@ public class ModModelProvider extends FabricModelProvider {
         gen.generateFlatItem(ModItems.HOT_STEEL_LEGGINGS, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(ModItems.HOT_STEEL_BOOTS, ModelTemplates.FLAT_ITEM);
 
-        gen.generateFlatItem(ModItems.HOT_STEEL_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.HOT_STEEL_MACE, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.HOT_STEEL_KNIFE, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.HOT_STEEL_SICKLE, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.HOT_STEEL_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.HOT_STEEL_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.HOT_STEEL_SHOVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.HOT_STEEL_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.HOT_STEEL_PAXEL, ModelTemplates.FLAT_HANDHELD_ITEM);
         gen.generateFlatItem(ModItems.HOT_STEEL_ARROW, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(ModItems.HOT_STEEL_FIREBALL, ModelTemplates.FLAT_ITEM);
 
@@ -78,25 +69,15 @@ public class ModModelProvider extends FabricModelProvider {
         gen.generateFlatItem(ModItems.FORGE_HEART, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(ModItems.HOT_STEEL_CODEX, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(ModItems.SCORCHED_PAGE, ModelTemplates.FLAT_ITEM);
-        gen.generateFlatItem(ModItems.MOLTEN_PORTAL_IGNITER, ModelTemplates.FLAT_ITEM);
 
         gen.generateFlatItem(ModItems.MOLTEN_STEEL_HELMET, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(ModItems.MOLTEN_STEEL_CHESTPLATE, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(ModItems.MOLTEN_STEEL_LEGGINGS, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(ModItems.MOLTEN_STEEL_BOOTS, ModelTemplates.FLAT_ITEM);
 
-        gen.generateFlatItem(ModItems.MOLTEN_STEEL_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.MOLTEN_STEEL_SCYTHE, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.MOLTEN_STEEL_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.MOLTEN_STEEL_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.MOLTEN_STEEL_SHOVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.MOLTEN_STEEL_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.MOLTEN_STEEL_PAXEL, ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateFlatItem(ModItems.MOLTEN_STEEL_MACE, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         gen.generateFlatItem(ModItems.MOLTEN_APPLE, ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(ModItems.EMBER_DASH_CHARM, ModelTemplates.FLAT_ITEM);
-        gen.generateFlatItem(ModItems.FORGE_COMPASS, ModelTemplates.FLAT_ITEM);
         // molten_steel_bow & molten_steel_shield use hand-written models with overrides.
     }
 }

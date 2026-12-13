@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:iron_mark"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "hotsteel:confluence_ring"
+    ]
+  }
+}

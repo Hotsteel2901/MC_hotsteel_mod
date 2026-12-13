@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -56,7 +56,7 @@ public class LavaBottleEntity extends ThrowableItemProjectile {
         serverLevel.sendParticles(ParticleTypes.LAVA,
             this.getX(), this.getY(), this.getZ(), 40, 0.5, 0.5, 0.5, 0.1);
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-            SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0f, 0.8f);
+            ModSounds.QUENCH, SoundSource.BLOCKS, 1.0f, 0.8f);
 
         BlockPos center = this.blockPosition();
         if (result instanceof BlockHitResult blockHit) {

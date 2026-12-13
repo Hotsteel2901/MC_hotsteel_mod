@@ -4,7 +4,7 @@ import com.hotsteel.content.entity.AncientForgebornEntity;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -53,7 +53,7 @@ public class MoltenSteelSwordItem extends HotSteelSwordItem {
             player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
             // Server-side only: playing it on both sides made the client hear it twice.
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1.0f, 0.7f);
+                ModSounds.INCENSE, SoundSource.PLAYERS, 1.0f, 0.7f);
         }
         return InteractionResultHolder.success(stack);
     }

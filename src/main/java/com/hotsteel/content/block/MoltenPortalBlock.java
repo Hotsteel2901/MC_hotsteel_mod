@@ -9,7 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -108,7 +108,7 @@ public class MoltenPortalBlock extends Block implements Portal {
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (random.nextInt(120) == 0) {
             level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-                SoundEvents.PORTAL_AMBIENT, SoundSource.BLOCKS,
+                ModSounds.EMBER_AMBIENCE, SoundSource.BLOCKS,
                 0.4f + random.nextFloat() * 0.2f, random.nextFloat() * 0.4f + 0.8f, false);
         }
         for (int i = 0; i < 2; i++) {

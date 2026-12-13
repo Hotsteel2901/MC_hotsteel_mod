@@ -1,4 +1,5 @@
 .gradle/
+.gradle-user
 build/
 run/
 session-*.md

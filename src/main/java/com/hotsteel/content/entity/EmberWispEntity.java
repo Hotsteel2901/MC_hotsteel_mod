@@ -2,7 +2,7 @@ package com.hotsteel.content.entity;
 
 import com.hotsteel.registry.ModItems;
 
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -87,7 +87,7 @@ public class EmberWispEntity extends Monster implements RangedAttackMob {
         Vec3 muzzle = new Vec3(this.getX(), muzzleY, this.getZ()).add(dir.scale(MUZZLE_FORWARD));
         fireball.setPos(muzzle.x, muzzle.y, muzzle.z);
         this.level().addFreshEntity(fireball);
-        this.level().playSound(null, this.blockPosition(), SoundEvents.BLAZE_SHOOT,
+        this.level().playSound(null, this.blockPosition(), ModSounds.WISP_RAY,
             SoundSource.HOSTILE, 0.8f, 1.4f);
     }
 

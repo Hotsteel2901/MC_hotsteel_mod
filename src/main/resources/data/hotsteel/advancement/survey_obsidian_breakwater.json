@@ -1,0 +1,30 @@
+{
+  "parent": "hotsteel:chapter_6",
+  "display": {
+    "icon": {
+      "id": "hotsteel:tide_record"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.survey_obsidian_breakwater.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.survey_obsidian_breakwater.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "frame": "task"
+  },
+  "criteria": {
+    "record": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:tide_record"
+          }
+        ]
+      }
+    }
+  }
+}

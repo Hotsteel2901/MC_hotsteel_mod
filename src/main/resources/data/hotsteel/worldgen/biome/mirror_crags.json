@@ -1,0 +1,81 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.18,
+  "effects": {
+    "sky_color": 11377358,
+    "fog_color": 5521509,
+    "water_color": 7429817,
+    "water_fog_color": 5521509,
+    "music": {
+      "sound": "hotsteel:reach_music_glass",
+      "min_delay": 3000,
+      "max_delay": 5400,
+      "replace_current_music": false
+    },
+    "mood_sound": {
+      "sound": "hotsteel:reach_weather_glass",
+      "tick_delay": 7700,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "grass_color": 9271151,
+    "foliage_color": 7824489
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "hotsteel:reach_glass_ground"
+    ],
+    [],
+    [],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [
+      "minecraft:patch_grass_plain"
+    ],
+    [
+      "hotsteel:reach_glass_dungeon",
+      "hotsteel:reach_glass_outpost",
+      "hotsteel:reach_glass_expedition"
+    ]
+  ],
+  "spawners": {
+    "monster": [
+      {
+        "type": "hotsteel:ember_wisp",
+        "weight": 17,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "hotsteel:fire_wraith",
+        "weight": 7,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "hotsteel:reach_skittercoil",
+        "weight": 14,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "creature": [],
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "weight": 9,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "spawn_costs": {}
+}

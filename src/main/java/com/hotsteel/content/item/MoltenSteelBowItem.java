@@ -30,4 +30,8 @@ public class MoltenSteelBowItem extends BowItem {
         arrow.setBaseDamage(arrow.getBaseDamage() + 3.0);
         return arrow;
     }
+    @Override
+    public boolean isValidRepairItem(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.ItemStack material) {
+        return material.is(com.hotsteel.registry.ModItems.MOLTEN_STEEL_INGOT);
+    }
 }

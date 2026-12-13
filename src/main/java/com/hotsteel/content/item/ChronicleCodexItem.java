@@ -16,7 +16,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 
 /**
- * 「热钢手册」— the in-game 8-volume chronicle of the Molten Age.
+ * 「热钢手册」— the in-game ten-volume chronicle of the Molten Age.
  */
 public class ChronicleCodexItem extends Item {
 

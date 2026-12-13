@@ -292,6 +292,18 @@ public final class ModItems {
     public static final Item FORGE_COMPASS = register("forge_compass",
         new ForgeCompassItem(new Item.Properties().fireResistant()));
 
+    public static final Item SLAG_LOG = register("slag_log",
+        new com.hotsteel.content.item.SurveyRecordItem("slag_log"));
+
+    public static final Item EMBER_LOGBOOK = register("ember_logbook",
+        new com.hotsteel.content.item.SurveyRecordItem("ember_logbook"));
+
+    public static final Item TIDE_RECORD = register("tide_record",
+        new com.hotsteel.content.item.SurveyRecordItem("tide_record"));
+
+    public static final Item CONCORD_RELAY = register("concord_relay",
+        new com.hotsteel.content.item.ConcordRelayItem(new Item.Properties()));
+
     // ---- Spawn eggs ----
     public static final Item SLAG_CRAWLER_SPAWN_EGG = register("slag_crawler_spawn_egg",
         new SpawnEggItem(ModEntities.SLAG_CRAWLER, 0x3d1707, 0xe0611f, new Item.Properties()));

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "CSC",
+    " E "
+  ],
+  "key": {
+    "P": {
+      "item": "hotsteel:molten_steel_ingot"
+    },
+    "G": {
+      "item": "hotsteel:heart_mark"
+    },
+    "C": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "S": {
+      "item": "hotsteel:steward_core"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "id": "hotsteel:hearth_dial",
+    "count": 1
+  }
+}

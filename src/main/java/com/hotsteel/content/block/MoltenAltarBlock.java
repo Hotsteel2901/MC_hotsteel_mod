@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -85,7 +85,11 @@ public class MoltenAltarBlock extends Block implements EntityBlock {
         }
         boss.moveTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
             level.random.nextFloat() * 360.0f, 0.0f);
-        level.addFreshEntity(boss);
+        if (!level.noCollision(boss) || !level.addFreshEntity(boss)) {
+            player.displayClientMessage(
+                Component.translatable("message.hotsteel.altar_obstructed"), true);
+            return ItemInteractionResult.SUCCESS;
+        }
 
         if (!player.getAbilities().instabuild) {
             held.shrink(1);
@@ -98,7 +102,7 @@ public class MoltenAltarBlock extends Block implements EntityBlock {
                 pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5,
                 60, 1.0, 0.8, 1.0, 0.08);
         }
-        level.playSound(null, pos, SoundEvents.WITHER_SPAWN, SoundSource.BLOCKS, 1.6f, 0.7f);
+        level.playSound(null, pos, ModSounds.ALTAR_CALL, SoundSource.BLOCKS, 1.6f, 0.7f);
         player.displayClientMessage(
             Component.translatable("message.hotsteel.altar_awakened"), false);
         return ItemInteractionResult.SUCCESS;

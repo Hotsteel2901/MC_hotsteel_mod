@@ -1,0 +1,81 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.0,
+  "downfall": 0.18,
+  "effects": {
+    "sky_color": 11248844,
+    "fog_color": 6712210,
+    "water_color": 7116474,
+    "water_fog_color": 6712210,
+    "music": {
+      "sound": "hotsteel:reach_music_frost",
+      "min_delay": 3000,
+      "max_delay": 5400,
+      "replace_current_music": false
+    },
+    "mood_sound": {
+      "sound": "hotsteel:reach_weather_frost",
+      "tick_delay": 7700,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "grass_color": 7505294,
+    "foliage_color": 6583929
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "hotsteel:reach_frost_ground"
+    ],
+    [],
+    [],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [
+      "minecraft:patch_grass_taiga_2",
+      "minecraft:trees_taiga"
+    ],
+    [
+      "hotsteel:reach_frost_dungeon",
+      "hotsteel:reach_frost_outpost",
+      "hotsteel:reach_frost_expedition"
+    ]
+  ],
+  "spawners": {
+    "monster": [
+      {
+        "type": "minecraft:stray",
+        "weight": 15,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "hotsteel:ember_wisp",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "hotsteel:reach_skittercoil",
+        "weight": 14,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "creature": [
+      {
+        "type": "minecraft:rabbit",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "spawn_costs": {}
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPR",
+    "FEF",
+    "RSC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "R": {
+      "item": "hotsteel:molten_shard"
+    },
+    "F": {
+      "item": "hotsteel:scorched_page"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "S": {
+      "item": "hotsteel:hot_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "hotsteel:reach_atlas",
+    "count": 1
+  }
+}

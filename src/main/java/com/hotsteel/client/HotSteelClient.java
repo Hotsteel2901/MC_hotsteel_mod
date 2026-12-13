@@ -2,6 +2,8 @@ package com.hotsteel.client;
 
 import com.hotsteel.client.model.AncientForgebornModel;
 import com.hotsteel.client.model.EmberWispModel;
+import com.hotsteel.client.model.CrucibleGolemModel;
+import com.hotsteel.client.model.FoundrySpiritModel;
 import com.hotsteel.client.model.SlagCrawlerModel;
 import com.hotsteel.client.render.AncientForgebornRenderer;
 import com.hotsteel.client.render.EmberWispRenderer;
@@ -35,6 +37,33 @@ public class HotSteelClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        ClientRegistryAudit.register();
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
+            com.hotsteel.wayline.SurveySnapshot.TYPE,(map,ctx)->ctx.client().execute(()->{
+                var old=ctx.client().screen;
+                ctx.client().setScreen(new WaylineMapScreen(map,old instanceof net.minecraft.client.gui.screens.inventory.BookViewScreen?old:null));
+            }));
+        EntityModelLayerRegistry.registerModelLayer(SiltBellRenderer.LAYER,SiltBellRenderer::bake);
+        EntityRendererRegistry.register(com.hotsteel.kiln.Kiln.BELL,SiltBellRenderer::new);
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
+            com.hotsteel.archive.ArchiveChartPayload.TYPE,(message,context)->context.client().execute(()->{
+                var pages=net.minecraft.client.gui.screens.inventory.BookViewScreen.BookAccess.fromItem(message.book());
+                if (pages!=null) context.client().setScreen(new net.minecraft.client.gui.screens.inventory.BookViewScreen(pages));
+            }));
+        for (var route : com.hotsteel.frontier.ReachRoute.values()) {
+            EntityModelLayerRegistry.registerModelLayer(com.hotsteel.frontier.ReachGuardianModel.key(route),
+                () -> com.hotsteel.frontier.ReachGuardianModel.bake(route));
+            EntityRendererRegistry.register(com.hotsteel.frontier.ReachEntities.guardian(route),
+                context -> new com.hotsteel.frontier.ReachGuardianRenderer(context,route));
+        }
+        for (boolean coil:new boolean[]{false,true}) {
+            EntityModelLayerRegistry.registerModelLayer(com.hotsteel.frontier.ReachFaunaModel.key(coil),
+                () -> com.hotsteel.frontier.ReachFaunaModel.bake(coil));
+        }
+        EntityRendererRegistry.register(com.hotsteel.frontier.ReachFauna.LAMPLIGHTER,
+            context -> new com.hotsteel.frontier.ReachFaunaRenderer<>(context,false));
+        EntityRendererRegistry.register(com.hotsteel.frontier.ReachFauna.SKITTERCOIL,
+            context -> new com.hotsteel.frontier.ReachFaunaRenderer<>(context,true));
         Chronicle.setScreenOpener(player -> Minecraft.getInstance().setScreen(new ChronicleScreen()));
 
         EntityRendererRegistry.register(ModEntities.HOT_STEEL_TRIDENT, HotSteelTridentRenderer::new);
@@ -46,6 +75,8 @@ public class HotSteelClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.EMBER_WISP, EmberWispRenderer::new);
         EntityRendererRegistry.register(ModEntities.ANCIENT_FORGEBORN, AncientForgebornRenderer::new);
 
+        EntityModelLayerRegistry.registerModelLayer(CrucibleGolemModel.LAYER, CrucibleGolemModel::createLayer);
+        EntityModelLayerRegistry.registerModelLayer(FoundrySpiritModel.LAYER, FoundrySpiritModel::createLayer);
         EntityModelLayerRegistry.registerModelLayer(SlagCrawlerModel.LAYER_LOCATION,
             SlagCrawlerModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(EmberWispModel.LAYER_LOCATION,

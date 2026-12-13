@@ -1,0 +1,33 @@
+{
+  "parent": "hotsteel:chapter_11",
+  "display": {
+    "icon": {
+      "id": "hotsteel:reed_mark"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.reach_reed.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.reach_reed.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mark": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:reed_mark"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 40
+  }
+}

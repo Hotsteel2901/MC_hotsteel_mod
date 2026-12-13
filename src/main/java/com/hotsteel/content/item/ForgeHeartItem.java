@@ -6,7 +6,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.hotsteel.registry.ModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -56,7 +56,7 @@ public class ForgeHeartItem extends Item {
                     16, 0.4, 0.6, 0.4, 0.0);
             }
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.9f, 1.4f);
+                ModSounds.FORGE_LEGACY, SoundSource.PLAYERS, 0.9f, 1.4f);
             player.displayClientMessage(
                 Component.translatable("message.hotsteel.forge_heart_invoked")
                     .withStyle(ChatFormatting.GOLD), true);

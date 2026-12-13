@@ -4,7 +4,7 @@
   "version": "${version}",
 
   "name": "Hot Steel",
-  "description": "A molten forging expansion: the steel -> Hot Steel -> Molten Steel progression, set bonuses, the Molten Realm dimension, three biomes, the Molten Age story, and a three-phase boss.",
+  "description": "A molten forging expansion with two dimensions, a fifteen-volume chronicle, regional vaults, the Last Reach, and three distinct field surveys.",
   "authors": ["Hotsteel2901"],
   "license": "MIT",
   "icon": "assets/hotsteel/icon.png",

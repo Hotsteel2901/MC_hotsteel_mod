@@ -26,6 +26,13 @@
     "hotsteel:polished_molten_slag",
     "hotsteel:molten_slag_bricks",
     "hotsteel:molten_brazier",
-    "hotsteel:molten_shard_ore"
+    "hotsteel:molten_shard_ore",
+    "hotsteel:reach_waystone",
+    "hotsteel:reed_tile",
+    "hotsteel:glass_tile",
+    "hotsteel:frost_tile",
+    "hotsteel:iron_tile",
+    "hotsteel:heart_tile",
+    "hotsteel:channel_lamp"
   ]
 }

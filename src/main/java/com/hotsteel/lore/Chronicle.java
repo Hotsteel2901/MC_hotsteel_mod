@@ -6,7 +6,7 @@ import java.util.function.Consumer;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * 「熔炉纪元编年史」— the 8-volume chronicle behind the Hot Steel Codex.
+ * 「熔炉纪元编年史」— the 10-volume chronicle behind the Hot Steel Codex.
  * Covers the full arc from the first blast of crude steel to the Ancient
  * Forgeborn and across the portal into the Molten Realm.
  */
@@ -19,7 +19,8 @@ public final class Chronicle {
 
     public static final String[] CHAPTER_PATHS = {
         "chapter_1", "chapter_2", "chapter_3", "chapter_4",
-        "chapter_5", "chapter_6", "chapter_7", "chapter_8"
+        "chapter_5", "chapter_6", "chapter_7", "chapter_8", "chapter_9", "chapter_10",
+        "chapter_11", "chapter_12", "chapter_13", "chapter_14", "chapter_15"
     };
 
     public static final List<Chapter> CHAPTERS = List.of(
@@ -30,7 +31,14 @@ public final class Chronicle {
         chapter("chapter_5"),
         chapter("chapter_6"),
         chapter("chapter_7"),
-        chapter("chapter_8"));
+        chapter("chapter_8"),
+        chapter("chapter_9"),
+        chapter("chapter_10"),
+        chapter("chapter_11"),
+        chapter("chapter_12"),
+        chapter("chapter_13"),
+        chapter("chapter_14"),
+        chapter("chapter_15"));
 
     private static Chapter chapter(String path) {
         return new Chapter(path,

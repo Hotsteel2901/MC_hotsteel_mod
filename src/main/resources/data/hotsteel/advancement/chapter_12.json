@@ -1,0 +1,40 @@
+{
+  "parent": "hotsteel:chapter_11",
+  "display": {
+    "icon": {
+      "id": "hotsteel:reed_mark"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.chapter_12.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.chapter_12.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "reed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:reed_mark"
+          }
+        ]
+      }
+    },
+    "glass": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:glass_mark"
+          }
+        ]
+      }
+    }
+  }
+}

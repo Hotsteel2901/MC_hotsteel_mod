@@ -1,0 +1,30 @@
+{
+  "parent": "hotsteel:chapter_15",
+  "display": {
+    "icon": {
+      "id": "hotsteel:hearth_dial"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.reach_homecoming.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.reach_homecoming.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dial": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:hearth_dial"
+          }
+        ]
+      }
+    }
+  }
+}

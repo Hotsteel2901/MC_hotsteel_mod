@@ -1,0 +1,30 @@
+{
+  "parent": "hotsteel:chapter_6",
+  "display": {
+    "icon": {
+      "id": "hotsteel:ember_logbook"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.survey_ember_archive.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.survey_ember_archive.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "frame": "task"
+  },
+  "criteria": {
+    "record": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:ember_logbook"
+          }
+        ]
+      }
+    }
+  }
+}

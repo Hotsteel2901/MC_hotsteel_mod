@@ -1,0 +1,33 @@
+{
+  "parent": "hotsteel:chapter_11",
+  "display": {
+    "icon": {
+      "id": "hotsteel:frost_mark"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.reach_frost.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.reach_frost.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mark": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:frost_mark"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 40
+  }
+}

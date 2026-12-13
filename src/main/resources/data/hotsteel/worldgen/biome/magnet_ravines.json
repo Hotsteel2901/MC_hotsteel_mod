@@ -1,0 +1,79 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.18,
+  "effects": {
+    "sky_color": 12492663,
+    "fog_color": 6635061,
+    "water_color": 5732250,
+    "water_fog_color": 6635061,
+    "music": {
+      "sound": "hotsteel:reach_music_iron",
+      "min_delay": 3000,
+      "max_delay": 5400,
+      "replace_current_music": false
+    },
+    "mood_sound": {
+      "sound": "hotsteel:reach_weather_iron",
+      "tick_delay": 7700,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "grass_color": 9271151,
+    "foliage_color": 7824489
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "hotsteel:reach_iron_ground"
+    ],
+    [],
+    [],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [
+      "minecraft:patch_grass_plain"
+    ],
+    [
+      "hotsteel:reach_iron_dungeon",
+      "hotsteel:reach_iron_outpost"
+    ]
+  ],
+  "spawners": {
+    "monster": [
+      {
+        "type": "hotsteel:slag_crawler",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "minecraft:husk",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "hotsteel:reach_skittercoil",
+        "weight": 14,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "creature": [
+      {
+        "type": "hotsteel:lava_golem",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ]
+  },
+  "spawn_costs": {}
+}

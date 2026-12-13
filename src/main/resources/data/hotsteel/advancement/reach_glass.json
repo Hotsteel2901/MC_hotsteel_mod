@@ -1,0 +1,33 @@
+{
+  "parent": "hotsteel:chapter_11",
+  "display": {
+    "icon": {
+      "id": "hotsteel:glass_mark"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.reach_glass.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.reach_glass.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mark": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:glass_mark"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 40
+  }
+}

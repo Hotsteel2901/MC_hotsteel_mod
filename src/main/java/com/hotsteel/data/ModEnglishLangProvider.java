@@ -20,6 +20,11 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder tb) {
+        for (var pair : com.hotsteel.frontier.ReachText.EN) tb.add(pair[0],pair[1]);
+        for (var pair : com.hotsteel.frontier.ReachFieldText.EN) tb.add(pair[0],pair[1]);
+        for (var pair : com.hotsteel.archive.ArchiveText.EN) tb.add(pair[0],pair[1]);
+        for (var pair : com.hotsteel.kiln.KilnText.EN) tb.add(pair[0],pair[1]);
+        for (var pair : com.hotsteel.wayline.WaylineText.EN) tb.add(pair[0],pair[1]);
         // ---- Base Materials & Blocks ----
         tb.add(ModItems.CRUDE_STEEL, "Crude Steel");
         tb.add(ModItems.STEEL_INGOT, "Steel Ingot");
@@ -323,7 +328,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         tb.add("message.hotsteel.forgeborn_defeated", "The colossus falls like a spent star, leaving its unquenchable Forge Heart to you.");
         tb.add("message.hotsteel.codex_progress", "Chronicle of the Molten Age: %s / %s volumes recovered.");
         tb.add("message.hotsteel.page_recovered", "Ash falls away from the page, restoring: %s");
-        tb.add("message.hotsteel.page_already_complete", "All eight volumes stand restored; no hidden lines remain.");
+        tb.add("message.hotsteel.page_already_complete", "All page-bound volumes are restored. Later survey chapters use field records and the relay.");
+        tb.add("message.hotsteel.page_needs_journey", "Explore the Molten Realm and recover an Ember Log before restoring Volume VIII.");
         tb.add("message.hotsteel.page_final_locked", "No loose page can hold Volume V — only vanquishing the Ancient Forgeborn will claim it.");
         tb.add("message.hotsteel.molten_body_on", "Molten Body awakened — you are a walking forge, mended by the magma itself!");
         tb.add("message.hotsteel.molten_body_off", "Molten Body has subsided.");
@@ -402,5 +408,65 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
             + "You may wonder where the smiths of old have gone. Look closely at every glowing brick, every ember leaf, every steadfast brazier. Fire never belongs to a single pair of hands; it belongs to whoever dares to feed the bellows when the night grows cold.\n\n"
             + "Our age has settled into ash beneath your boots — yet that is no ending. Lift your hammer, kindle your hearth, and begin the next Molten Age.\n\n"
             + "Go well, Forgekeeper. May your furnace never grow cold.");
+
+        // The survey campaign and original sound subtitle captions.
+        tb.add("item.hotsteel.slag_log", "Shift Tally");
+        tb.add("item.hotsteel.ember_logbook", "Ember Archive");
+        tb.add("item.hotsteel.tide_record", "Glass-Tide Plate");
+        tb.add("item.hotsteel.concord_relay", "Concord Relay");
+        tb.add("record.hotsteel.slag_log", "Third bell: take the brake off before you take the next load. Another shift is not worth another name on the gate.");
+        tb.add("record.hotsteel.ember_logbook", "We ran the last cooling line through the roots. I signed it off as a repair. In the morning the trees held their first ember.");
+        tb.add("record.hotsteel.tide_record", "When the tide hits the third mark, wait seven breaths. The sea only looks solid when it is about to turn.");
+        tb.add("message.hotsteel.altar_obstructed", "The Forgeborn cannot form here. Clear the space above the altar.");
+        tb.add("message.hotsteel.relay_realm", "The relay needs the Molten Realm’s buried heat.");
+        tb.add("message.hotsteel.relay_fuel", "The relay needs a Molten Shard.");
+        tb.add("message.hotsteel.relay_slag", "Slag channel: Haste II and Resistance.");
+        tb.add("message.hotsteel.relay_ember", "Root channel: Jump Boost and Night Vision.");
+        tb.add("message.hotsteel.relay_sea", "Tide channel: Fire Resistance and Slow Falling.");
+        tb.add("subtitles.hotsteel.forge_ring", "Forge rings");
+        tb.add("subtitles.hotsteel.quench", "Molten material quenches");
+        tb.add("subtitles.hotsteel.smelter_cycle", "Smelter finishes a cycle");
+        tb.add("subtitles.hotsteel.altar_call", "Altar calls the Forgeborn");
+        tb.add("subtitles.hotsteel.portal_open", "Molten portal opens");
+        tb.add("subtitles.hotsteel.phase_fury", "Forgeborn sheds its shell");
+        tb.add("subtitles.hotsteel.phase_horror", "Forgeborn releases the heart");
+        tb.add("subtitles.hotsteel.slag_ram", "Slag shockwave strikes");
+        tb.add("subtitles.hotsteel.wisp_ray", "Ember streaks past");
+        tb.add("subtitles.hotsteel.boss_claw", "Forgeborn claw sweeps");
+        tb.add("subtitles.hotsteel.ember_dash", "Ember rushes");
+        tb.add("subtitles.hotsteel.forge_legacy", "Foundry echoes resonate");
+        tb.add("advancements.hotsteel.survey_slag_signal.title", "The Last Shift");
+        tb.add("advancements.hotsteel.survey_slag_signal.description", "Find the Shift Tally at a signal gantry in the Slag Wastes.");
+        tb.add("advancements.hotsteel.survey_ember_archive.title", "Below the Roots");
+        tb.add("advancements.hotsteel.survey_ember_archive.description", "Find the Ember Archive in a raised timber shelter in Emberwood.");
+        tb.add("advancements.hotsteel.survey_obsidian_breakwater.title", "The Third Tide");
+        tb.add("advancements.hotsteel.survey_obsidian_breakwater.description", "Find the Glass-Tide Plate at a low breakwater on the Obsidian Sea.");
+        tb.add("advancements.hotsteel.chapter_9.title", "Three Hands on the Valve");
+        tb.add("advancements.hotsteel.chapter_9.description", "Read the realm through three field records: shift, root, and tide.");
+        tb.add("advancements.hotsteel.chapter_10.title", "A Furnace with a Door");
+        tb.add("advancements.hotsteel.chapter_10.description", "Join all three records, a Forge Heart and an Echo Shard in a Concord Relay.");
+        tb.add("hotsteel.chronicle.chapter_9.title", "IX · Three Witnesses");
+        tb.add("hotsteel.chronicle.chapter_9.subtitle", "— Water remembers every closing valve —");
+        tb.add("hotsteel.chronicle.chapter_9.body", "On the slag flats, the signal gantry is the first thing you can see and the last thing anyone looked at. Under its brazier, a strip of tally marks stops midway through the same worker’s name. In Emberwood, the notes are dryer. The timber shelter held the cooling crew, and they drew the roots over the pipe diagram when they ran out of paper. They did not know they were drawing tomorrow’s forest.\n\nThe third witness did not write in ink. Follow the obsidian shore to the low breakwater, where the tide is cut into a glass plate. Together these records tell you why the Forgeborn guarded the valve: it could survive the heat, but it never had the authority to stop feeding it.\n\nField work: search for the signal gantry in the Slag Wastes, the raised lantern shelter in Emberwood, and the low black breakwater at the Obsidian Sea. Newly explored chunks can contain stations. Use the records to read them.");
+        tb.add("hotsteel.chronicle.chapter_10.title", "X · Leave the Door Open");
+        tb.add("hotsteel.chronicle.chapter_10.subtitle", "— A hearth is a furnace you can leave —");
+        tb.add("hotsteel.chronicle.chapter_10.body", "The heart still beats when you carry it away from the altar. The three records disagree on the color of the fire; on the number of people who left that night, they agree exactly. No one. The survey crew did not think a louder furnace would fix that. They drew three loops, and for the first time allowed each one to be switched off.\n\nBind the records to the Forge Heart, not as a claim on the old works but as instructions for the new one. A shard that remembers an echo will keep the channels apart. In the wastes use the relay to cut rock and withstand recoil; in the forest it will lift you and light the understory; above the sea it will slow your fall and turn aside the heat. Then take your hand off the lever. Someone else may need it later.\n\nTerminal work: obtain a Forge Heart from the Forgeborn, recover an Echo Shard from an ancient city, and craft the Concord Relay. It spends one Molten Shard per activation. The relay works only in the Molten Realm and has a 45-second cooldown.");
+        tb.add("message.hotsteel.compass_no_station", "No unclaimed survey station within 80 blocks of loaded Molten Realm terrain.");
+        tb.add("survey.hotsteel.slag_signal", "Slag Signal Gantry");
+        tb.add("survey.hotsteel.ember_archive", "Emberwood Shelter");
+        tb.add("survey.hotsteel.obsidian_breakwater", "Obsidian Breakwater");
+        tb.add("message.hotsteel.portal_no_site", "No clear, safe arrival site was found in the Molten Realm. The gateway did not move you.");
+        tb.add("subtitles.hotsteel.slag_flood", "Slag boils over");
+        tb.add("subtitles.hotsteel.ember_ambience", "Portal thrums");
+        tb.add("subtitles.hotsteel.brazier_crackle", "Brazier crackles");
+        tb.add("subtitles.hotsteel.smelter_idle", "Furnace sputters");
+        tb.add("subtitles.hotsteel.crop_swath", "Sickle sweeps through crops");
+        tb.add("subtitles.hotsteel.furrow", "Hot hoe cuts a furrow");
+        tb.add("subtitles.hotsteel.ash_furrow", "Molten hoe loosens soil");
+        tb.add("subtitles.hotsteel.flint_pop", "Hot steel sparks");
+        tb.add("subtitles.hotsteel.ember_throw", "Fireball whistles");
+        tb.add("subtitles.hotsteel.trident_tone", "Trident rings in flight");
+        tb.add("subtitles.hotsteel.incense", "Molten steel resonates");
+        tb.add("subtitles.hotsteel.page_shake", "Scorched page rustles");
     }
 }

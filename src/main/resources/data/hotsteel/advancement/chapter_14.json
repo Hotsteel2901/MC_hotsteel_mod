@@ -1,0 +1,33 @@
+{
+  "parent": "hotsteel:chapter_13",
+  "display": {
+    "icon": {
+      "id": "hotsteel:confluence_ring"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.chapter_14.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.chapter_14.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hotsteel:confluence_ring"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 80
+  }
+}

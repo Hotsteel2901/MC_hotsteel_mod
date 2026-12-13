@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "hotsteel_gametest",
+  "version": "1.0.0",
+  "name": "Hot Steel Regression Tests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": ["com.hotsteel.test.FoundryGameTests", "com.hotsteel.test.ReachGameTests", "com.hotsteel.test.RegistrationGameTests", "com.hotsteel.test.ArchiveGameTests", "com.hotsteel.test.KilnGameTests", "com.hotsteel.test.WaylineGameTests"]
+  },
+  "depends": {
+    "hotsteel": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}
