@@ -71,8 +71,17 @@ public record ArchiveChartPayload(ItemStack book) implements CustomPacketPayload
             }
         }
         if(data.getBoolean("KilnWon")&&data.getBoolean("ArchiveAwarded"))
-            pages.add(page(com.hotsteel.wayline.Wayline.text("chapter").append("\n\n")
-                .append(com.hotsteel.wayline.Wayline.text("guide"+com.hotsteel.wayline.Wayline.guide(data)))));
+            pages.add(0,page(com.hotsteel.wayline.Wayline.text("chapter").append("\n\n")
+                .append(com.hotsteel.wayline.Wayline.text(com.hotsteel.wayline.Wayline.journal(data)))));
+        if(data.getBoolean("WaylineAwarded"))
+            pages.add(0,page(com.hotsteel.finale.LastBell.page(data)));
+        sendPages(p,pages);
+    }
+    public static void sendBook(ServerPlayer p,List<Component> pages){
+        if(!ServerPlayNetworking.canSend(p,TYPE)){ArchiveJournal.say(p,"client_required");return;}
+        sendPages(p,pages.stream().map(ArchiveChartPayload::page).toList());
+    }
+    private static void sendPages(ServerPlayer p,List<Filterable<Component>> pages){
         var book=new ItemStack(Items.WRITTEN_BOOK);
         book.set(DataComponents.WRITTEN_BOOK_CONTENT,new WrittenBookContent(Filterable.passThrough(""),"",0,List.copyOf(pages),true));
         ServerPlayNetworking.send(p,new ArchiveChartPayload(book));

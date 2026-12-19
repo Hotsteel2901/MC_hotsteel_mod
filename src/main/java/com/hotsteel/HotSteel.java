@@ -63,6 +63,9 @@ public class HotSteel implements ModInitializer {
         com.hotsteel.wayline.SurveySnapshot.init();
         com.hotsteel.wayline.WaylineStructure.init();
         com.hotsteel.wayline.Wayline.init();
+        com.hotsteel.finale.BellObservatory.init();
+        com.hotsteel.finale.LastBell.init();
+        com.hotsteel.finale.WayfarerLedger.init();
         ModCreativeTab.register();
         FabricDefaultAttributeRegistry.register(ModEntities.LAVA_GOLEM, LavaGolemEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(ModEntities.FIRE_WRAITH,

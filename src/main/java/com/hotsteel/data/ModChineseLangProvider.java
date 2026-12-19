@@ -25,6 +25,7 @@ public class ModChineseLangProvider extends FabricLanguageProvider {
         for (var pair : com.hotsteel.archive.ArchiveText.ZH) tb.add(pair[0],pair[1]);
         for (var pair : com.hotsteel.kiln.KilnText.ZH) tb.add(pair[0],pair[1]);
         for (var pair : com.hotsteel.wayline.WaylineText.ZH) tb.add(pair[0],pair[1]);
+        for (var pair : com.hotsteel.finale.LastBellText.ZH) tb.add(pair[0],pair[1]);
         // ---- 基础材料与方块 ----
         tb.add(ModItems.CRUDE_STEEL, "粗钢");
         tb.add(ModItems.STEEL_INGOT, "钢锭");

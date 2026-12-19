@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "hotsteel:item/last_ember_lantern"
+  }
+}

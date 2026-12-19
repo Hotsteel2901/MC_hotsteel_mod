@@ -1,0 +1,8 @@
+{
+  "type":"minecraft:chest",
+  "pools":[
+    {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:baked_potato","functions":[{"function":"minecraft:set_count","count":8}]}]},
+    {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:torch","functions":[{"function":"minecraft:set_count","count":12}]}]},
+    {"rolls":1,"entries":[{"type":"minecraft:item","name":"hotsteel:molten_shard","functions":[{"function":"minecraft:set_count","count":3}]}]}
+  ]
+}

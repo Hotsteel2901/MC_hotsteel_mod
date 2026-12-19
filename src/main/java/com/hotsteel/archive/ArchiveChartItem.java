@@ -57,11 +57,16 @@ final class ArchiveChartItem extends Item {
             return InteractionResultHolder.success(stack);
         }
         if (!lens && p.isShiftKeyDown()) {
-            if (!com.hotsteel.wayline.Wayline.listen(p)) com.hotsteel.kiln.KilnStructure.listen(p);
+            if (!ReachTravel.inReach(p.serverLevel())) return InteractionResultHolder.pass(stack);
+            if (!ReachState.progress(p).getBoolean("ArchiveAwarded")) {
+                p.getCooldowns().addCooldown(this,100);
+                ArchiveStructure.bearing(p);
+            } else if (!com.hotsteel.wayline.Wayline.listen(p)) com.hotsteel.kiln.KilnStructure.listen(p);
             return InteractionResultHolder.success(stack);
         }
-        ArchiveChartPayload.open(p);
-        if (!lens) { com.hotsteel.wayline.Wayline.observe(p); com.hotsteel.wayline.SurveySnapshot.open(p); }
+        if (!lens) com.hotsteel.wayline.Wayline.observe(p);
+        ArchiveChartPayload.open(p); // Snapshot the current reading, not the previous one.
+        if (!lens) com.hotsteel.wayline.SurveySnapshot.open(p);
         p.getCooldowns().addCooldown(this,12);
         return InteractionResultHolder.success(stack);
     }

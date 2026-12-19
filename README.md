@@ -2,7 +2,11 @@
 
 A Fabric content mod for **Minecraft 1.21.1** (Java 21) built around a molten
 forging fantasy: steel, Hot Steel, Molten Steel, the **Molten Realm** dimension,
-set bonuses, a fifteen-volume chronicle, and distinct boss encounters.
+set bonuses, a sixteen-volume chronicle, and distinct boss encounters.
+
+**6.0.0 · When the Bells Fall Quiet / 末钟止息** adds a native Last Bell Observatory, two approaches to its instruments, three pressure waves, two epilogues, and a practical lantern reward. [Complete main story and upgrade guide / 完整主线攻略](docs/6.0-last-bell.md).
+
+**5.5 · Reading the Tide / 双尺听潮** gives the waterline a walkable two-gauge survey and a daybook that remembers the next landmark. See the [bilingual route and 5.4 save notes](docs/5.5-waterline.md).
 
 **5.4 · Wayline Expedition / 归线远征** links earlier landmarks with a choice of two field routes and a
 native interactive chart. [5.4 field guide / 归线远征游玩与升级说明](docs/5.4-wayline.md).

@@ -28,6 +28,7 @@ public final class ReachAtlasItem extends Item {
         boolean ok=home ? ReachTravel.returnHome(p) : ReachTravel.enter(p,use.getClickedPos());
         if (ok) {
             p.getCooldowns().addCooldown(this,100);
+            if (!home) p.sendSystemMessage(com.hotsteel.finale.LastBell.text("reach_arrival"));
             if (!home && !p.getInventory().contains(new ItemStack(ReachItems.RETURN_COIL))) {
                 var coil=new ItemStack(ReachItems.RETURN_COIL);
                 if (!p.addItem(coil)) p.drop(coil,false);

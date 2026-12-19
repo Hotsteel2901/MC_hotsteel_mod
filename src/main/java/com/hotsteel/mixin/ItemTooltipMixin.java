@@ -39,6 +39,8 @@ public abstract class ItemTooltipMixin {
             hotsteel$line(tooltip, "item.hotsteel.forge_heart.lore");
         } else if (item == ModItems.HOT_STEEL_CODEX) {
             hotsteel$line(tooltip, "item.hotsteel.hot_steel_codex.lore");
+        } else if (item == com.hotsteel.finale.LastBell.LANTERN) {
+            hotsteel$line(tooltip, "item.hotsteel.last_ember_lantern.lore");
         } else if (item == ModItems.SCORCHED_PAGE) {
             hotsteel$line(tooltip, "item.hotsteel.scorched_page.lore");
         } else if (item == ModItems.MOLTEN_CORE) {

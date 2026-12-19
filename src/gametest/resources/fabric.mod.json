@@ -5,7 +5,7 @@
   "name": "Hot Steel Regression Tests",
   "environment": "server",
   "entrypoints": {
-    "fabric-gametest": ["com.hotsteel.test.FoundryGameTests", "com.hotsteel.test.ReachGameTests", "com.hotsteel.test.RegistrationGameTests", "com.hotsteel.test.ArchiveGameTests", "com.hotsteel.test.KilnGameTests", "com.hotsteel.test.WaylineGameTests"]
+    "fabric-gametest": ["com.hotsteel.test.FoundryGameTests", "com.hotsteel.test.ReachGameTests", "com.hotsteel.test.RegistrationGameTests", "com.hotsteel.test.ArchiveGameTests", "com.hotsteel.test.KilnGameTests", "com.hotsteel.test.WaylineGameTests", "com.hotsteel.test.LastBellGameTests"]
   },
   "depends": {
     "hotsteel": "*",

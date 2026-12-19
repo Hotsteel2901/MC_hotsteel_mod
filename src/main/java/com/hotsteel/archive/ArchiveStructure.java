@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -24,6 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -46,20 +48,51 @@ public final class ArchiveStructure extends Structure {
     @Override public StructureType<?> type() { return TYPE; }
 
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        int x=c.chunkPos().getMinBlockX()+7, z=c.chunkPos().getMinBlockZ()+7;
-        int y=height(c,x,z);
-        if (y<66 || y>c.heightAccessor().getMaxBuildHeight()-32) return Optional.empty();
-        // One small 3x3 height sample uses only the noise generator, never loads neighbor chunks.
-        for (int dx:new int[]{-20,0,20}) for(int dz:new int[]{-20,0,20}) {
-            int surface=height(c,x+dx,z+dz);
-            if (surface<60 || Math.abs(surface-y)>14) return Optional.empty();
+        return site(c.chunkPos(),c.chunkGenerator(),c.heightAccessor(),c.randomState())
+            .map(at->new GenerationStub(at,b->b.addPiece(new Hall(at))));
+    }
+    private static Optional<BlockPos> site(ChunkPos c,ChunkGenerator generator,LevelHeightAccessor limit,RandomState random) {
+        int x=c.getMinBlockX()+7,z=c.getMinBlockZ()+7,y=height(generator,limit,random,x,z);
+        if(y<66||y>limit.getMaxBuildHeight()-32)return Optional.empty();
+        for(int dx:new int[]{-20,0,20}) for(int dz:new int[]{-20,0,20}){
+            int h=height(generator,limit,random,x+dx,z+dz);
+            if(h<60||Math.abs(h-y)>14)return Optional.empty();
         }
-        var at=new BlockPos(x,y,z);
-        return Optional.of(new GenerationStub(at,b->b.addPiece(new Hall(at))));
+        return Optional.of(new BlockPos(x,y,z));
+    }
+    private static int height(ChunkGenerator g,LevelHeightAccessor l,RandomState r,int x,int z) {
+        return g.getFirstOccupiedHeight(x,z,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,l,r);
     }
 
-    private static int height(GenerationContext c,int x,int z) {
-        return c.chunkGenerator().getFirstOccupiedHeight(x,z,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,c.heightAccessor(),c.randomState());
+    /** Fourfold Chart can find the archive before the player earns the lens. */
+    public static void bearing(net.minecraft.server.level.ServerPlayer p) {
+        var w=p.serverLevel();var player=p.blockPosition();var from=p.chunkPosition();var src=w.getChunkSource();
+        var data=com.hotsteel.frontier.ReachState.progress(p);
+        if(data.contains("ArchiveSite")){show(p,BlockPos.of(data.getLong("ArchiveSite")));return;}
+        var placement=new net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement(17,7,
+            net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType.LINEAR,67214021);
+        var candidates=new java.util.ArrayList<ChunkPos>();
+        for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)
+            candidates.add(placement.getPotentialStructureChunk(w.getSeed(),from.x+x*17,from.z+z*17));
+        candidates.sort(java.util.Comparator.comparingDouble(c->c.getWorldPosition().distSqr(player.atY(0))));
+        var structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(KEY);
+        for(var c:candidates){
+            var loaded=src.getChunkNow(c.x,c.z);
+            if(loaded!=null&&structure!=null){
+                var start=loaded.getStartForStructure(structure);
+                if(start==null||!start.isValid()) continue;
+            }
+            var a=site(c,src.getGenerator(),w,src.randomState());
+            if(a.isPresent()&&w.getWorldBorder().isWithinBounds(a.get())){show(p,a.get());return;}
+        }
+        p.displayClientMessage(com.hotsteel.finale.LastBell.text("archive_no_bearing"),true);
+    }
+    private static void show(net.minecraft.server.level.ServerPlayer p,BlockPos a){
+        int x=a.getX()-p.getBlockX(),z=a.getZ()-p.getBlockZ();
+        int oct=Math.floorMod((int)Math.round(Math.atan2(x,-z)/(Math.PI/4)),8),d=(int)(Math.hypot(x,z)/16);
+        var text=d<=2?com.hotsteel.finale.LastBell.text("archive_near"):
+            com.hotsteel.finale.LastBell.text("archive_bearing",net.minecraft.network.chat.Component.translatable("kiln.hotsteel.bearing"+oct),Math.max(1,(d+2)/5*5));
+        p.displayClientMessage(text,true);
     }
 
     public static boolean reservesChunk(WorldGenRegion world,int cx,int cz) {

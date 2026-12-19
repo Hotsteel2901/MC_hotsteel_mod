@@ -19,7 +19,8 @@
   ],
   "rewards": {
     "recipes": [
-      "hotsteel:concord_relay"
+      "hotsteel:concord_relay",
+      "hotsteel:concord_relay_amethyst"
     ]
   }
 }

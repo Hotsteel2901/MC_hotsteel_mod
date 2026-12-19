@@ -39,7 +39,7 @@ public final class ReachDungeon extends Feature<NoneFeatureConfiguration> {
         // A /place command or retrogen cannot cut a room into a player build.
         if (!(world instanceof WorldGenRegion)) return false;
         BlockPos p=ctx.origin();
-        if (com.hotsteel.archive.ArchiveStructure.reservesChunk((WorldGenRegion)world,p.getX()>>4,p.getZ()>>4) || com.hotsteel.wayline.WaylineStructure.reservesChunk((WorldGenRegion)world,p.getX()>>4,p.getZ()>>4)) return false;
+        if (com.hotsteel.archive.ArchiveStructure.reservesChunk((WorldGenRegion)world,p.getX()>>4,p.getZ()>>4) || com.hotsteel.wayline.WaylineStructure.reservesChunk((WorldGenRegion)world,p.getX()>>4,p.getZ()>>4) || com.hotsteel.finale.BellObservatory.reservesChunk((WorldGenRegion)world,p.getX()>>4,p.getZ()>>4)) return false;
         int x=(p.getX()&~15)+7, z=(p.getZ()&~15)+7;
         int y=world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z)-1;
         if (y<58 || y>world.getMaxBuildHeight()-16) return false;

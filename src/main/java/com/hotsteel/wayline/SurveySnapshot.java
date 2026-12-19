@@ -23,7 +23,7 @@ public record SurveySnapshot(List<Pin> pins, BlockPos current, float yaw, int pr
             var pins=new ArrayList<Pin>(n);
             for(int j=0;j<n;j++) {
                 int kind=b.readUnsignedByte();
-                if(kind>16) throw new io.netty.handler.codec.DecoderException("invalid survey pin type");
+                if(kind>17) throw new io.netty.handler.codec.DecoderException("invalid survey pin type");
                 pins.add(new Pin(kind,b.readBlockPos()));
             }
             var current=b.readBoolean()?b.readBlockPos():null;
@@ -52,6 +52,7 @@ public record SurveySnapshot(List<Pin> pins, BlockPos current, float yaw, int pr
         pin(pins,data,"KilnHome",14);
         pin(pins,data,"WaylineReedSample",15);
         pin(pins,data,"WaylineIronSample",16);
+        pin(pins,data,"BellSite",17);
         return List.copyOf(pins);
     }
     private static void pin(List<Pin> pins,CompoundTag d,String key,int id){

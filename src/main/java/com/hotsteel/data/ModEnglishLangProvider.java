@@ -25,6 +25,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
         for (var pair : com.hotsteel.archive.ArchiveText.EN) tb.add(pair[0],pair[1]);
         for (var pair : com.hotsteel.kiln.KilnText.EN) tb.add(pair[0],pair[1]);
         for (var pair : com.hotsteel.wayline.WaylineText.EN) tb.add(pair[0],pair[1]);
+        for (var pair : com.hotsteel.finale.LastBellText.EN) tb.add(pair[0],pair[1]);
         // ---- Base Materials & Blocks ----
         tb.add(ModItems.CRUDE_STEEL, "Crude Steel");
         tb.add(ModItems.STEEL_INGOT, "Steel Ingot");

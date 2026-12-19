@@ -62,40 +62,87 @@ public final class Wayline {
     public static void observe(ServerPlayer p){
         if(!ReachTravel.inReach(p.serverLevel()))return;
         var d=ReachState.progress(p).copy();
+        if(got(d,4)&&d.contains("WaylineSite")&&d.contains("WaylineGauges")&&!got(d,16)){
+            measureGauge(p,d);return;
+        }
         if(!got(d,2)||got(d,4)||got(d,8))return;
         var pos=p.blockPosition();
         var r=ReachRoute.at(p.serverLevel(),pos);
         boolean wet=r==ReachRoute.REED&&p.isInWater();
         boolean high=r==ReachRoute.IRON&&p.serverLevel().canSeeSky(pos)&&p.onGround();
-        if(!wet&&!high)return;
+        if(!wet&&!high){
+            if(r==ReachRoute.REED)say(p,"wade_hint");
+            return;
+        }
         String key=wet?"WaylineReedSample":"WaylineIronSample";
         var past=BlockPos.of(d.getLong(key));
-        if(!d.contains(key)||past.distSqr(pos)>400*400) {
+        var distance=WaterTransect.reading(past.getX(),past.getZ(),pos.getX(),pos.getZ());
+        if(!d.contains(key)||(wet?distance==WaterTransect.Distance.RESTART:past.distSqr(pos)>400*400)) {
             d.putLong(key,pos.asLong());ReachState.update(p,d);
             say(p,wet?"first_water":"first_ridge");return;
         }
-        if(wet&&pos.distSqr(past)>=12*12 || high&&Math.abs(pos.getY()-past.getY())>=10&&pos.distSqr(past)>=12*12) {
+        if(wet&&distance==WaterTransect.Distance.ACCEPT || high&&Math.abs(pos.getY()-past.getY())>=10&&pos.distSqr(past)>=12*12) {
             add(d,wet?4:8);ReachState.update(p,d);
             say(p,wet?"registered_water":"registered_ridge");ring(p,1.43f);
-        } else say(p,wet?"first_water":"first_ridge");
+        } else if(wet){
+            int gap=(int)Math.floor(Math.hypot((long)past.getX()-pos.getX(),(long)past.getZ()-pos.getZ()));
+            say(p,"water_gap",gap);
+        } else say(p,"first_ridge");
+    }
+
+    private static void measureGauge(ServerPlayer p,CompoundTag d){
+        var a=BlockPos.of(d.getLong("WaylineSite"));
+        var q=p.blockPosition().subtract(a);
+        int read=WaterTransect.gauge(q.getX(),q.getY(),q.getZ(),p.isInWater());
+        // A visit is an intentional chart reading. No per-tick polls or permanent world edits.
+        int held=d.getInt("WaylineGauges"), next=WaterTransect.advance(held,read);
+        if(next!=held){
+            d.putInt("WaylineGauges",next);ReachState.update(p,d);
+            note(p,next==1?"first_staff":"second_staff");ring(p,next==1?1.03f:1.32f);
+        } else if(read!=0) say(p,held==2?"both_staff":held==0?"upper_first":"lower_next");
+    }
+
+    public static String journal(CompoundTag d) {
+        if(guide(d)==2&&d.contains("WaylineReedSample")) return "field_book";
+        if(guide(d)!=4||!got(d,4))return "guide"+guide(d);
+        if(got(d,16))return "join_book";
+        if(!d.contains("WaylineGauges"))return "west_book";
+        return switch(d.getInt("WaylineGauges")){
+            case 0 -> "upper_book"; case 1 -> "lower_book"; default -> "end_book";
+        };
     }
 
     public static boolean listen(ServerPlayer p){
         if(!ReachTravel.inReach(p.serverLevel()))return false;
         var d=ReachState.progress(p);
+        if(d.getBoolean("WaylineAwarded")){
+            p.getCooldowns().addCooldown(ArchiveItems.CHART,100);
+            com.hotsteel.finale.BellObservatory.bearing(p);return true;
+        }
         // Preserve the kiln listener before the new chapter, or after the player has found this relay.
         if(!got(d,2)||d.contains("WaylineSite"))return false;
         p.getCooldowns().addCooldown(ArchiveItems.CHART,100);
-        if(!got(d,4)&&!got(d,8)){say(p,"choose_route");return true;}
+        if(!got(d,4)&&!got(d,8)){
+            if(ReachRoute.at(p.serverLevel(),p.blockPosition())==ReachRoute.REED)say(p,"reed_here");
+            else if(d.contains(ReachFieldSurvey.regionKey(ReachRoute.REED)))say(p,"reed_known");
+            else WaylineStructure.reedBearing(p);
+            return true;
+        }
         WaylineStructure.bearing(p);return true;
     }
     public static void use(ServerPlayer p,BlockPos at,int node){
         if(at==null||!ReachTravel.inReach(p.serverLevel())||p.isSpectator()||node<30||node>36)return;
         var d=ReachState.progress(p).copy();
+        // The emergency return is not a quest gate. A lost player may leave without registering.
+        if(node==36) {
+            if(!p.isShiftKeyDown())say(p,"exit");
+            else if(!ReachTravel.returnHome(p))say(p,"blocked");
+            return;
+        }
         boolean same=d.contains("WaylineSite")&&d.getLong("WaylineSite")==at.asLong();
         if(node==30){
             if(!got(d,4)&&!got(d,8)){say(p,"choose_route");return;}
-            if(!same){d.putLong("WaylineSite",at.asLong());d.remove("WaylineTune");d.remove("WaylineUntil");
+            if(!same){d.remove("WaylineGauges");d.putLong("WaylineSite",at.asLong());d.remove("WaylineTune");d.remove("WaylineUntil");
                 d.putInt("WaylineFlags",d.getInt("WaylineFlags")&~16);ReachState.update(p,d);}
             note(p,"station");return;
         }
@@ -105,19 +152,24 @@ public final class Wayline {
         if(node==31||node==33) {
             if(wet!=(node==31)){say(p,wet?"prefer_water":"prefer_ridge");return;}
             if(wet&&!p.isInWater()||!wet&&!p.getMainHandItem().isEmpty()){say(p,wet?"wet_tune":"empty_tune");return;}
-            d.putInt("WaylineTune",node);d.putLong("WaylineUntil",n+(wet?700:900));
+            if(wet) {
+                if(got(d,16)){say(p,"path_done");return;}
+                if(!d.contains("WaylineGauges"))d.putInt("WaylineGauges",0);
+                d.putInt("WaylineTune",31);d.remove("WaylineUntil");
+                ReachState.update(p,d);note(p,journal(d));ring(p,.9f);return;
+            }
+            d.putInt("WaylineTune",node);d.putLong("WaylineUntil",n+900);
             ReachState.update(p,d);say(p,"path_live");ring(p,.9f);return;
         }
         if(node==32||node==34) {
             if(wet!=(node==32)){say(p,wet?"prefer_water":"prefer_ridge");return;}
-            if(d.getInt("WaylineTune")!=node-1||d.getLong("WaylineUntil")<n){say(p,"path_reset");return;}
+            if(wet&&got(d,16)){say(p,"path_done");return;}
+            boolean surveying=wet&&d.contains("WaylineGauges");
+            // A 5.4 save with an unexpired pulse may finish the old hop once.
+            if(d.getInt("WaylineTune")!=node-1||!surveying&&d.getLong("WaylineUntil")<n){say(p,"path_reset");return;}
+            if(surveying&&d.getInt("WaylineGauges")<2){say(p,journal(d));return;}
             if(wet&&!p.isShiftKeyDown()||!wet&&!request(p,ArchiveItems.LENS)){say(p,wet?"wet_end":"lens_end");return;}
-            add(d,16);d.remove("WaylineUntil");d.remove("WaylineTune");ReachState.update(p,d);say(p,"path_done");ring(p,1.25f);return;
-        }
-        if(node==36) {
-            if(!p.isShiftKeyDown())say(p,"exit");
-            else if(!ReachTravel.returnHome(p))say(p,"blocked");
-            return;
+            add(d,16);d.remove("WaylineGauges");d.remove("WaylineUntil");d.remove("WaylineTune");ReachState.update(p,d);say(p,"path_done");ring(p,1.25f);return;
         }
         if(!ready(d.getInt("WaylineFlags"))){say(p,"unfinished");return;}
         if(d.getBoolean("WaylineAwarded")) {
@@ -131,6 +183,7 @@ public final class Wayline {
         }
         d.putBoolean("WaylineAwarded",true);d.putLong("WaylineHome",at.asLong());ReachState.update(p,d);
         grant(p);note(p,"finished");ring(p,1.45f);
+        p.sendSystemMessage(com.hotsteel.finale.LastBell.text("second_echo"));
         var a=p.serverLevel().getServer().getAdvancements().get(HotSteel.id("wayline_complete"));
         if(a!=null)p.getAdvancements().award(a,"sealed");
     }

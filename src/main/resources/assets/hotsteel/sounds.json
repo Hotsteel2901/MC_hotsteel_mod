@@ -257,5 +257,6 @@
   },
   "kiln_call": {"subtitle": "subtitles.hotsteel.kiln_call", "sounds": ["hotsteel:kiln_call"]},
   "kiln_release": {"subtitle": "subtitles.hotsteel.kiln_release", "sounds": ["hotsteel:kiln_release"]},
-  "wayline_signal": {"subtitle": "subtitles.hotsteel.wayline_signal", "sounds": ["hotsteel:wayline_signal"]}
+  "wayline_signal": {"subtitle": "subtitles.hotsteel.wayline_signal", "sounds": ["hotsteel:wayline_signal"]},
+  "last_bell_resolves": {"subtitle": "subtitles.hotsteel.last_bell_resolves", "sounds": ["hotsteel:last_bell_resolves"]}
 }

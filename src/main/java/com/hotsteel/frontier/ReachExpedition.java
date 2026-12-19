@@ -30,7 +30,7 @@ public final class ReachExpedition extends Feature<NoneFeatureConfiguration> {
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         if (!(ctx.level() instanceof WorldGenRegion world)) return false;
         var origin=ctx.origin();
-        if (com.hotsteel.archive.ArchiveStructure.reservesChunk(world,origin.getX()>>4,origin.getZ()>>4) || com.hotsteel.wayline.WaylineStructure.reservesChunk(world,origin.getX()>>4,origin.getZ()>>4)) return false;
+        if (com.hotsteel.archive.ArchiveStructure.reservesChunk(world,origin.getX()>>4,origin.getZ()>>4) || com.hotsteel.wayline.WaylineStructure.reservesChunk(world,origin.getX()>>4,origin.getZ()>>4) || com.hotsteel.finale.BellObservatory.reservesChunk(world,origin.getX()>>4,origin.getZ()>>4)) return false;
         int x=(origin.getX()&~15)+7,z=(origin.getZ()&~15)+7;
         int y=world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z)-1;
         var at=new BlockPos(x,y,z);
@@ -69,6 +69,15 @@ public final class ReachExpedition extends Feature<NoneFeatureConfiguration> {
         for (int x=-5;x<=5;x++) w.put(x,0,4,Blocks.MANGROVE_PLANKS);
         for (int x:new int[]{-5,5}) for(int z:new int[]{-5,5}) {
             w.put(x,1,z,Blocks.MANGROVE_LOG); w.put(x,2,z,ReachBlocks.CHANNEL_LAMP);
+        }
+        // Two open, lit water pockets >12 horizontal blocks apart within the original boardwalk.
+        // The adjacent quay remains walkable; never dig into another chunk or touch a puzzle console.
+        for(int sign:new int[]{-1,1}) {
+            int x=5*sign,z=4*sign;
+            w.put(x,-2,z,Blocks.SEA_LANTERN);
+            w.put(x,-1,z,Blocks.WATER);
+            w.put(x,0,z,Blocks.AIR);
+            w.put(x,1,z,Blocks.AIR);
         }
         w.console(0,1,5,5); w.console(-5,1,-2,6); w.console(5,1,1,7); w.console(0,1,-5,8);
     }

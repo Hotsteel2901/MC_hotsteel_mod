@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "hotsteel:last_bell",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 27,
+    "separation": 10,
+    "salt": 41933117
+  }
+}

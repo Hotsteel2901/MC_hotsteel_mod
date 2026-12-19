@@ -1,0 +1,22 @@
+{
+  "parent": "hotsteel:wayline_complete",
+  "display": {
+    "icon": {
+      "id": "hotsteel:last_ember_lantern"
+    },
+    "title": {
+      "translate": "advancements.hotsteel.last_bell_complete.title"
+    },
+    "description": {
+      "translate": "advancements.hotsteel.last_bell_complete.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": true,
+    "show_toast": true
+  },
+  "criteria": {
+    "silenced": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

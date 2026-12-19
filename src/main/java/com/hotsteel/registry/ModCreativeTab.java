@@ -120,6 +120,8 @@ public final class ModCreativeTab {
                 output.accept(com.hotsteel.archive.ArchiveItems.LENS);
                 output.accept(com.hotsteel.kiln.Kiln.MOORING);
                 output.accept(com.hotsteel.wayline.Wayline.LODESTONE);
+                output.accept(com.hotsteel.finale.WayfarerLedger.ITEM);
+                output.accept(com.hotsteel.finale.LastBell.LANTERN);
                 output.accept(com.hotsteel.frontier.ReachItems.REED_MARK);
                 output.accept(com.hotsteel.frontier.ReachItems.GLASS_MARK);
                 output.accept(com.hotsteel.frontier.ReachItems.FROST_MARK);

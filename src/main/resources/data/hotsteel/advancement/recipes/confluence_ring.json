@@ -14,7 +14,8 @@
   },
   "rewards": {
     "recipes": [
-      "hotsteel:confluence_ring"
+      "hotsteel:confluence_ring",
+      "hotsteel:confluence_ring_amethyst"
     ]
   }
 }

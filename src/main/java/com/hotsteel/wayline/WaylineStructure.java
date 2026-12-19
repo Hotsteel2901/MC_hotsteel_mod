@@ -61,17 +61,45 @@ public final class WaylineStructure extends Structure {
     private static int h(ChunkGenerator g,LevelHeightAccessor l,RandomState r,int x,int z){
         return g.getFirstOccupiedHeight(x,z,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,l,r);
     }
+    /** Sparse climate samples at the player's level: a hint, not a locate call, chunk load or private map pin. */
+    static void reedBearing(ServerPlayer p){
+        var source=p.serverLevel().getChunkSource();
+        var biomes=source.getGenerator().getBiomeSource();
+        var sampler=source.randomState().sampler();
+        var here=p.blockPosition();
+        for(int radius:new int[]{64,128,256,512,1024}) {
+            for(int[] v:OCTANTS){
+                int x=here.getX()+radius*v[0],z=here.getZ()+radius*v[1];
+                if(!p.serverLevel().getWorldBorder().isWithinBounds(new BlockPos(x,here.getY(),z)))continue;
+                var b=biomes.getNoiseBiome(QuartPos.fromBlock(x),QuartPos.fromBlock(here.getY()),QuartPos.fromBlock(z),sampler);
+                if(b.unwrapKey().map(k->k.location().equals(ReachRoute.REED.biome)).orElse(false)){
+                    Wayline.say(p,"reed_area",direction(v[0],v[1]));return;
+                }
+            }
+        }
+        Wayline.say(p,"choose_route");
+    }
+    private static final int[][] OCTANTS={{0,-1},{1,-1},{1,0},{1,1},{0,1},{-1,1},{-1,0},{-1,-1}};
+    private static net.minecraft.network.chat.Component direction(int x,int z){
+        return net.minecraft.network.chat.Component.translatable("kiln.hotsteel.bearing"+Math.floorMod((int)Math.round(Math.atan2(x,-z)/(Math.PI/4)),8));
+    }
     static void bearing(ServerPlayer p){
         var l=p.serverLevel();var from=p.chunkPosition();var candidates=new ArrayList<ChunkPos>(49);
         for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)candidates.add(OWN.getPotentialStructureChunk(l.getSeed(),from.x+x*SPACING,from.z+z*SPACING));
         candidates.sort(Comparator.comparingDouble(c->c.getWorldPosition().distSqr(p.blockPosition().atY(0))));
+        var structure=l.registryAccess().registryOrThrow(Registries.STRUCTURE).get(KEY);
         for(var candidate:candidates){
+            var loaded=l.getChunkSource().getChunkNow(candidate.x,candidate.z);
+            if(loaded!=null && structure!=null) {
+                var start=loaded.getStartForStructure(structure);
+                if(start==null||!start.isValid())continue; // An already explored 5.3 chunk may never have had a relay.
+            }
             var a=at(candidate,l.getSeed(),l.getChunkSource().getGenerator(),l,l.getChunkSource().randomState());
             if(a.isEmpty())continue;
             int x=a.get().getX()-p.getBlockX(),z=a.get().getZ()-p.getBlockZ();
             int d=(int)(Math.hypot(x,z)/16);
             if(d<2)Wayline.say(p,"nearby");
-            else Wayline.say(p,"bearing",net.minecraft.network.chat.Component.translatable("kiln.hotsteel.bearing"+Math.floorMod((int)Math.round(Math.atan2(x,-z)/(Math.PI/4)),8)),Math.max(1,(d+2)/5*5));
+            else Wayline.say(p,"bearing",direction(x,z),Math.max(1,(d+2)/5*5));
             return;
         }
         Wayline.say(p,"no_bearing");
@@ -113,6 +141,14 @@ public final class WaylineStructure extends Structure {
                 s.state(x+d,y,-11,Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING,d<0?Direction.WEST:Direction.EAST));
             }
             // West: a submerged receiver and a dry crossing, then a sheltered listening booth.
+            // One brass band upstream, two downstream. Original 5.4 planks remain the interaction landmarks.
+            for(int z:new int[]{6,-2}) {
+                for(int y=2;y<=5;y++)s.put(-20,y,z,Blocks.AIR);
+                s.put(-20,1,z,Blocks.WAXED_CUT_COPPER);
+                if(z<0)s.put(-20,2,z,Blocks.WAXED_CUT_COPPER);
+                s.put(-20,z<0?3:2,z,Blocks.SEA_LANTERN);
+                s.put(-18,-1,z,Blocks.SEA_LANTERN);
+            }
             s.put(-15,-1,10,Blocks.PRISMARINE);
             s.put(-15,-1,-9,Blocks.PRISMARINE);
             s.put(-15,0,-9,Blocks.MANGROVE_PLANKS);

@@ -43,13 +43,14 @@ public final class ReachConsoleEntity extends BlockEntity {
         super.loadAdditional(tag,registries);
         route=ReachRoute.read(tag.getString("Route"));
         archive=tag.contains("ArchiveAnchor")?BlockPos.of(tag.getLong("ArchiveAnchor")):null;
-        node=Math.clamp(tag.getInt("Node"),0,archive==null?ReachExpedition.RESOLVE:36);
+        node=Math.clamp(tag.getInt("Node"),0,archive==null?ReachExpedition.RESOLVE:com.hotsteel.finale.LastBell.LAST);
         rotation=Math.floorMod(tag.getInt("Rotation"),4);
     }
 
     public void use(ServerPlayer p) {
         var world=p.serverLevel();
         if (route==null || !ReachTravel.inReach(world) || p.isSpectator()) return;
+        if (node>=com.hotsteel.finale.LastBell.FIRST) { com.hotsteel.finale.LastBell.use(p,archive,node); return; }
         if (node>=30) { com.hotsteel.wayline.Wayline.use(p,archive,node); return; }
         if (node>=20) { com.hotsteel.kiln.Kiln.use(p,archive,node); return; }
         if (node>=9) { com.hotsteel.archive.ArchiveJournal.use(p,archive,route,node); return; }

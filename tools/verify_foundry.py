@@ -43,6 +43,9 @@ def main():
     reach_blocks=set(re.findall(r'decor\("([a-z_]+)",', (JAVA/"frontier/ReachBlocks.java").read_text()))
     item |= reach_items | set(re.findall(r'HotSteel.id\("([a-z_]+)"\)', (JAVA/"archive/ArchiveItems.java").read_text()))
     item |= {"undertow_mooring","wayline_lodestone"}
+    for owner in ("LastBell","WayfarerLedger"):
+        text=(JAVA/f"finale/{owner}.java").read_text()
+        item |= set(re.findall(r'Registry.register\(BuiltInRegistries.ITEM,HotSteel.id\("([a-z_]+)"\)',text))
     block |= reach_blocks
     assets=docs(all_assets)
     models={n:json.loads(p.read_text()) for n,p in docs(all_assets+"/models").items()}
@@ -97,6 +100,8 @@ def main():
                 test(j["sounds"]==[{"name":"hotsteel:"+n,"stream":True}],"unstreamed biome score "+n)
         elif n=="wayline_signal":
             test("SIGNAL,SoundSource" in sound_user,"unbound wayline signal")
+        elif n=="last_bell_resolves":
+            test("playNotifySound(RESOLVES,SoundSource" in sound_user,"unbound Last Bell conclusion")
         elif n in ("kiln_call","kiln_release"):
             test(("Kiln.CALL" if n.endswith("call") else "Kiln.RELEASE") in sound_user,
                  "unbound Silt Bell sound "+n)
@@ -109,7 +114,7 @@ def main():
         if args.audio and f:
             output=subprocess.check_output(["ffprobe","-v","error","-show_entries","stream=codec_name,channels,sample_rate","-of","json",f],text=True)
             fmt=json.loads(output)["streams"][0]
-            test(fmt=={"codec_name":"vorbis","sample_rate":"24000" if n.startswith(("kiln_", "wayline_")) else "44100","channels":1},f"{n}: unexpected audio codec {fmt}")
+            test(fmt=={"codec_name":"vorbis","sample_rate":"48000" if n=="last_bell_resolves" else "24000" if n.startswith(("kiln_", "wayline_")) else "44100","channels":1},f"{n}: unexpected audio codec {fmt}")
     atlas=docs(all_assets+"/textures","*.png")
     for stage in (1,2,3):
         f=atlas.get(f"entity/silt_bell_{stage}.png")
@@ -137,6 +142,8 @@ def main():
                     loot.setdefault(r[9:],[]).append(n.removeprefix("loot_table/").removesuffix(".json"))
     if args.csv:
         special={
+            "last_ember_lantern":"Last Bell first ending; missing-item replacement at either memorial",
+            "wayfarer_ledger":"Built-in ruined portal chest supplement or shapeless crafting",
             "wayline_lodestone":"Wayline Relay first completion and paid missing-item replacement",
             "undertow_mooring":"Silt Bell first enlisted victory; paid missing-item replacement at the south console",
             "forge_heart":"AncientForgebornEntity#die",

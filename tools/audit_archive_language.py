@@ -26,6 +26,6 @@ def args(line):
 bad=[(k,args(en[k]),args(zh[k])) for k in en if args(en[k])!=args(zh[k])]
 assert not bad,bad
 for k in en:
- if k.startswith(('archive.hotsteel.','archive_tip.hotsteel.','item.hotsteel.archive','advancements.hotsteel.fourfold','kiln.hotsteel.','entity.hotsteel.silt_bell','item.hotsteel.undertow','subtitles.hotsteel.kiln','advancements.hotsteel.undercurrent','wayline.hotsteel.','item.hotsteel.wayline','subtitles.hotsteel.wayline','advancements.hotsteel.wayline')):
+ if k.startswith(('archive.hotsteel.','archive_tip.hotsteel.','item.hotsteel.archive','advancements.hotsteel.fourfold','kiln.hotsteel.','entity.hotsteel.silt_bell','item.hotsteel.undertow','subtitles.hotsteel.kiln','advancements.hotsteel.undercurrent','wayline.hotsteel.','item.hotsteel.wayline','subtitles.hotsteel.wayline','advancements.hotsteel.wayline','finale.hotsteel.','hotsteel.chronicle.last_bell_complete','advancements.hotsteel.last_bell','item.hotsteel.last_ember_lantern','item.hotsteel.wayfarer_ledger')):
   assert re.search('[\u3400-\u9fff]',zh[k]),k
-print(len(en),'paired EN/ZH translation keys with equal placeholder indexes and types; all archive, kiln and wayline entries contain Chinese script')
+print(len(en),'paired EN/ZH translation keys with equal placeholder indexes and types; all archive, kiln, wayline and finale entries contain Chinese script')
